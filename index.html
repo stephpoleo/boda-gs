@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invitación Gerardo &amp; Stephanie</title>
+<meta name="description" content="Tienes un pase de abordar. Ábrelo para ver los detalles de nuestra boda en Punta Cana.">
+<meta property="og:title" content="Gerardo &amp; Stephanie se casan">
+<meta property="og:description" content="Tienes un pase de abordar. Ábrelo para ver los detalles de nuestra boda en Punta Cana.">
+<meta property="og:type" content="website">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,600;1,400;1,500&family=Jost:wght@300;400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Una sola columna con forma de boleto: el sobre se abre en un pase de abordar y debajo se despliega el itinerario del viaje */
+  --page:#ECE5D7;
+  --paper:#F8F4EC;
+  --ink:#1C2638;
+  --ink-soft:#4C566A;
+  --gold:#9E7C45;
+  --gold-light:#D6BF8F;
+  --sea:#2E6B6E;
+  --line:rgba(28,38,56,.14);
+  --ok:#2F6B4F; --no:#8A3B3B; --wait:#8A6A2B;
+  --display:"Bodoni Moda","Bodoni 72","Didot",Georgia,serif;
+  --body:"Jost","Futura","Avenir Next",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--page);color:var(--ink);font-family:var(--body);font-weight:400;font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+a{color:var(--sea)}
+h1,h2,h3{font-family:var(--display);font-weight:400;text-wrap:balance;margin:0}
+.mono{font-family:var(--mono)}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.tbd{display:inline-block;font-family:var(--mono);font-size:12px;letter-spacing:.04em;color:var(--ink-soft);border:1px dashed var(--gold-light);padding:1px 10px;border-radius:999px;white-space:nowrap}
+
+/* Barra superior */
+.topbar{display:flex;justify-content:flex-end;min-height:20px;align-items:center;gap:12px;padding:12px 16px;max-width:980px;margin:0 auto}
+.topbar .brand{font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--ink-soft)}
+.pill-btn{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:6px 14px;font-size:13px;text-decoration:none;color:var(--ink)}
+.pill-btn:hover{border-color:var(--gold)}
+.banner{max-width:560px;margin:0 auto 8px;padding:8px 14px;border-radius:8px;background:#F3E6C9;color:#5B4520;font-size:13px;text-align:center}
+.banner:empty{display:none}
+
+/* Escena del sobre */
+.stage{padding:8px 16px 40px;text-align:center}
+.intro{margin:12px auto 26px;max-width:420px}
+.intro h1{font-size:clamp(34px,9vw,48px);line-height:1.05;margin-top:8px}
+.intro h1 em{font-style:italic;color:var(--gold)}
+.envelope{position:relative;width:min(100%,380px);aspect-ratio:1.45;margin:0 auto;perspective:1400px}
+.env-back{position:absolute;inset:0;background:#18202F;border-radius:8px;box-shadow:0 24px 50px -24px rgba(28,38,56,.55)}
+.env-card{position:absolute;left:7%;right:7%;top:7%;height:82%;background:var(--paper);border-radius:6px;z-index:1;transition:transform .9s cubic-bezier(.2,.7,.2,1) .45s;padding:14px;text-align:left}
+.env-card .mini{font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--gold)}
+.env-card .mini-route{font-family:var(--display);font-size:28px;margin-top:4px}
+.env-front{position:absolute;inset:0;z-index:2;background:var(--ink);border-radius:8px;clip-path:polygon(0 0,50% 48%,100% 0,100% 100%,0 100%)}
+.env-front .to{position:absolute;left:0;right:0;bottom:9%;color:var(--paper)}
+.env-front .to small{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.24em;color:var(--gold-light)}
+.env-front .to strong{display:block;font-family:var(--display);font-style:italic;font-weight:400;font-size:clamp(20px,5.4vw,26px);padding:0 16px}
+.env-flap{position:absolute;left:0;right:0;top:0;height:48%;z-index:3;transform-origin:top center;background:#243149;clip-path:polygon(0 0,100% 0,50% 100%);border-radius:8px 8px 0 0;transition:transform .7s cubic-bezier(.4,0,.2,1),z-index 0s .35s}
+.seal{position:absolute;left:50%;top:48%;z-index:4;width:68px;height:68px;margin:-34px 0 0 -34px;border-radius:50%;border:0;background:radial-gradient(circle at 35% 30%,#E9D3A2,#B8934F 55%,#8C6A33);box-shadow:0 4px 10px rgba(0,0,0,.35),inset 0 -3px 6px rgba(0,0,0,.25),inset 0 2px 4px rgba(255,255,255,.35);color:#5A4220;font-family:var(--display);font-style:italic;font-size:22px;display:grid;place-items:center;transition:opacity .35s,transform .35s}
+.seal::after{content:"";position:absolute;inset:6px;border-radius:50%;border:1px solid rgba(90,66,32,.35)}
+.seal:hover{transform:scale(1.05)}
+.envelope.open .env-flap{transform:rotateX(180deg);z-index:0}
+.envelope.open .seal{opacity:0;transform:scale(.6);pointer-events:none}
+.envelope.open .env-card{transform:translateY(-62%)}
+.hint{margin-top:22px;font-size:14px;color:var(--ink-soft)}
+.hint .dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--gold);margin-right:8px;vertical-align:middle;animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.25}}
+
+/* Pase de abordar */
+.pass{position:relative;width:min(100%,400px);margin:0 auto;background:var(--paper);border-radius:16px;box-shadow:0 26px 60px -26px rgba(28,38,56,.5);overflow:hidden;text-align:left}
+.pass.enter{animation:passIn .8s cubic-bezier(.2,.7,.2,1)}
+@keyframes passIn{from{transform:translateY(40px) scale(.96);opacity:.2}to{transform:none;opacity:1}}
+.pass-top{display:flex;justify-content:space-between;align-items:center;background:var(--ink);color:var(--paper);padding:13px 18px;font-family:var(--mono);font-size:11px;letter-spacing:.16em}
+.pass-top b{font-weight:500;color:var(--gold-light)}
+.route{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;padding:22px 18px 6px}
+.route .code{font-family:var(--display);font-size:46px;line-height:1}
+.route .city{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);margin-top:4px}
+.route .to-side{text-align:right}
+.route .plane{display:flex;align-items:center;gap:4px;color:var(--gold)}
+.route .plane i{display:block;width:26px;border-top:1.5px dashed var(--gold-light)}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px;padding:16px 18px 20px}
+.field label,.field .lbl{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.field .v{font-size:16px;font-weight:500;line-height:1.3}
+.field.wide{grid-column:1/-1}
+.reveal-btn{width:100%;margin-top:6px;padding:14px;border-radius:10px;border:1px solid var(--gold);background:linear-gradient(110deg,var(--paper) 30%,#F1E3C3 50%,var(--paper) 70%);background-size:250% 100%;animation:shine 2.6s linear infinite;font-family:var(--mono);font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
+@keyframes shine{from{background-position:150% 0}to{background-position:-100% 0}}
+.date-big{font-family:var(--display);font-size:clamp(30px,8vw,38px);line-height:1.1;margin-top:2px}
+.date-big small{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--ink-soft);text-transform:uppercase}
+.date-big.just{animation:dateIn 1s cubic-bezier(.2,.7,.2,1)}
+@keyframes dateIn{from{opacity:0;transform:translateY(10px);letter-spacing:.2em;color:var(--gold)}to{opacity:1}}
+.perf{position:relative;border-top:2px dashed var(--line);margin:0}
+.perf::before,.perf::after{content:"";position:absolute;top:-13px;width:24px;height:24px;border-radius:50%;background:var(--page)}
+.perf::before{left:-12px}.perf::after{right:-12px}
+.stub{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:16px 18px 18px}
+.stub .names{font-family:var(--display);font-style:italic;font-size:22px;line-height:1.15}
+.stub .cls{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--ink-soft);text-transform:uppercase}
+.barcode{display:flex;align-items:stretch;gap:1.5px;height:46px;flex:none}
+.barcode span{background:var(--ink);display:block}
+
+/* Reproductor */
+.player{position:fixed;inset:0;z-index:50;background:rgba(14,19,29,.88);display:grid;place-items:center;padding:16px}
+.player[hidden]{display:none}
+.player-box{width:min(100%,380px)}
+.player-media{position:relative;aspect-ratio:9/16;max-height:72vh;margin:0 auto;border-radius:14px;overflow:hidden;background:#000}
+.player-media video{width:100%;height:100%;object-fit:cover;display:block}
+.ph{position:absolute;inset:0;background:linear-gradient(#F3B98A,#E58C6C 45%,#B65F6A 62%,#2E6B6E 62%,#1E4A55)}
+.ph .sun{position:absolute;left:50%;top:30%;width:90px;height:90px;margin-left:-45px;border-radius:50%;background:#FFE2A8;box-shadow:0 0 60px #FFD08A;animation:sunset 6s linear forwards}
+@keyframes sunset{to{top:52%}}
+.ph .sea{position:absolute;left:0;right:0;top:62%;bottom:0;background:linear-gradient(#2E6B6E,#1E4A55)}
+.ph .wave{position:absolute;left:-10%;right:-10%;height:2px;background:rgba(255,255,255,.35);animation:wave 3s ease-in-out infinite}
+@keyframes wave{50%{transform:translateX(6%)}}
+.ph .txt{position:absolute;left:0;right:0;bottom:12%;color:#fff;text-align:center;padding:0 20px}
+.ph .txt strong{display:block;font-family:var(--display);font-style:italic;font-weight:400;font-size:26px}
+.ph .txt small{font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;opacity:.8}
+.player-bar{height:3px;background:rgba(255,255,255,.2);border-radius:3px;margin:14px auto 0;overflow:hidden}
+.player-bar span{display:block;height:100%;width:0;background:var(--gold-light)}
+.player-skip{display:block;margin:14px auto 0;background:none;border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:999px;padding:8px 18px;font-size:13px}
+
+/* Secciones */
+.sections{background:var(--paper)}
+.sections.enter{animation:secIn 1s ease .35s both}
+@keyframes secIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.section{max-width:560px;margin:0 auto;padding:44px 20px;border-top:1px solid var(--line)}
+.section:first-child{border-top:0}
+.section h2{font-size:clamp(26px,6.6vw,32px);line-height:1.15;margin:8px 0 14px}
+.section p{margin:0 0 12px;max-width:65ch}
+.cd{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
+.cd div{background:var(--ink);color:var(--paper);border-radius:10px;padding:14px 4px 10px;text-align:center}
+.cd b{display:block;font-family:var(--mono);font-weight:500;font-size:clamp(22px,6vw,30px);font-variant-numeric:tabular-nums;line-height:1}
+.cd small{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-light)}
+.locked{border:1px dashed var(--gold-light);border-radius:10px;padding:16px;color:var(--ink-soft);font-size:15px}
+.timeline{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:0}
+.timeline li{display:grid;grid-template-columns:92px 1fr;gap:14px;padding:14px 0;border-top:1px solid var(--line)}
+.timeline li:first-child{border-top:0}
+.timeline .t{font-family:var(--mono);font-size:13px;color:var(--gold);padding-top:3px}
+.timeline h3{font-size:21px}
+.timeline p{margin:2px 0 0;color:var(--ink-soft);font-size:15px}
+.checklist{list-style:none;padding:0;margin:8px 0 14px;display:grid;gap:8px}
+.checklist li{display:flex;gap:10px;align-items:baseline}
+.checklist li::before{content:"";flex:none;width:7px;height:7px;transform:rotate(45deg) translateY(-2px);background:var(--gold)}
+.link-btn{display:inline-block;border:1px solid var(--ink);border-radius:999px;padding:9px 18px;text-decoration:none;color:var(--ink);font-size:14px;background:transparent}
+.link-btn:hover{background:var(--ink);color:var(--paper)}
+.req-pick{display:grid;gap:12px;margin:8px 0 16px}
+.req-pick .chk{display:flex;gap:10px;align-items:flex-start;font-size:15px}
+.req-pick .chk input{margin-top:5px;width:18px;height:18px;accent-color:var(--ink)}
+.req-card{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+.req-head{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.req-head .badge{flex:none;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border-radius:999px}
+.req-head .badge.ok{background:#DCEBE2;color:var(--ok)}.req-head .badge.no{background:#F2DEDC;color:var(--no)}.req-head .badge.wait{background:#F2E8D2;color:var(--wait)}
+.req-head strong{font-weight:500;line-height:1.35}
+.req-list{list-style:none;margin:0;padding:6px 16px 10px}
+.req-list li{padding:10px 0;border-top:1px solid var(--line);font-size:15px}
+.req-list li:first-child{border-top:0}
+.req-list b{display:block;font-family:var(--mono);font-weight:500;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:2px}
+.req-foot{padding:12px 16px;background:var(--page);font-size:13px;color:var(--ink-soft)}
+.hotel{border:1px solid var(--line);border-radius:14px;background:#fff;padding:16px 18px;margin:6px 0 16px}
+.hotel h3{font-size:24px;margin:4px 0 8px}
+.hotel .rate{white-space:pre-line;margin:0 0 10px}
+.hotel .code{display:inline-block;font-family:var(--mono);font-size:13px;letter-spacing:.08em;background:var(--page);border-radius:8px;padding:4px 10px;margin:0 0 10px}
+.cfg-grid h3{grid-column:1/-1;font-size:20px;margin-top:10px;padding-top:14px;border-top:1px solid var(--line)}
+.gift-box{margin-top:14px;padding:14px 16px;background:var(--page);border-radius:10px;white-space:pre-line;font-family:var(--mono);font-size:14px}
+
+/* RSVP */
+.rsvp-form{display:grid;gap:16px;margin-top:10px}
+.choice{display:grid;grid-template-columns:1fr 1fr;gap:10px;border:0;padding:0;margin:0}
+.choice legend{font-weight:500;margin-bottom:8px}
+.choice label{display:block;border:1px solid var(--line);border-radius:12px;padding:14px;cursor:pointer;background:var(--paper);text-align:center;font-size:15px}
+.choice input{position:absolute;opacity:0;pointer-events:none}
+.choice input:checked+label{border-color:var(--ink);background:var(--ink);color:var(--paper)}
+.choice input:focus-visible+label{outline:2px solid var(--gold);outline-offset:2px}
+.f label{display:block;font-size:14px;font-weight:500;margin-bottom:6px}
+.f input,.f select,.f textarea{width:100%;border:1px solid var(--line);border-radius:10px;background:#fff;padding:11px 12px}
+.f textarea{min-height:84px;resize:vertical}
+.primary{border:0;border-radius:999px;background:var(--ink);color:var(--paper);padding:14px 22px;font-size:15px;letter-spacing:.02em}
+.primary:disabled{opacity:.5;cursor:default}
+.ghost{border:1px solid var(--line);background:transparent;border-radius:999px;padding:9px 16px;font-size:14px}
+.stamp{display:inline-block;transform:rotate(-4deg);border:2px solid var(--ok);color:var(--ok);border-radius:8px;padding:6px 14px;font-family:var(--mono);font-size:14px;letter-spacing:.2em;margin:6px 0 14px}
+.stamp.no{border-color:var(--no);color:var(--no)}
+.err{color:var(--no);font-size:14px}
+.muted{color:var(--ink-soft);font-size:14px}
+footer{text-align:center;padding:36px 16px 50px;background:var(--paper);border-top:1px solid var(--line)}
+footer .names{font-family:var(--display);font-style:italic;font-size:26px}
+
+/* Panel */
+.admin{max-width:980px;margin:0 auto;padding:8px 16px 60px}
+.admin h1{font-size:clamp(30px,7vw,40px);margin:6px 0 18px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:22px}
+.tile{background:var(--paper);border-radius:12px;padding:14px 16px;border:1px solid var(--line)}
+.tile b{display:block;font-family:var(--mono);font-weight:500;font-size:28px;font-variant-numeric:tabular-nums;line-height:1.1}
+.tile small{font-size:13px;color:var(--ink-soft)}
+.tile.ok b{color:var(--ok)}.tile.no b{color:var(--no)}.tile.wait b{color:var(--wait)}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:18px}
+.card h2{font-size:24px;margin-bottom:12px}
+.gform{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;align-items:end}
+.gform .f-name,.gform .full-row{grid-column:1/-1}
+.lbl-row{display:block;font-size:14px;font-weight:500;margin-bottom:6px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:#fff}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.f .seg label{display:inline-block;margin:0;padding:9px 20px;font-weight:400;cursor:pointer}
+.seg input:checked+label{background:var(--ink);color:var(--paper)}
+.seg input:focus-visible+label{outline:2px solid var(--gold);outline-offset:-2px}
+.guest .edit-form{grid-column:1/-1;background:var(--page);border-radius:12px;padding:14px}
+.plus{font-weight:400;color:var(--ink-soft)}
+.party{border:0;margin:0 0 14px;padding:0}
+.party legend{font-weight:500;margin-bottom:8px}
+.person{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;margin-bottom:8px}
+.person input[type=checkbox]{width:20px;height:20px;accent-color:var(--ink)}
+.person .who{font-weight:500}
+.person .who small{display:block;font-weight:400;font-size:13px;color:var(--ink-soft)}
+.person .f input{padding:8px 10px}
+.person.off{opacity:.6}
+.guest{display:grid;grid-template-columns:1fr auto;gap:8px 14px;padding:14px 0;border-top:1px solid var(--line)}
+.guest:first-of-type{border-top:0}
+.guest .nm{font-weight:500}
+.guest .meta{font-family:var(--mono);font-size:12px;color:var(--ink-soft)}
+.status{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.status.ok{background:#DCEBE2;color:var(--ok)}.status.no{background:#F2DEDC;color:var(--no)}.status.wait{background:#F2E8D2;color:var(--wait)}
+.actions{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px}
+.actions .ghost{padding:6px 12px;font-size:13px;text-decoration:none;color:var(--ink)}
+.actions .danger{border-color:#E3C1BE;color:var(--no)}
+.guest details{grid-column:1/-1;font-size:14px;color:var(--ink-soft)}
+.guest details summary{cursor:pointer;color:var(--ink)}
+.copybox{grid-column:1/-1}
+.copybox input{width:100%;font-family:var(--mono);font-size:12px;padding:8px;border:1px solid var(--line);border-radius:8px}
+.cfg-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cfg-grid .full{grid-column:1/-1}
+@media (max-width:560px){.cfg-grid{grid-template-columns:1fr}}
+.empty{padding:20px;text-align:center;color:var(--ink-soft)}
+.saved-note{font-size:14px;color:var(--ok);margin-left:10px}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <span id="topActions"></span>
+</div>
+<div class="banner" id="banner"></div>
+<main id="app">
+  <section class="stage" id="stage"></section>
+  <div class="sections" id="sections"></div>
+  <section class="admin" id="admin" hidden></section>
+</main>
+
+<div class="player" id="player" hidden role="dialog" aria-label="Video de los novios">
+  <div class="player-box">
+    <div class="player-media" id="playerMedia"></div>
+    <div class="player-bar"><span id="playerBar"></span></div>
+    <button class="player-skip" data-action="skip-video">Saltar video</button>
+  </div>
+</div>
+
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
+<script>
+/* ---------- Datos fijos del evento ---------- */
+const COUPLE = "Gerardo & Stephanie";
+const MONOGRAM = "G&amp;S";
+const WEDDING = {y:2027, m:10, d:11};      // 11 de octubre de 2027
+const TZ = "-04:00";                         // Punta Cana (sin horario de verano)
+const SITE = window.BODA_CONFIG || {};
+const BASE_URL = SITE.siteUrl || "";        // URL pública de la invitación (config.js)
+const VIDEO_SRC = SITE.videoSrc || "video/revelacion.mp4";
+const MONTHS = ["ENE","FEB","MAR","ABR","MAY","JUN","JUL","AGO","SEP","OCT","NOV","DIC"];
+const MONTHS_LONG = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+const LODGING = {hotel:"En el hotel con tarifa especial", otro:"En otro lugar", nose:"Todavía no lo sé"};
+const DAYS = ["Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"];
+
+/* ---------- Requisitos de entrada a República Dominicana (revisados en noviembre de 2026) ----------
+   Fuentes: godominicanrepublic.com (Mitur), lista MIREX de países que requieren visa con pasaporte ordinario,
+   Resolución MIREX 006-2019 (venezolanos) y portal oficial del e-Ticket. */
+const NATIONS = ["Alemania","Argentina","Bolivia","Brasil","Canadá","Chile","China","Colombia","Costa Rica","Cuba","Ecuador","El Salvador","España","Estados Unidos","Filipinas","Francia","Guatemala","Haití","Honduras","India","Italia","Japón","México","Nicaragua","Países Bajos","Panamá","Paraguay","Perú","Portugal","Reino Unido","Rusia","Ucrania","Uruguay","Venezuela"];
+const VISA_REQUIRED = new Set(["China","Cuba","Filipinas","Haití","India","Venezuela"]);
+const PASSPORT_FLEX = new Set(["Alemania","España","Francia","Italia","Países Bajos","Portugal","Reino Unido","Canadá","Estados Unidos","Brasil","Chile","Argentina","Colombia","Ecuador"]);
+const MIREX_URL = "https://servicios360.mirex.gob.do/condiciones-para-extranjeros-ingresar/";
+const ETICKET_URL = "https://eticket.migracion.gob.do";
+
+const state = {
+  store:null, demo:false, canEdit:false, assets:null,
+  cfg:{}, guests:[], rsvps:{},
+  view:"guest", code:null, guest:null, rsvp:null,
+  opened:false, revealed:false, editing:false,
+  copyFor:null, confirmDelete:null, editGuest:null, nat:"", hasVisa:false, savedCfg:false, loadErr:false
+};
+let subsGuest = [], countdownTimer = null, playerTimer = null;
+
+/* ---------- Utilidades ---------- */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const plural = (n, a, b) => n === 1 ? a : b;
+const seatsOf = g => g && g.companions != null ? 1 + (Number(g.companions)||0) : (Number(g && g.seats)||1);
+const compText = n => n ? `${n} ${plural(n,"acompañante","acompañantes")}` : "";
+const tbd = (v, label="Por confirmar") => v ? esc(v) : `<span class="tbd">${label}</span>`;
+function genCode(){ const a="abcdefghjkmnpqrstuvwxyz23456789"; let s=""; for(let i=0;i<6;i++) s+=a[Math.floor(Math.random()*a.length)]; return s; }
+function weekday(){ return DAYS[new Date(Date.UTC(WEDDING.y, WEDDING.m-1, WEDDING.d)).getUTCDay()]; }
+function fmtTime(t){ if(!t) return ""; const [h,m]=t.split(":").map(Number); const ap=h>=12?"p. m.":"a. m."; return `${((h+11)%12)+1}:${String(m).padStart(2,"0")} ${ap}`; }
+function fmtDate(iso){ if(!iso) return ""; const [y,m,d]=iso.split("-").map(Number); return `${d} de ${MONTHS_LONG[m-1]} de ${y}`; }
+function targetMs(){ const t = state.cfg.ceremonyTime || "00:00"; return Date.parse(`${WEDDING.y}-${String(WEDDING.m).padStart(2,"0")}-${String(WEDDING.d).padStart(2,"0")}T${t}:00${TZ}`); }
+function baseUrl(){ return (state.cfg.baseUrl || BASE_URL || "").replace(/#.*$/,""); }
+function guestLink(id){ const b = baseUrl(); return b ? `${b}#inv-${id}` : ""; }
+function memKey(){ return "gs-inv-" + (state.code || "general"); }
+function loadMem(){ try{ const m = JSON.parse(localStorage.getItem(memKey())||"{}"); state.opened=false; state.revealed=false; state.nat=m.nat||""; state.hasVisa=!!m.hasVisa; }catch(e){ state.opened=false; state.revealed=false; } }
+function saveMem(){ try{ localStorage.setItem(memKey(), JSON.stringify({opened:state.opened, revealed:state.revealed, nat:state.nat, hasVisa:state.hasVisa})); }catch(e){} }
+const reduced = () => window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------- Almacenamiento: base de datos del artifact o modo vista previa ---------- */
+function makeSupabaseStore(sb){
+  const L = {cfg:new Set(), guests:new Set(), rsvps:new Set(), inv:new Map()};
+  const toGuest = r => ({id:r.id, name:r.name, companions:r.companions, companionNames:r.companion_names||"", origin:r.origin||"CASA", phone:r.phone||"", createdAt:Date.parse(r.created_at)||0});
+  const toRsvp = r => {
+    const comps = Array.isArray(r.companions) ? r.companions : [];
+    return {attending:!!r.attending, count:r.count, companions:comps, names:comps.filter(c=>c.attending).map(c=>c.name).filter(Boolean).join(", "),
+      diet:r.diet||"", lodging:r.lodging||"", message:r.message||"", updatedAt:Date.parse(r.updated_at)||0};
+  };
+  async function loadCfg(){
+    const {data, error} = await sb.from("config").select("data").eq("id",1).maybeSingle();
+    if(error) throw error;
+    const d = (data && data.data) || {};
+    L.cfg.forEach(f=>f(d, {fromCache:false}));
+  }
+  async function loadGuests(){
+    const {data, error} = await sb.from("guests").select("*");
+    if(error) throw error;
+    const g = (data||[]).map(toGuest); L.guests.forEach(f=>f(g));
+  }
+  async function loadRsvps(){
+    const {data, error} = await sb.from("rsvps").select("*");
+    if(error) throw error;
+    const o = {}; (data||[]).forEach(r=>o[r.guest_id]=toRsvp(r)); L.rsvps.forEach(f=>f(o));
+  }
+  async function loadInv(code){
+    const H = L.inv.get(code); if(!H) return;
+    const {data, error} = await sb.rpc("get_invitation", {p_code:code});
+    if(error) throw error;
+    const guest = data && data.guest ? toGuest(data.guest) : false;
+    const rsvp = data && data.rsvp ? toRsvp(data.rsvp) : null;
+    H.g.forEach(f=>f(guest)); H.r.forEach(f=>f(rsvp));
+  }
+  const add = (set, fn, loader, er) => { set.add(fn); loader().catch(e=>er&&er(e)); return ()=>set.delete(fn); };
+  const inv = code => { let H = L.inv.get(code); if(!H){ H = {g:new Set(), r:new Set()}; L.inv.set(code, H); } return H; };
+  return {
+    subCfg:(cb,er)=>add(L.cfg, cb, loadCfg, er),
+    subGuests:(cb,er)=>add(L.guests, cb, loadGuests, er),
+    subRsvps:(cb,er)=>add(L.rsvps, cb, loadRsvps, er),
+    subGuest:(code,cb,er)=>{ const H = inv(code); H.g.add(cb); loadInv(code).catch(e=>{ er&&er(e); }); return ()=>H.g.delete(cb); },
+    subRsvp:(code,cb)=>{ const H = inv(code); H.r.add(cb); return ()=>H.r.delete(cb); },
+    saveGuest:async g=>{
+      const row = {id:g.id, name:g.name, companions:g.companions ?? Math.max(0,(g.seats||1)-1), companion_names:g.companionNames||"", origin:g.origin||"CASA", phone:g.phone||""};
+      const {error} = await sb.from("guests").upsert(row); if(error) throw error; await loadGuests();
+    },
+    deleteGuest:async id=>{ const {error} = await sb.from("guests").delete().eq("id", id); if(error) throw error; await Promise.all([loadGuests(), loadRsvps()]); },
+    saveRsvp:async (code,r)=>{
+      const {error} = await sb.rpc("submit_rsvp", {p_code:code, p_attending:r.attending, p_companions:r.companions||[], p_diet:r.diet||"", p_lodging:r.lodging||"", p_message:r.message||""});
+      if(error) throw error;
+      if(L.rsvps.size) await loadRsvps();
+    },
+    saveCfg:async c=>{ const {error} = await sb.from("config").upsert({id:1, data:c}); if(error) throw error; await loadCfg(); },
+    refresh:()=>Promise.all([loadGuests(), loadRsvps(), loadCfg()])
+  };
+}
+function makeDemoStore(){
+  const now = Date.now();
+  const d = {
+    cfg:{},
+    guests:{
+      ejm4fl:{name:"Familia López (ejemplo)", companions:3, companionNames:"", seats:4, origin:"QRO", phone:"", createdAt:now-3},
+      ejm2al:{name:"Ana Pérez (ejemplo)", companions:1, companionNames:"Luis Pérez", seats:2, origin:"CCS", phone:"", createdAt:now-2},
+      ejm1tc:{name:"Tía Carmen (ejemplo)", companions:0, companionNames:"", seats:1, origin:"MEX", phone:"", createdAt:now-1}
+    },
+    rsvps:{ ejm2al:{attending:true, count:2, names:"Luis Pérez", diet:"", message:"¡Ahí estaremos!", updatedAt:now} }
+  };
+  const subs = new Set();
+  const emit = () => subs.forEach(f => f());
+  const on = fn => { subs.add(fn); setTimeout(fn,0); return () => subs.delete(fn); };
+  return {
+    subCfg:cb=>on(()=>cb({...d.cfg},{fromCache:false})),
+    subGuests:cb=>on(()=>cb(Object.entries(d.guests).map(([id,g])=>({id,...g})))),
+    subRsvps:cb=>on(()=>cb({...d.rsvps})),
+    subGuest:(code,cb)=>on(()=>cb(d.guests[code]?{id:code,...d.guests[code]}:false)),
+    subRsvp:(code,cb)=>on(()=>cb(d.rsvps[code]||null)),
+    saveGuest:async g=>{const {id,...rest}=g; d.guests[id]=rest; emit();},
+    deleteGuest:async id=>{delete d.guests[id]; delete d.rsvps[id]; emit();},
+    saveRsvp:async (code,r)=>{d.rsvps[code]=r; emit();},
+    saveCfg:async c=>{d.cfg={...c}; emit();}
+  };
+}
+
+/* ---------- Rutas ---------- */
+function route(){
+  const h = decodeURIComponent(location.hash.slice(1));
+  subsGuest.forEach(u=>{try{u()}catch(e){}}); subsGuest = [];
+  state.editing = false;
+  if(h === "admin"){ state.view = state.canEdit ? "admin" : "login"; render(); window.scrollTo(0,0); return; }
+  state.view = "guest";
+  state.code = h.startsWith("inv-") ? h.slice(4) : null;
+  state.guest = null; state.rsvp = null;
+  loadMem();
+  if(state.code && state.store){
+    subsGuest.push(state.store.subGuest(state.code, g=>{ state.guest=g; renderStage(); renderRsvp(); }, ()=>{}));
+    subsGuest.push(state.store.subRsvp(state.code, r=>{ state.rsvp=r; renderRsvp(); }, ()=>{}));
+  }
+  render();
+}
+function currentGuest(){
+  if(!state.code) return {name:"Invitado de ejemplo", companions:1, companionNames:"", origin:"CASA", sample:true};
+  if(state.guest === false) return {name:"Invitado", seats:1, origin:"CASA", missing:true};
+  return state.guest || {name:"…", seats:1, origin:"CASA", loading:true};
+}
+
+/* ---------- Render general ---------- */
+function render(){
+  renderTop();
+  const admin = state.view === "admin" || state.view === "login";
+  $("#admin").hidden = !admin;
+  $("#stage").hidden = admin;
+  $("#sections").hidden = admin || !(state.opened && state.revealed);
+  if(state.view === "login"){ renderLogin(); }
+  else if(admin){ renderAdmin(); }
+  else { renderStage(); renderSections(); }
+}
+function renderTop(){
+  let html = "";
+  if(state.canEdit){
+    html = state.view === "admin"
+      ? `<button class="pill-btn" data-action="refresh">Actualizar</button> <button class="pill-btn" data-action="go-invite">Ver invitación</button>${state.sb ? ` <button class="pill-btn" data-action="logout">Salir</button>` : ""}`
+      : `<button class="pill-btn" data-action="go-admin">Panel de invitados</button>`;
+  }
+  $("#topActions").innerHTML = html;
+  let b = "";
+  if(state.demo) b = "Vista previa sin base de datos: llena config.js para guardar invitados y confirmaciones.";
+  else if(state.loadErr) b = "Todavía no se pudo cargar la información guardada. Revisa tu conexión.";
+  $("#banner").textContent = b;
+}
+
+/* ---------- Sobre y pase de abordar ---------- */
+function barcode(seed){
+  let h = 0; for(const c of seed) h = (h*31 + c.charCodeAt(0)) >>> 0;
+  let out = "";
+  for(let i=0;i<34;i++){ h = (h*1103515245 + 12345) >>> 0; const w = 1 + (h >> 28) % 3; out += `<span style="width:${w}px"></span>`; }
+  return `<div class="barcode" aria-hidden="true">${out}</div>`;
+}
+function renderStage(){
+  if(state.view === "admin") return;
+  const g = currentGuest();
+  const el = $("#stage");
+  $("#sections").hidden = !(state.opened && state.revealed);
+  if(!state.opened){
+    el.innerHTML = `
+      <div class="intro">
+        <div class="eyebrow">Tienes un pase de abordar</div>
+        <h1>Gerardo <em>&amp;</em> Stephanie se casan</h1>
+      </div>
+      <div class="envelope" id="envelope">
+        <div class="env-back"></div>
+        <div class="env-card"><div class="mini">PASE DE ABORDAR · GS 1011</div><div class="mini-route">${esc((g.origin||"CASA").toUpperCase())} → PUJ</div></div>
+        <div class="env-front"><div class="to"><small>PARA</small><strong>${esc(g.name)}</strong></div></div>
+        <div class="env-flap"></div>
+        <button class="seal" data-action="open" aria-label="Abrir la invitación">${MONOGRAM}</button>
+      </div>
+      <p class="hint"><span class="dot"></span>Toca el sello para abrir tu invitación</p>`;
+    return;
+  }
+  const seats = seatsOf(g), comp = seats - 1;
+  const dateHtml = state.revealed
+    ? `<div class="date-big" id="dateBig"><small>${weekday()}</small>${WEDDING.d} · ${MONTHS[WEDDING.m-1]} · ${WEDDING.y}</div>`
+    : `<button class="reveal-btn" data-action="reveal">Toca para revelar</button>`;
+  el.innerHTML = `
+    <div class="pass" id="pass">
+      <div class="pass-top"><span>PASE DE ABORDAR</span><b>GS AIR · VUELO 1011</b></div>
+      <div class="route">
+        <div><div class="code">${esc((g.origin||"CASA").toUpperCase())}</div><div class="city">${g.origin && g.origin.toUpperCase()!=="CASA" ? "Tu ciudad" : "Tu casa"}</div></div>
+        <div class="plane" aria-hidden="true"><i></i>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M21 15.5v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V8.5l-8 5v2l8-2.5V18l-2 1.5V21l3.5-1 3.5 1v-1.5L13 18v-5z"/></svg>
+        <i></i></div>
+        <div class="to-side"><div class="code">PUJ</div><div class="city">Punta Cana</div></div>
+      </div>
+      <div class="fields">
+        <div class="field wide"><span class="lbl">${comp?"Pasajeros":"Pasajero"}</span><div class="v">${esc(g.name)}${comp?` <span class="plus">+ ${compText(comp)}</span>`:""}</div></div>
+        <div class="field"><span class="lbl">Vuelo</span><div class="v">GS 1011</div></div>
+        <div class="field"><span class="lbl">${plural(seats,"Asiento","Asientos")}</span><div class="v">${seats} ${plural(seats,"pase","pases")}</div></div>
+        <div class="field"><span class="lbl">Puerta</span><div class="v">Playa · Gazebo</div></div>
+        <div class="field"><span class="lbl">Embarque</span><div class="v">${state.cfg.ceremonyTime ? esc(fmtTime(state.cfg.ceremonyTime)) : "Por confirmar"}</div></div>
+        <div class="field wide"><span class="lbl">Fecha de salida</span>${dateHtml}</div>
+      </div>
+      <div class="perf"></div>
+      <div class="stub">
+        <div><div class="names">${COUPLE}</div><div class="cls">Clase: familia y amigos</div></div>
+        ${barcode(state.code || "gs1011")}
+      </div>
+    </div>
+    ${state.revealed ? "" : `<p class="hint">Revela la fecha para ver todos los detalles del viaje</p>`}
+    <p style="margin-top:14px"><button class="ghost" data-action="replay">Volver a abrir el sobre</button></p>`;
+}
+function animateSections(){
+  const sec = $("#sections"); if(!sec || reduced()) return;
+  sec.classList.remove("enter"); void sec.offsetWidth; sec.classList.add("enter");
+}
+function openEnvelope(){
+  const env = $("#envelope"); if(!env) return;
+  env.classList.add("open");
+  setTimeout(()=>{
+    state.opened = true; saveMem(); renderStage();
+    const p = $("#pass"); if(p && !reduced()) p.classList.add("enter");
+    if(state.revealed) animateSections();
+  }, reduced() ? 0 : 1500);
+}
+
+/* ---------- Video de revelación ---------- */
+function openPlayer(){
+  const box = $("#player"), media = $("#playerMedia"), bar = $("#playerBar");
+  box.hidden = false; bar.style.transition = "none"; bar.style.width = "0";
+  const vid = state.localVideo || VIDEO_SRC;
+  if(vid){
+    media.innerHTML = `<video id="vid" playsinline preload="auto" src="${esc(vid)}"></video>`;
+    const v = $("#vid");
+    v.addEventListener("timeupdate", ()=>{ if(v.duration) bar.style.width = (100*v.currentTime/v.duration)+"%"; });
+    v.addEventListener("ended", finishReveal);
+    v.addEventListener("error", ()=>{ media.innerHTML = placeholder(); fakeRun(); });
+    v.play().catch(()=>{ v.controls = true; });
+  } else {
+    media.innerHTML = placeholder();
+    fakeRun();
+  }
+}
+function placeholder(note){
+  return `<div class="ph"><div class="sun"></div><div class="sea"><div class="wave" style="top:20%"></div><div class="wave" style="top:45%;animation-delay:-1s"></div><div class="wave" style="top:70%;animation-delay:-2s"></div></div>
+    <div class="txt"><strong>Aquí irá su video</strong><small>${esc(note || "Vista previa · 6 segundos")}</small></div></div>`;
+}
+function fakeRun(){
+  const bar = $("#playerBar");
+  requestAnimationFrame(()=>{ bar.style.transition = "width 6s linear"; bar.style.width = "100%"; });
+  clearTimeout(playerTimer); playerTimer = setTimeout(finishReveal, 6000);
+}
+function finishReveal(){
+  clearTimeout(playerTimer);
+  const v = $("#vid"); if(v){ try{ v.pause(); }catch(e){} }
+  $("#player").hidden = true; $("#playerMedia").innerHTML = "";
+  if(state.view !== "guest") return;
+  const first = !state.revealed;
+  state.revealed = true; saveMem(); renderStage(); renderCountdown();
+  if(first && !reduced()){ const d = $("#dateBig"); if(d) d.classList.add("just"); }
+  animateSections();
+}
+
+/* ---------- Secciones ---------- */
+function renderSections(){
+  const c = state.cfg;
+  $("#sections").innerHTML = `
+    <section class="section" aria-labelledby="h-cd">
+      <div class="eyebrow">Próximo embarque</div>
+      <h2 id="h-cd">Cuenta regresiva</h2>
+      <div id="countdown"></div>
+    </section>
+    <section class="section" aria-labelledby="h-it">
+      <div class="eyebrow">Itinerario</div>
+      <h2 id="h-it">Un día frente al mar</h2>
+      <ul class="timeline">
+        <li><div class="t">${c.ceremonyTime ? esc(fmtTime(c.ceremonyTime)) : "Por confirmar"}</div><div><h3>Ceremonia</h3><p>En la playa, en un gazebo frente al mar.</p></div></li>
+        <li><div class="t">${c.receptionTime ? esc(fmtTime(c.receptionTime)) : "Por confirmar"}</div><div><h3>Recepción</h3><p>Cena, brindis y fiesta para celebrar juntos.</p></div></li>
+      </ul>
+      <p class="muted" style="margin-top:12px">Lugar: ${tbd(c.venue)}</p>
+    </section>
+    <section class="section" aria-labelledby="h-de">
+      <div class="eyebrow">Destino</div>
+      <h2 id="h-de">Punta Cana, República Dominicana</h2>
+      <p>Llega al Aeropuerto Internacional de Punta Cana, código <span class="mono">PUJ</span>.</p>
+      <p>Reserva tu vuelo y hospedaje con anticipación.</p>
+      <a class="link-btn" href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(c.venue ? c.venue + ", Punta Cana" : "Punta Cana, República Dominicana")}" target="_blank" rel="noopener">Ver en el mapa</a>
+    </section>
+    <section class="section" aria-labelledby="h-ho">
+      <div class="eyebrow">Hospedaje</div>
+      <h2 id="h-ho">Dónde quedarte</h2>
+      ${c.hotelName ? `<div class="hotel">
+        <div class="eyebrow">Tarifa especial para invitados</div>
+        <h3>${esc(c.hotelName)}</h3>
+        ${c.hotelRate ? `<p class="rate">${esc(c.hotelRate)}</p>` : ""}
+        ${c.hotelCode ? `<div class="code">Código: ${esc(c.hotelCode)}</div>` : ""}
+        ${c.hotelDeadline ? `<p class="muted">Reserva antes del ${esc(fmtDate(c.hotelDeadline))} para conservar la tarifa.</p>` : ""}
+        ${/^https:\/\//.test(c.hotelUrl||"") ? `<a class="link-btn" href="${esc(c.hotelUrl)}" target="_blank" rel="noopener">Reservar con tarifa especial</a>` : ""}
+      </div>` : `<p>Estamos cerrando un acuerdo con un hotel para darles una tarifa especial. Aquí aparecerán los datos para reservar. <span class="tbd">Por confirmar</span></p>`}
+      <p>Si prefieres hospedarte en otro lugar, con toda libertad. Solo ten a la mano la dirección, porque la necesitarás para el e-Ticket de migración.</p>
+    </section>
+    <section class="section" aria-labelledby="h-mg" id="travelSection">
+      <div class="eyebrow">Migración</div>
+      <h2 id="h-mg">Requisitos según tu pasaporte</h2>
+      <div class="req-pick">
+        <div class="f"><label for="nat">¿De qué país es el pasaporte con el que viajarás?</label>
+          <select id="nat"><option value="">Elige tu país</option>${NATIONS.map(n=>`<option ${state.nat===n?"selected":""}>${n}</option>`).join("")}<option value="otro" ${state.nat==="otro"?"selected":""}>Otro país</option></select></div>
+        <label class="chk" for="hasVisa"><input type="checkbox" id="hasVisa" ${state.hasVisa?"checked":""}><span>Tengo visa vigente o residencia legal de Estados Unidos, Canadá, Reino Unido o algún país Schengen</span></label>
+      </div>
+      <div id="travelResult"></div>
+    </section>
+    <section class="section" aria-labelledby="h-eq">
+      <div class="eyebrow">Equipaje</div>
+      <h2 id="h-eq">Código de vestimenta</h2>
+      <p>${c.dressCode ? esc(c.dressCode) : `<span class="tbd">Por confirmar</span>`}</p>
+      <p class="muted">La ceremonia será sobre la arena: piensa en telas ligeras y calzado cómodo para playa.</p>
+    </section>
+    <section class="section" aria-labelledby="h-re">
+      <div class="eyebrow">Regalos</div>
+      <h2 id="h-re">Tu presencia es nuestro regalo</h2>
+      <p>Sabemos que viajar hasta allá es un gran esfuerzo, y que nos acompañes ya es más que suficiente. Si aun así quieres tener un detalle con nosotros, puedes hacerlo con un depósito opcional.</p>
+      <button class="ghost" data-action="toggle-gift" aria-expanded="false" id="giftBtn">Ver datos para depósito</button>
+      <div class="gift-box" id="giftBox" hidden>${c.gift ? esc(c.gift) : "Datos por agregar"}</div>
+    </section>
+    <section class="section" aria-labelledby="h-rs" id="rsvpSection">
+      <div class="eyebrow">Confirma tu asiento</div>
+      <h2 id="h-rs">¿Nos acompañas?</h2>
+      <div id="rsvp"></div>
+    </section>
+    <footer><div class="names">${COUPLE}</div><div class="eyebrow" style="margin-top:6px">11 · 10 · 2027 · Punta Cana</div></footer>`;
+  renderCountdown();
+  renderTravel();
+  renderRsvp();
+}
+function renderTravel(){
+  const el = $("#travelResult"); if(!el) return;
+  const n = state.nat;
+  if(!n){ el.innerHTML = `<p class="muted">Elige tu país para ver qué necesitas para entrar a República Dominicana.</p>`; return; }
+  let badge, head;
+  if(n === "otro"){
+    badge = `<span class="badge wait">Revisa</span>`;
+    head = `Consulta tu país en el <a href="${MIREX_URL}" target="_blank" rel="noopener">verificador oficial de la Cancillería dominicana</a>.`;
+  } else if(!VISA_REQUIRED.has(n)){
+    badge = `<span class="badge ok">Sin visa</span>`;
+    head = `Con pasaporte de ${esc(n)} no necesitas visa para entrar como turista.`;
+  } else if(state.hasVisa){
+    badge = `<span class="badge ok">Sin visa</span>`;
+    head = `Con pasaporte de ${esc(n)} normalmente necesitarías visa, pero tu visa o residencia de EE. UU., Canadá, Reino Unido o Schengen te exenta. Debe estar vigente al viajar.`;
+  } else {
+    badge = `<span class="badge no">Visa necesaria</span>`;
+    head = `Con pasaporte de ${esc(n)} necesitas tramitar una visa de turista dominicana en un consulado antes de viajar.`;
+  }
+  const passport = PASSPORT_FLEX.has(n)
+    ? `Lleva tu pasaporte con al menos 6 meses de vigencia. Hasta el 31 de diciembre de 2026 a tu país le basta con que esté vigente durante la estancia, pero esa medida tiene fecha de vencimiento: revísala antes de viajar.`
+    : `Lleva tu pasaporte con al menos 6 meses de vigencia al llegar.`;
+  const visaTip = VISA_REQUIRED.has(n) && !state.hasVisa
+    ? `<li><b>Visa</b>Tramítala con tiempo: la Cancillería indica entre 1 y 10 días hábiles, y para pedirla el pasaporte debe tener al menos 6 meses de vigencia. <a href="${MIREX_URL}" target="_blank" rel="noopener">Ver requisitos oficiales</a></li>` : "";
+  el.innerHTML = `<div class="req-card">
+    <div class="req-head">${badge}<strong>${head}</strong></div>
+    <ul class="req-list">
+      ${visaTip}
+      <li><b>Pasaporte</b>${passport}</li>
+      <li><b>e-Ticket</b>Llena el formulario gratuito de entrada en <a href="${ETICKET_URL}" target="_blank" rel="noopener">eticket.migracion.gob.do</a> antes de documentar tu vuelo y guarda el código QR. Una persona puede registrar hasta 6 familiares. Usa solo el sitio oficial: hay páginas que cobran por este trámite.</li>
+      <li><b>Al llegar</b>Boleto de regreso, la dirección donde te hospedarás y medios suficientes para tu estancia.</li>
+      <li><b>Estancia</b>Si te quedas más de 30 días, pagarás un cargo adicional al salir.</li>
+    </ul>
+    <div class="req-foot">Información revisada en noviembre de 2026. Las reglas pueden cambiar: confírmalas en el <a href="${MIREX_URL}" target="_blank" rel="noopener">sitio de la Cancillería</a> antes de comprar tu vuelo.</div>
+  </div>`;
+}
+function renderCountdown(){
+  const el = $("#countdown"); if(!el) return;
+  clearInterval(countdownTimer);
+  if(!state.revealed){
+    el.innerHTML = `<div class="locked">Revela la fecha en tu pase de abordar para iniciar la cuenta regresiva.</div>`;
+    return;
+  }
+  el.innerHTML = `<div class="cd"><div><b id="cdD">0</b><small>días</small></div><div><b id="cdH">0</b><small>horas</small></div><div><b id="cdM">0</b><small>min</small></div><div><b id="cdS">0</b><small>seg</small></div></div>
+    ${state.cfg.ceremonyTime ? "" : `<p class="muted" style="margin-top:10px">Contamos hasta el inicio del día; la hora de la ceremonia está por confirmar.</p>`}`;
+  const tick = () => {
+    let s = Math.max(0, Math.floor((targetMs() - Date.now())/1000));
+    const D = Math.floor(s/86400); s%=86400; const H=Math.floor(s/3600); s%=3600; const M=Math.floor(s/60); const S=s%60;
+    const set=(id,v)=>{const n=document.getElementById(id); if(n) n.textContent=v;};
+    set("cdD",D); set("cdH",String(H).padStart(2,"0")); set("cdM",String(M).padStart(2,"0")); set("cdS",String(S).padStart(2,"0"));
+  };
+  tick(); countdownTimer = setInterval(tick, 1000);
+}
+function compNames(g){
+  const comp = seatsOf(g) - 1;
+  const raw = (g.companionNames||"").split(/\s*(?:,|;|\sy\s|\se\s)\s*/).map(x=>x.trim()).filter(Boolean);
+  return raw.length === comp ? raw : Array(comp).fill("");
+}
+function partyText(g){
+  const comp = seatsOf(g) - 1;
+  if(!comp) return `Esta invitación es para <strong>${esc(g.name)}</strong>.`;
+  const names = (g.companionNames||"").trim();
+  return `Esta invitación es para <strong>${esc(g.name)}</strong> y ${names ? `sus acompañantes: <strong>${esc(names)}</strong>` : `<strong>${compText(comp)}</strong>`}.`;
+}
+function confirmText(g, r){
+  const comp = seatsOf(g) - 1;
+  if(!comp) return "Te esperamos en Punta Cana.";
+  const list = Array.isArray(r.companions) ? r.companions : null;
+  if(!list) return `Los esperamos a los ${r.count || seatsOf(g)} en Punta Cana.`;
+  const going = list.filter(c=>c.attending);
+  if(!going.length) return "Te esperamos en Punta Cana. Tus acompañantes no asistirán.";
+  const names = going.map(c=>c.name).filter(Boolean);
+  return `Los esperamos en Punta Cana: ${r.count} ${plural(r.count,"persona","personas")}${names.length ? " (tú, " + esc(names.join(", ")) + ")" : ""}.` + (going.length < list.length ? ` ${list.length-going.length} ${plural(list.length-going.length,"acompañante no asistirá","acompañantes no asistirán")}.` : "");
+}
+function renderRsvp(){
+  const el = $("#rsvp"); if(!el || state.view !== "guest") return;
+  const g = currentGuest();
+  const c = state.cfg;
+  const deadline = c.rsvpDeadline ? `Confirma antes del ${esc(fmtDate(c.rsvpDeadline))}.` : `Fecha límite para confirmar: <span class="tbd">por confirmar</span>`;
+  if(g.missing){ el.innerHTML = `<p>No encontramos esta invitación. Pide a los novios tu link personal.</p>`; return; }
+  if(g.loading){ el.innerHTML = `<p class="muted">Cargando tu invitación…</p>`; return; }
+  const seats = seatsOf(g), comp = seats - 1;
+  const intro = `<p>${g.sample ? "Así se verá para cada invitado. " : ""}${partyText(g)}</p><p class="muted">${deadline}</p>`;
+  const r = state.rsvp;
+  if(r && !state.editing){
+    el.innerHTML = intro + (r.attending
+      ? `<div class="stamp">CONFIRMADO</div><p>¡Qué alegría! ${confirmText(g, r)}</p>`
+      : `<div class="stamp no">NO ASISTIRÁ</div><p>Gracias por avisarnos. ${comp ? "Los" : "Te"} vamos a extrañar.</p>`)
+      + `<button class="ghost" data-action="edit-rsvp">Cambiar mi respuesta</button>`;
+    return;
+  }
+  const v = r || {};
+  const preset = compNames(g);
+  const prev = Array.isArray(v.companions) ? v.companions : [];
+  const partyHtml = comp ? `<fieldset class="party">
+      <legend>¿Quiénes asisten?</legend>
+      <div class="person"><input type="checkbox" checked disabled aria-label="${esc(g.name)} asiste"><div class="who">${esc(g.name)}<small>Invitado principal</small></div></div>
+      ${preset.map((nm,i)=>{
+        const on = prev[i] ? prev[i].attending !== false : true;
+        const val = prev[i] && prev[i].name ? prev[i].name : nm;
+        return `<div class="person ${on?"":"off"}" id="pc-${i}"><input type="checkbox" id="c-att-${i}" ${on?"checked":""} aria-label="Acompañante ${i+1} asiste">
+          ${nm ? `<label class="who" for="c-att-${i}">${esc(nm)}<small>Acompañante</small></label><input type="hidden" id="c-name-${i}" value="${esc(nm)}">`
+               : `<div class="f"><label for="c-name-${i}" style="font-size:13px;margin-bottom:4px">Acompañante ${i+1}</label><input id="c-name-${i}" value="${esc(val)}" placeholder="Nombre"></div>`}
+        </div>`;}).join("")}
+      <p class="muted" style="margin:4px 0 0">Desmarca a quien no pueda asistir.</p>
+    </fieldset>` : "";
+  el.innerHTML = intro + `
+    <form class="rsvp-form" id="rsvpForm" novalidate>
+      <fieldset class="choice">
+        <legend>${comp ? "¿Van a asistir?" : "¿Vas a asistir?"}</legend>
+        <div><input type="radio" name="att" id="att-yes" value="yes" ${v.attending!==false?"checked":""}><label for="att-yes">${comp ? "Sí, ahí estaremos" : "Sí, ahí estaré"}</label></div>
+        <div><input type="radio" name="att" id="att-no" value="no" ${v.attending===false?"checked":""}><label for="att-no">${comp ? "No podremos ir" : "No podré ir"}</label></div>
+      </fieldset>
+      <div class="yes-only" id="yesOnly">
+        ${partyHtml}
+        <div class="f" style="margin-bottom:14px"><label for="r-lodg">¿Dónde planeas hospedarte?</label><select id="r-lodg"><option value="">Elige una opción</option>${Object.entries(LODGING).map(([k,t])=>`<option value="${k}" ${v.lodging===k?"selected":""}>${t}</option>`).join("")}</select></div>
+        <div class="f"><label for="r-diet">Alergias o restricciones alimentarias</label><input id="r-diet" value="${esc(v.diet||"")}" placeholder="Opcional"></div>
+      </div>
+      <div class="f"><label for="r-msg">Mensaje para los novios</label><textarea id="r-msg" placeholder="Opcional">${esc(v.message||"")}</textarea></div>
+      <div><button class="primary" type="submit" id="r-submit">Confirmar mi respuesta</button> <span class="err" id="r-err"></span></div>
+    </form>`;
+  syncYesOnly();
+}
+function syncYesOnly(){ const y=$("#att-yes"), b=$("#yesOnly"); if(y&&b) b.hidden = !y.checked; }
+async function submitRsvp(){
+  const g = currentGuest();
+  const attending = $("#att-yes").checked;
+  const comp = seatsOf(g) - 1;
+  const companions = [];
+  for(let i=0;i<comp;i++){
+    const cb = $("#c-att-"+i), nm = $("#c-name-"+i);
+    companions.push({name: nm ? nm.value.trim().slice(0,80) : "", attending: attending && (cb ? cb.checked : true)});
+  }
+  const going = companions.filter(c=>c.attending);
+  const r = {
+    attending,
+    count: attending ? 1 + going.length : 0,
+    companions,
+    names: going.map((c,i)=>c.name || "Acompañante").join(", "),
+    diet: attending ? $("#r-diet").value.trim().slice(0,300) : "",
+    lodging: attending ? ($("#r-lodg").value || "") : "",
+    message: $("#r-msg").value.trim().slice(0,1000),
+    updatedAt: Date.now()
+  };
+  if(g.sample){ state.rsvp = r; state.editing=false; renderRsvp(); return; }
+  const btn = $("#r-submit"), err = $("#r-err");
+  btn.disabled = true; err.textContent = "";
+  try{ await state.store.saveRsvp(state.code, r); state.rsvp = r; state.editing = false; renderRsvp(); }
+  catch(e){ btn.disabled = false; err.textContent = "No se pudo guardar tu respuesta. Intenta de nuevo en un momento."; }
+}
+
+/* ---------- Panel de invitados ---------- */
+function statusOf(id){
+  const r = state.rsvps[id];
+  if(!r) return {cls:"wait", txt:"Pendiente"};
+  const g = state.guests.find(x=>x.id===id);
+  const total = seatsOf(g), n = r.count != null ? Number(r.count) : total;
+  return r.attending ? {cls:"ok", txt: n < total ? `Confirmado · ${n} de ${total}` : `Confirmado · ${n}`} : {cls:"no", txt:"No asistirá"};
+}
+function renderAdmin(){
+  const gs = [...state.guests].sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
+  const seats = gs.reduce((s,g)=>s+seatsOf(g),0);
+  let yes=0, no=0, pending=0, inHotel=0;
+  gs.forEach(g=>{ const r=state.rsvps[g.id]; if(!r) pending++; else if(r.attending){ const n = r.count != null ? Number(r.count) : seatsOf(g); yes += n; if(r.lodging==="hotel") inHotel += n; } else no++; });
+  const c = state.cfg;
+  const rows = gs.length ? gs.map(g=>{
+    const st = statusOf(g.id), r = state.rsvps[g.id], link = guestLink(g.id);
+    const wa = link ? `https://wa.me/${(g.phone||"").replace(/\D/g,"")}?text=${encodeURIComponent(`¡Hola ${g.name}! Gerardo y Stephanie te invitan a su boda en Punta Cana. Abre tu pase de abordar aquí: ${link}`)}` : "";
+    const comp = seatsOf(g) - 1;
+    if(state.editGuest === g.id) return `<div class="guest"><form class="gform edit-form" id="editForm" data-id="${g.id}" novalidate>${guestFields("e", g)}
+      <div class="full-row"><button class="primary" type="submit">Guardar cambios</button> <button type="button" class="ghost" data-action="cancel-edit">Cancelar</button> <span class="err" id="e-err"></span></div></form></div>`;
+    return `<div class="guest">
+      <div><div class="nm">${esc(g.name)}${comp?` <span class="plus">+ ${compText(comp)}</span>`:""}</div><div class="meta">${comp ? (g.companionNames ? "Con " + esc(g.companionNames) : "Acompañantes sin nombre") : "Sin acompañantes"} · ${esc((g.origin||"CASA").toUpperCase())} → PUJ${g.phone?` · ${esc(g.phone)}`:""}</div></div>
+      <div><span class="status ${st.cls}">${st.txt}</span></div>
+      ${r ? `<details><summary>Ver respuesta</summary>${Array.isArray(r.companions) && r.companions.length ? `<div>Acompañantes: ${r.companions.map((c,i)=>`${esc(c.name||"Acompañante "+(i+1))} ${c.attending?"(asiste)":"(no asiste)"}`).join(", ")}</div>` : (r.names?`<div>Acompañantes: ${esc(r.names)}</div>`:"")}${r.attending && r.lodging?`<div>Hospedaje: ${esc(LODGING[r.lodging]||r.lodging)}</div>`:""}${r.diet?`<div>Alimentación: ${esc(r.diet)}</div>`:""}${r.message?`<div>Mensaje: “${esc(r.message)}”</div>`:""}${!(r.companions&&r.companions.length)&&!r.names&&!r.diet&&!r.message?"<div>Sin comentarios.</div>":""}</details>` : ""}
+      <div class="actions">
+        <button class="ghost" data-action="copy" data-id="${g.id}" ${link?"":"disabled"}>Copiar link</button>
+        ${wa?`<a class="ghost" href="${esc(wa)}" target="_blank" rel="noopener">Enviar por WhatsApp</a>`:""}
+        <button class="ghost" data-action="view-guest" data-id="${g.id}">Ver su invitación</button>
+        <button class="ghost" data-action="edit-guest" data-id="${g.id}">Editar</button>
+        <button class="ghost danger" data-action="delete" data-id="${g.id}">${state.confirmDelete===g.id?"¿Eliminar? Toca otra vez":"Eliminar"}</button>
+      </div>
+      ${state.copyFor===g.id?`<div class="copybox"><input readonly value="${esc(link)}" aria-label="Link de ${esc(g.name)}"></div>`:""}
+    </div>`;
+  }).join("") : `<div class="empty">Todavía no hay invitados. Agrega el primero arriba.</div>`;
+
+  $("#admin").innerHTML = `
+    <div class="eyebrow">Solo para los novios</div>
+    <h1>Lista de pasajeros</h1>
+    <div class="tiles">
+      <div class="tile"><b>${gs.length}</b><small>Invitaciones</small></div>
+      <div class="tile"><b>${seats}</b><small>Personas invitadas</small></div>
+      <div class="tile ok"><b>${yes}</b><small>Personas confirmadas</small></div>
+      <div class="tile no"><b>${no}</b><small>Invitaciones que no asistirán</small></div>
+      <div class="tile wait"><b>${pending}</b><small>Sin responder</small></div>
+      <div class="tile"><b>${inHotel}</b><small>Personas en el hotel</small></div>
+    </div>
+    <div class="card">
+      <h2>Agregar invitado</h2>
+      <form class="gform" id="addForm" novalidate>${guestFields("g")}
+        <div class="full-row"><button class="primary" type="submit">Agregar invitado</button></div>
+      </form>
+      <p class="muted" style="margin:10px 0 0">Ustedes deciden si la invitación incluye acompañantes y cuántos; el invitado solo confirma si asiste. Origen es el código de 3 o 4 letras que sale en el pase (ej. QRO, MEX, CCS); vacío dice CASA.</p>
+      <p class="err" id="g-err"></p>
+    </div>
+    <div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px"><h2 style="margin:0">Invitados</h2><button class="ghost" data-action="csv" ${gs.length?"":"disabled"}>Descargar CSV</button></div>${!baseUrl()?`<p class="muted">Para copiar links personalizados, agrega la URL de la invitación en Ajustes.</p>`:""}${rows}</div>
+    <div class="card">
+      <h2>Ajustes del evento</h2>
+      <form id="cfgForm" class="cfg-grid" novalidate>
+        <div class="f"><label for="c-ct">Hora de la ceremonia</label><input id="c-ct" type="time" value="${esc(c.ceremonyTime||"")}"></div>
+        <div class="f"><label for="c-rt">Hora de la recepción</label><input id="c-rt" type="time" value="${esc(c.receptionTime||"")}"></div>
+        <div class="f full"><label for="c-venue">Lugar</label><input id="c-venue" value="${esc(c.venue||"")}" placeholder="Ej. nombre del hotel o club de playa"></div>
+        <div class="f full"><label for="c-dress">Código de vestimenta</label><input id="c-dress" value="${esc(c.dressCode||"")}" placeholder="Ej. Formal de playa, tonos claros"></div>
+        <div class="f full"><label for="c-gift">Datos para depósito</label><textarea id="c-gift" placeholder="Banco, titular y número para transferencias">${esc(c.gift||"")}</textarea></div>
+        <div class="f"><label for="c-dl">Fecha límite para confirmar</label><input id="c-dl" type="date" value="${esc(c.rsvpDeadline||"")}"></div>
+        <div class="f"><label for="c-url">URL de la invitación</label><input id="c-url" value="${esc(c.baseUrl||BASE_URL)}" placeholder="https://…"></div>
+        <h3>Hospedaje</h3>
+        <div class="f full"><label for="c-hname">Hotel con tarifa especial</label><input id="c-hname" value="${esc(c.hotelName||"")}" placeholder="Nombre del hotel"></div>
+        <div class="f full"><label for="c-hrate">Detalles de la tarifa</label><textarea id="c-hrate" placeholder="Ej. Habitación doble todo incluido desde US$180 por noche">${esc(c.hotelRate||"")}</textarea></div>
+        <div class="f"><label for="c-hcode">Código de reservación</label><input id="c-hcode" value="${esc(c.hotelCode||"")}" placeholder="Opcional"></div>
+        <div class="f"><label for="c-hdl">Reservar antes del</label><input id="c-hdl" type="date" value="${esc(c.hotelDeadline||"")}"></div>
+        <div class="f full"><label for="c-hurl">Link para reservar</label><input id="c-hurl" value="${esc(c.hotelUrl||"")}" placeholder="https://…"></div>
+        <div class="full"><button class="primary" type="submit">Guardar ajustes</button>${state.savedCfg?`<span class="saved-note">Guardado</span>`:""} <span class="err" id="c-err"></span></div>
+      </form>
+    </div>
+    <div class="card">
+      <h2>Video de revelación</h2>
+      <p class="muted">El video vive en el repositorio: súbelo a la carpeta <span class="mono">video/</span> con el nombre <span class="mono">revelacion.mp4</span>. Si no existe, se muestra la animación de ejemplo.</p>
+      <p class="muted">Para probar otro video sin subirlo, elígelo aquí. Solo se verá en esta pantalla.</p>
+      <input type="file" id="videoFile" accept="video/mp4,video/webm" aria-label="Elegir video de prueba">
+      <p class="err" id="v-err"></p>
+    </div>`;
+}
+function guestFields(p, g){
+  const comp = g ? seatsOf(g) - 1 : 0;
+  const origin = g && g.origin && g.origin !== "CASA" ? g.origin : "";
+  return `
+    <div class="f f-name"><label for="${p}-name">Nombre del invitado</label><input id="${p}-name" value="${esc(g?.name||"")}" placeholder="Ej. Ana Pérez o Familia López" maxlength="80"></div>
+    <div class="f"><span class="lbl-row" id="${p}-hc-l">¿Incluye acompañantes?</span>
+      <div class="seg" role="radiogroup" aria-labelledby="${p}-hc-l"><input type="radio" name="${p}-hc" id="${p}-hc-no" value="no" ${comp?"":"checked"}><label for="${p}-hc-no">No</label><input type="radio" name="${p}-hc" id="${p}-hc-yes" value="yes" ${comp?"checked":""}><label for="${p}-hc-yes">Sí</label></div></div>
+    <div class="f" id="${p}-nwrap" ${comp?"":"hidden"}><label for="${p}-n">¿Cuántos acompañantes?</label><input id="${p}-n" type="number" min="1" max="11" value="${comp||1}"></div>
+    <div class="f" id="${p}-cnwrap" ${comp?"":"hidden"}><label for="${p}-cn">Nombres de acompañantes (opcional)</label><input id="${p}-cn" value="${esc(g?.companionNames||"")}" placeholder="Ej. Luis Pérez" maxlength="200"></div>
+    <div class="f"><label for="${p}-origin">Origen</label><input id="${p}-origin" maxlength="4" value="${esc(origin)}" placeholder="QRO"></div>
+    <div class="f"><label for="${p}-phone">WhatsApp (opcional)</label><input id="${p}-phone" value="${esc(g?.phone||"")}" inputmode="tel" placeholder="52 442 123 4567"></div>`;
+}
+function readGuestFields(p){
+  const has = $(`#${p}-hc-yes`).checked;
+  const companions = has ? Math.min(11, Math.max(1, Number($(`#${p}-n`).value)||1)) : 0;
+  return {
+    name: $(`#${p}-name`).value.trim().slice(0,80),
+    companions, seats: 1 + companions,
+    companionNames: has ? $(`#${p}-cn`).value.trim().slice(0,200) : "",
+    origin: ($(`#${p}-origin`).value.trim().toUpperCase().replace(/[^A-Z]/g,"")||"CASA").slice(0,4),
+    phone: $(`#${p}-phone`).value.trim().slice(0,30)
+  };
+}
+async function addGuest(){
+  const err = $("#g-err"); err.textContent = "";
+  const f = readGuestFields("g");
+  if(!f.name){ err.textContent = "Escribe el nombre como aparecerá en la invitación."; $("#g-name").focus(); return; }
+  try{ await state.store.saveGuest({id:genCode(), ...f, createdAt:Date.now()}); if(document.activeElement) document.activeElement.blur(); renderAdmin(); }
+  catch(e){ err.textContent = "No se pudo guardar. Solo los novios pueden agregar invitados."; }
+}
+async function saveEdit(id){
+  const err = $("#e-err"); err.textContent = "";
+  const f = readGuestFields("e");
+  if(!f.name){ err.textContent = "El nombre no puede quedar vacío."; return; }
+  const old = state.guests.find(x=>x.id===id) || {};
+  try{ await state.store.saveGuest({...old, ...f, id}); state.editGuest = null; renderAdmin(); }
+  catch(e){ err.textContent = "No se pudieron guardar los cambios."; }
+}
+async function saveCfg(){
+  const next = {
+    ...state.cfg,
+    ceremonyTime:$("#c-ct").value, receptionTime:$("#c-rt").value,
+    venue:$("#c-venue").value.trim().slice(0,160), dressCode:$("#c-dress").value.trim().slice(0,200),
+    gift:$("#c-gift").value.trim().slice(0,600), rsvpDeadline:$("#c-dl").value,
+    baseUrl:$("#c-url").value.trim().slice(0,300),
+    hotelName:$("#c-hname").value.trim().slice(0,120), hotelRate:$("#c-hrate").value.trim().slice(0,600),
+    hotelCode:$("#c-hcode").value.trim().slice(0,60), hotelDeadline:$("#c-hdl").value,
+    hotelUrl:$("#c-hurl").value.trim().slice(0,400)
+  };
+  try{ await state.store.saveCfg(next); state.cfg = next; state.savedCfg = true; renderAdmin(); setTimeout(()=>{state.savedCfg=false;},2500); }
+  catch(e){ $("#c-err").textContent = "No se pudieron guardar los ajustes."; }
+}
+function uploadVideo(file){
+  if(!file) return;
+  state.localVideo = URL.createObjectURL(file);
+  $("#v-err").textContent = "Listo. Abre la invitación y toca la fecha para verlo.";
+}
+
+/* ---------- Exportar ---------- */
+function downloadCsv(){
+  const head = ["Invitado","Acompañantes","Nombres de acompañantes","Estado","Personas que asisten","Quiénes asisten","Hospedaje","Alimentación","Mensaje","WhatsApp","Origen","Link"];
+  const rows = [...state.guests].sort((a,b)=>(a.createdAt||0)-(b.createdAt||0)).map(g=>{
+    const r = state.rsvps[g.id];
+    const estado = !r ? "Pendiente" : r.attending ? "Confirmado" : "No asistirá";
+    const comps = r && Array.isArray(r.companions) ? r.companions : [];
+    const quienes = r && r.attending ? [g.name, ...(comps.length ? comps.filter(c=>c.attending).map(c=>c.name||"Acompañante") : (r.names ? [r.names] : []))].join(", ") : "";
+    return [g.name, seatsOf(g)-1, g.companionNames||"", estado, r ? (r.attending ? r.count : 0) : "", quienes,
+      r && r.lodging ? (LODGING[r.lodging]||r.lodging) : "", r ? r.diet||"" : "", r ? r.message||"" : "", g.phone||"", g.origin||"", guestLink(g.id)];
+  });
+  const cell = v => { const t = String(v ?? ""); return /[",\n;]/.test(t) ? '"' + t.replace(/"/g,'""') + '"' : t; };
+  const csv = "\ufeff" + [head, ...rows].map(r=>r.map(cell).join(",")).join("\r\n");
+  const url = URL.createObjectURL(new Blob([csv], {type:"text/csv;charset=utf-8"}));
+  const a = document.createElement("a");
+  a.href = url; a.download = `invitados-boda-${new Date().toISOString().slice(0,10)}.csv`;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url), 2000);
+}
+
+/* ---------- Acceso de los novios ---------- */
+function renderLogin(){
+  $("#admin").innerHTML = `
+    <div class="card" style="max-width:420px;margin:24px auto">
+      <div class="eyebrow">Solo para los novios</div>
+      <h2 style="margin-top:6px">Entrar al panel</h2>
+      ${state.sb ? `<form id="loginForm" class="rsvp-form" novalidate>
+        <div class="f"><label for="l-email">Correo</label><input id="l-email" type="email" autocomplete="username"></div>
+        <div class="f"><label for="l-pass">Contraseña</label><input id="l-pass" type="password" autocomplete="current-password"></div>
+        <div><button class="primary" type="submit" id="l-btn">Entrar</button> <span class="err" id="l-err"></span></div>
+      </form>` : `<p class="muted">Primero conecta Supabase en config.js.</p>`}
+    </div>`;
+}
+async function checkAdmin(){
+  try{ const {data, error} = await state.sb.rpc("is_admin"); return !error && data === true; }catch(e){ return false; }
+}
+async function doLogin(){
+  const err = $("#l-err"), btn = $("#l-btn"); err.textContent = ""; btn.disabled = true;
+  const {error} = await state.sb.auth.signInWithPassword({email:$("#l-email").value.trim(), password:$("#l-pass").value});
+  if(error){ btn.disabled = false; err.textContent = "Correo o contraseña incorrectos."; return; }
+  if(!(await checkAdmin())){ await state.sb.auth.signOut(); btn.disabled = false; err.textContent = "Esta cuenta no tiene acceso al panel."; return; }
+  state.canEdit = true; startAdminData(); route();
+}
+async function doLogout(){
+  try{ await state.sb.auth.signOut(); }catch(e){}
+  state.canEdit = false; adminStarted = false; state.guests = []; state.rsvps = {};
+  location.hash = "";
+}
+
+/* ---------- Eventos ---------- */
+document.addEventListener("click", async e=>{
+  const t = e.target.closest("[data-action]"); if(!t) return;
+  const a = t.dataset.action;
+  if(a==="open") openEnvelope();
+  else if(a==="reveal") openPlayer();
+  else if(a==="skip-video") finishReveal();
+  else if(a==="toggle-gift"){ const b=$("#giftBox"); b.hidden=!b.hidden; t.setAttribute("aria-expanded", String(!b.hidden)); t.textContent = b.hidden ? "Ver datos para depósito" : "Ocultar datos"; }
+  else if(a==="go-admin"){ if(location.hash === "#admin") route(); else location.hash = "admin"; }
+  else if(a==="go-invite"){ location.hash = ""; window.scrollTo(0,0); }
+  else if(a==="logout"){ doLogout(); }
+  else if(a==="csv"){ downloadCsv(); }
+  else if(a==="refresh"){ if(state.store.refresh){ t.disabled = true; try{ await state.store.refresh(); }catch(_){} t.disabled = false; } }
+  else if(a==="view-guest"){ const h = "inv-" + t.dataset.id; if(location.hash.slice(1) === h) route(); else location.hash = h; window.scrollTo(0,0); }
+  else if(a==="replay"){ state.opened = false; renderStage(); window.scrollTo(0,0); }
+  else if(a==="edit-rsvp"){ state.editing=true; renderRsvp(); }
+  else if(a==="edit-guest"){ state.editGuest = t.dataset.id; renderAdmin(); const i=$("#e-name"); if(i) i.focus(); }
+  else if(a==="cancel-edit"){ state.editGuest = null; renderAdmin(); }
+  else if(a==="copy"){
+    const link = guestLink(t.dataset.id);
+    try{ await navigator.clipboard.writeText(link); t.textContent = "¡Copiado!"; setTimeout(()=>{ if(t.isConnected) t.textContent="Copiar link"; },1800); }
+    catch(_){ state.copyFor = t.dataset.id; renderAdmin(); const i=document.querySelector(".copybox input"); if(i){ i.focus(); i.select(); } }
+  }
+  else if(a==="delete"){
+    const id = t.dataset.id;
+    if(state.confirmDelete === id){ state.confirmDelete=null; try{ await state.store.deleteGuest(id); }catch(_){ } }
+    else { state.confirmDelete = id; renderAdmin(); }
+  }
+});
+document.addEventListener("change", e=>{
+  if(e.target.name==="att") syncYesOnly();
+  if(e.target.id && e.target.id.startsWith("c-att-")){ const row = e.target.closest(".person"); if(row) row.classList.toggle("off", !e.target.checked); }
+  if(e.target.id==="nat"){ state.nat = e.target.value; saveMem(); renderTravel(); }
+  if(e.target.id==="hasVisa"){ state.hasVisa = e.target.checked; saveMem(); renderTravel(); }
+  if(e.target.name && e.target.name.endsWith("-hc")){ const p = e.target.name.slice(0,-3), on = e.target.value==="yes" && e.target.checked; ["nwrap","cnwrap"].forEach(k=>{ const w=$(`#${p}-${k}`); if(w) w.hidden = !on; }); }
+  if(e.target.id==="videoFile") uploadVideo(e.target.files[0]);
+});
+document.addEventListener("submit", e=>{
+  e.preventDefault();
+  if(e.target.id==="rsvpForm") submitRsvp();
+  else if(e.target.id==="addForm") addGuest();
+  else if(e.target.id==="loginForm") doLogin();
+  else if(e.target.id==="editForm") saveEdit(e.target.dataset.id);
+  else if(e.target.id==="cfgForm") saveCfg();
+});
+window.addEventListener("hashchange", route);
+document.addEventListener("keydown", e=>{ if(e.key==="Escape" && !$("#player").hidden) finishReveal(); });
+
+/* ---------- Arranque ---------- */
+let adminStarted = false;
+function startAdminData(){
+  if(adminStarted) return; adminStarted = true;
+  const s = state.store;
+  const busy = () => { const a = document.activeElement; return a && a.closest && a.closest("#addForm,#editForm,#cfgForm"); };
+  s.subGuests(g=>{ state.guests=g; if(state.view==="admin" && !busy()) renderAdmin(); }, ()=>{});
+  s.subRsvps(r=>{ state.rsvps=r; if(state.view==="admin" && !busy()) renderAdmin(); }, ()=>{});
+}
+function startData(){
+  const s = state.store;
+  let gotCfg = false;
+  const timer = setTimeout(()=>{ if(!gotCfg){ state.loadErr = true; renderTop(); } }, 10000);
+  s.subCfg((cfg, meta)=>{
+    state.cfg = cfg || {};
+    if(!meta || !meta.fromCache){ gotCfg = true; clearTimeout(timer); if(state.loadErr){ state.loadErr=false; renderTop(); } }
+    if(state.view==="admin"){ if(!document.activeElement || !document.activeElement.closest("#cfgForm")) renderAdmin(); }
+    else if(state.view==="guest"){ renderStage(); renderSections(); }
+  }, ()=>{ clearTimeout(timer); state.loadErr = true; renderTop(); });
+  if(state.canEdit) startAdminData();
+}
+async function boot(){
+  render();
+  if(SITE.supabaseUrl && SITE.supabaseKey && window.supabase){
+    state.sb = window.supabase.createClient(SITE.supabaseUrl, SITE.supabaseKey);
+    state.store = makeSupabaseStore(state.sb);
+    try{ const {data} = await state.sb.auth.getSession(); if(data && data.session) state.canEdit = await checkAdmin(); }catch(e){}
+  } else {
+    state.store = makeDemoStore(); state.demo = true; state.canEdit = true;
+  }
+  startData();
+  route();
+}
+boot();
+</script>
+</body>
+</html>
