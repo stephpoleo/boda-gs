@@ -873,11 +873,12 @@ function renderAdmin(){
   state.page = Math.min(state.page, pages - 1);
   const pageGuests = shown.slice(state.page * PAGE_SIZE, (state.page + 1) * PAGE_SIZE);
   const origins = [...new Set(gs.map(originOf))].map(o => [o, isCountry(o) ? countryName(o) : o === "CASA" ? "Sin país" : o]).sort((a,b) => a[1].replace(/^\S+ /,"").localeCompare(b[1].replace(/^\S+ /,""), "es"));
-  // Personas = invitados + acompañantes. Los conteos de los filtros no incluyen tentativos (salvo con "Solo tentativos").
-  const people = list => list.filter(g => state.tent==="si" ? g.tentative : !g.tentative).reduce((s,g)=>s+seatsOf(g),0);
+  // Personas = invitados + acompañantes. Los conteos de los filtros siguen lo elegido en "Lista".
+  const people = list => list.filter(g => state.tent==="si" ? g.tentative : state.tent==="no" ? !g.tentative : true).reduce((s,g)=>s+seatsOf(g),0);
+  const seatsSum = list => list.reduce((s,g)=>s+seatsOf(g),0);
   const countrySel = `<div class="f"><label for="f-country">País</label><select id="f-country"><option value="">Todos los países (${people(gs)})</option>${origins.map(([o,t])=>`<option value="${esc(o)}" ${state.country===o?"selected":""}>${esc(t)} (${people(gs.filter(g=>originOf(g)===o))})</option>`).join("")}</select></div>`;
   const pager = pages > 1 ? `<div class="pager"><button type="button" class="ghost" data-action="page" data-page="${state.page-1}" ${state.page?"":"disabled"}>‹ Anterior</button><span>Página ${state.page+1} de ${pages}</span><button type="button" class="ghost" data-action="page" data-page="${state.page+1}" ${state.page<pages-1?"":"disabled"}>Siguiente ›</button></div>` : "";
-  const shownYes = shown.filter(g => state.tent==="si" || !g.tentative).reduce((s,g)=>{ const r=state.rsvps[g.id]; return s + (r && r.attending ? (r.count != null ? Number(r.count) : seatsOf(g)) : 0); },0);
+  const shownYes = shown.reduce((s,g)=>{ const r=state.rsvps[g.id]; return s + (r && r.attending ? (r.count != null ? Number(r.count) : seatsOf(g)) : 0); },0);
   const sideBtn = (k,t) => `<button type="button" data-action="side" data-side="${k}" aria-pressed="${state.side===k}">${t}<b>${people(k ? inCountry.filter(g=>g.side===k) : inCountry)}</b></button>`;
   const rows = !shown.length ? `<div class="empty">${gs.length ? "No hay invitados con estos filtros." : "Todavía no hay invitados. Agrega el primero arriba."}</div>` : pageGuests.map(g=>{
     const st = statusOf(g.id), r = state.rsvps[g.id], link = guestLink(g.id);
@@ -907,7 +908,7 @@ function renderAdmin(){
     <section data-tab="inv" ${state.tab==="inv"?"":"hidden"}>
     <div class="tiles">
       <div class="tile"><b>${firm.length}</b><small>Invitaciones</small></div>
-      <div class="tile"><b>${seats}</b><small>Personas invitadas</small></div>
+      <div class="tile"><b>${seats}</b><small>Personas esenciales</small></div>
       <div class="tile ok"><b>${yes}</b><small>Personas confirmadas</small></div>
       <div class="tile no"><b>${no}</b><small>Invitaciones que no asistirán</small></div>
       <div class="tile wait"><b>${pending}</b><small>Sin responder</small></div>
@@ -915,6 +916,7 @@ function renderAdmin(){
       <div class="tile"><b>${bySide("novia")}</b><small>Personas de Stephanie</small></div>
       <div class="tile"><b>${bySide("novio")}</b><small>Personas de Gerardo</small></div>
       <div class="tile tent"><b>${tentSeats}</b><small>Personas tentativas</small></div>
+      <div class="tile"><b>${seats + tentSeats}</b><small>Esenciales + tentativos</small></div>
     </div>
     <div class="card">
       <h2>Agregar invitado</h2>
@@ -925,8 +927,9 @@ function renderAdmin(){
       <p class="err" id="g-err"></p>
     </div>
     <div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px"><h2 style="margin:0">Invitados</h2><button class="ghost" data-action="csv" ${gs.length?"":"disabled"}>Descargar CSV</button></div>
-      <div class="seg" role="group" aria-label="Filtrar invitados" style="margin-bottom:10px">${sideBtn("","Todos")}${sideBtn("novia","Stephanie")}${sideBtn("novio","Gerardo")}</div><div class="cfg-grid" style="margin-bottom:10px">${countrySel}<div class="f"><label for="f-tent">Lista</label><select id="f-tent"><option value="">Firmes y tentativos</option><option value="no" ${state.tent==="no"?"selected":""}>Solo firmes</option><option value="si" ${state.tent==="si"?"selected":""}>Solo tentativos (${gs.filter(g=>g.tentative).reduce((s,g)=>s+seatsOf(g),0)})</option></select></div></div>
-      <p class="muted" style="margin:0 0 12px">${(n=>`${n} ${plural(n,"invitación","invitaciones")}`)(shown.filter(g => state.tent==="si" || !g.tentative).length)} · ${(n=>`${n} ${plural(n,"persona invitada","personas invitadas")}`)(people(shown))} · ${shownYes} ${plural(shownYes,"confirmada","confirmadas")}${(n => state.tent==="" && n ? ` · sin contar ${n} ${plural(n,"persona tentativa","personas tentativas")}` : "")(shown.filter(g=>g.tentative).reduce((s,g)=>s+seatsOf(g),0))}</p>${!baseUrl()?`<p class="muted">Para copiar links personalizados, agrega la URL de la invitación en la sección Evento.</p>`:""}${rows}${pager}</div>
+      <div class="seg" role="group" aria-label="Filtrar invitados" style="margin-bottom:10px">${sideBtn("","Todos")}${sideBtn("novia","Stephanie")}${sideBtn("novio","Gerardo")}</div><div class="cfg-grid" style="margin-bottom:10px">${countrySel}<div class="f"><label for="f-tent">Lista</label><select id="f-tent"><option value="">Esenciales y tentativos</option><option value="no" ${state.tent==="no"?"selected":""}>Solo esenciales</option><option value="si" ${state.tent==="si"?"selected":""}>Solo tentativos (${gs.filter(g=>g.tentative).reduce((s,g)=>s+seatsOf(g),0)})</option></select></div></div>
+      <p class="muted" style="margin:0 0 12px">${(() => { const ess = seatsSum(shown.filter(g=>!g.tentative)), ten = seatsSum(shown.filter(g=>g.tentative));
+        return `${shown.length} ${plural(shown.length,"invitación","invitaciones")} · ${ess} ${plural(ess,"persona esencial","personas esenciales")}${ten ? ` · ${ten} ${plural(ten,"tentativa","tentativas")} · ${ess+ten} con tentativos` : ""} · ${shownYes} ${plural(shownYes,"confirmada","confirmadas")}`; })()}</p>${!baseUrl()?`<p class="muted">Para copiar links personalizados, agrega la URL de la invitación en la sección Evento.</p>`:""}${rows}${pager}</div>
     </section>
     <section data-tab="evento" ${state.tab==="evento"?"":"hidden"}>
     <div class="card">
