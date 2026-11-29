@@ -54,7 +54,31 @@ h1,h2,h3{font-family:var(--display);font-weight:400;text-wrap:balance;margin:0}
 .banner:empty{display:none}
 
 /* Escena del sobre */
-.stage{padding:8px 16px 40px;text-align:center}
+.stage{position:relative;z-index:1;padding:8px 16px 40px;text-align:center}
+/* Escena de fondo */
+.stage-wrap{position:relative;min-height:calc(100svh - 44px);isolation:isolate}
+.scene{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:linear-gradient(var(--page) 0%,#F2DCC2 45%,#EEC3A0 74%,#E9AE8E 78%)}
+.scene .sun{position:absolute;left:50%;bottom:22%;width:150px;height:150px;margin-left:-75px;border-radius:50%;background:radial-gradient(circle,#FCEBC6 0 55%,rgba(252,235,198,0) 72%);transform:translateY(50%)}
+.scene .sea{position:absolute;left:0;right:0;bottom:0;height:22%;background:linear-gradient(#7FADA8,var(--sea) 45%,#1E4A55)}
+.scene .sea i{position:absolute;left:-10%;right:-10%;height:1.5px;background:rgba(255,255,255,.35);animation:wave 4s ease-in-out infinite}
+.scene .glint{position:absolute;left:50%;top:0;width:120px;height:60%;margin-left:-60px;background:repeating-linear-gradient(rgba(252,235,198,.55) 0 2px,transparent 2px 9px);mask:linear-gradient(#000,transparent);-webkit-mask:linear-gradient(#000,transparent)}
+.scene .palm{position:absolute;bottom:12%;height:min(46%,430px);fill:#1C2638;opacity:.88}
+.scene .palm-l{left:-40px;transform-origin:bottom center;animation:sway 7s ease-in-out infinite}
+.scene .palm-r{right:-50px;transform:scaleX(-1);height:min(38%,360px);animation:swayR 8s ease-in-out infinite}
+@keyframes sway{50%{transform:rotate(1.5deg)}}
+@keyframes swayR{50%{transform:scaleX(-1) rotate(1.5deg)}}
+.scene .plane-fly{position:absolute;top:13%;left:0;display:flex;align-items:center;color:var(--ink);opacity:0;animation:fly 5s ease-in-out .3s both}
+.scene .plane-fly svg{transform:rotate(90deg)}
+.scene .plane-fly i{display:block;width:140px;border-top:1.5px dashed var(--gold)}
+@keyframes fly{0%{opacity:0;transform:translateX(-200px)}12%{opacity:1}88%{opacity:1}100%{opacity:0;transform:translateX(110vw)}}
+/* Llegada del sobre */
+.arrive .intro{animation:fadeDown .7s ease-out .1s both}
+.arrive .envelope{animation:arrive 1.5s cubic-bezier(.2,.7,.25,1) .8s both}
+.arrive .hint{animation:fadeIn .6s ease-out 2.3s both}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-14px)}}
+@keyframes fadeIn{from{opacity:0}}
+@keyframes arrive{0%{opacity:0;transform:translate(60vw,-40vh) rotate(28deg) scale(.4)}55%{opacity:1;transform:translate(-3%,3%) rotate(-4deg) scale(1.03)}78%{transform:translate(1%,-1%) rotate(1.2deg) scale(.995)}100%{transform:none}}
+.stage .hint{display:inline-block;background:rgba(248,244,236,.85);padding:6px 14px;border-radius:999px}
 .intro{margin:12px auto 26px;max-width:420px}
 .intro h1{font-size:clamp(18px,6.4vw,28px);line-height:1.05;margin-top:8px;white-space:nowrap}
 .intro h1 em{font-style:italic;color:var(--gold)}
@@ -274,7 +298,17 @@ footer .names{font-family:var(--display);font-style:italic;font-size:26px}
 </div>
 <div class="banner" id="banner"></div>
 <main id="app">
-  <section class="stage" id="stage"></section>
+  <div class="stage-wrap" id="stageWrap">
+    <!-- Escena de playa dominicana al atardecer (ilustración en código, sin fotos) -->
+    <div class="scene" aria-hidden="true">
+      <div class="sun"></div>
+      <div class="sea"><i style="top:14%"></i><i style="top:34%;animation-delay:-1s"></i><i style="top:58%;animation-delay:-2s"></i><span class="glint"></span></div>
+      <svg class="palm palm-l" viewBox="0 0 200 400"><path d="M92 400C90 300 84 220 106 118L116 120C98 220 104 300 110 400Z"/><path d="M110 118C70 92 30 100 0 146C38 116 74 112 110 126Z"/><path d="M110 118C80 70 40 56 10 70C48 70 82 86 108 124Z"/><path d="M110 118C104 70 116 34 142 14C128 50 122 86 116 122Z"/><path d="M110 118C140 74 178 66 200 84C166 84 138 98 114 126Z"/><path d="M110 118C150 104 186 120 198 160C170 130 140 124 112 128Z"/><path d="M110 118C90 120 60 150 52 196C74 158 96 138 112 128Z"/><circle cx="106" cy="130" r="5"/><circle cx="116" cy="132" r="5"/></svg>
+      <svg class="palm palm-r" viewBox="0 0 200 400"><path d="M92 400C90 300 84 220 106 118L116 120C98 220 104 300 110 400Z"/><path d="M110 118C70 92 30 100 0 146C38 116 74 112 110 126Z"/><path d="M110 118C80 70 40 56 10 70C48 70 82 86 108 124Z"/><path d="M110 118C104 70 116 34 142 14C128 50 122 86 116 122Z"/><path d="M110 118C140 74 178 66 200 84C166 84 138 98 114 126Z"/><path d="M110 118C150 104 186 120 198 160C170 130 140 124 112 128Z"/><path d="M110 118C90 120 60 150 52 196C74 158 96 138 112 128Z"/><circle cx="106" cy="130" r="5"/><circle cx="116" cy="132" r="5"/></svg>
+      <div class="plane-fly"><i></i><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M21 15.5v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V8.5l-8 5v2l8-2.5V18l-2 1.5V21l3.5-1 3.5 1v-1.5L13 18v-5z"/></svg></div>
+    </div>
+    <section class="stage" id="stage"></section>
+  </div>
   <div class="sections" id="sections"></div>
   <section class="admin" id="admin" hidden></section>
 </main>
@@ -486,7 +520,7 @@ function render(){
   renderTop();
   const admin = state.view === "admin" || state.view === "login";
   $("#admin").hidden = !admin;
-  $("#stage").hidden = admin;
+  $("#stageWrap").hidden = admin;
   $("#sections").hidden = admin || !(state.opened && state.revealed);
   if(state.view === "login"){ renderLogin(); }
   else if(admin){ renderAdmin(); }
@@ -521,6 +555,7 @@ function renderStage(){
   // Sin link personal (o con uno que no existe) no se puede abrir nada. Los novios sí ven el ejemplo.
   if((g.sample && !state.canEdit) || g.missing){
     $("#sections").hidden = true;
+    el.dataset.key = ""; el.classList.remove("arrive");
     el.innerHTML = `
       <div class="intro">
         <div class="eyebrow">Pase de abordar</div>
@@ -530,6 +565,10 @@ function renderStage(){
     return;
   }
   if(!state.opened){
+    if(g.loading){ el.dataset.key = ""; el.classList.remove("arrive"); el.innerHTML = `<div class="intro"><div class="eyebrow">${T("Tienes un pase de abordar","搭乗券が届きました")}</div></div>`; return; }
+    const key = JSON.stringify([envName(g), g.origin, dest().code, document.documentElement.lang]);
+    if(el.dataset.key === key && $("#envelope")) return;
+    el.dataset.key = key; el.classList.add("arrive");
     el.innerHTML = `
       <div class="intro">
         <div class="eyebrow">${T("Tienes un pase de abordar","搭乗券が届きました")}</div>
@@ -545,6 +584,7 @@ function renderStage(){
       <p class="hint"><span class="dot"></span>${T("Toca el sello para abrir tu invitación","封蝋をタップして招待状を開いてください")}</p>`;
     return;
   }
+  el.dataset.key = ""; el.classList.remove("arrive");
   const seats = seatsOf(g), comp = seats - 1;
   const dateHtml = state.revealed
     ? `<div class="date-big" id="dateBig"><small>${weekday()}</small>${isJa() ? `${WEDDING.y}年${WEDDING.m}月${WEDDING.d}日` : `${WEDDING.d} · ${MONTHS[WEDDING.m-1]} · ${WEDDING.y}`}</div>`
