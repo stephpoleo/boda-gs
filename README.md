@@ -44,10 +44,10 @@ Sin `config.js` lleno, la página funciona en **modo vista previa**: todo se ve,
 
 ## 3b. La canción
 
-- Súbela a `audio/cancion.mp3`. Empieza cuando el invitado abre el sobre, se pausa durante el video y se puede silenciar con el botón ♪.
-- Mejor de menos de 5 MB. Para comprimirla:
+- Súbela a `audio/cancion.m4a`. Empieza cuando el invitado abre el sobre, se pausa durante el video y se puede silenciar con el botón ♪.
+- Mejor de menos de 5 MB. En Mac se convierte sin instalar nada:
   ```bash
-  ffmpeg -i original.m4a -b:a 128k audio/cancion.mp3
+  afconvert -f m4af -d aac -b 128000 original.wav audio/cancion.m4a
   ```
 
 ## 4. Usarla

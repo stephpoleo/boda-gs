@@ -57,16 +57,10 @@ h1,h2,h3{font-family:var(--display);font-weight:400;text-wrap:balance;margin:0}
 .stage{position:relative;z-index:1;padding:8px 16px 40px;text-align:center}
 /* Escena de fondo */
 .stage-wrap{position:relative;min-height:calc(100svh - 44px);isolation:isolate}
-.scene{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:linear-gradient(var(--page) 0%,#F2DCC2 45%,#EEC3A0 74%,#E9AE8E 78%)}
-.scene .sun{position:absolute;left:50%;bottom:22%;width:150px;height:150px;margin-left:-75px;border-radius:50%;background:radial-gradient(circle,#FCEBC6 0 55%,rgba(252,235,198,0) 72%);transform:translateY(50%)}
-.scene .sea{position:absolute;left:0;right:0;bottom:0;height:22%;background:linear-gradient(#7FADA8,var(--sea) 45%,#1E4A55)}
-.scene .sea i{position:absolute;left:-10%;right:-10%;height:1.5px;background:rgba(255,255,255,.35);animation:wave 4s ease-in-out infinite}
-.scene .glint{position:absolute;left:50%;top:0;width:120px;height:60%;margin-left:-60px;background:repeating-linear-gradient(rgba(252,235,198,.55) 0 2px,transparent 2px 9px);mask:linear-gradient(#000,transparent);-webkit-mask:linear-gradient(#000,transparent)}
-.scene .palm{position:absolute;bottom:12%;height:min(46%,430px);fill:#1C2638;opacity:.88}
-.scene .palm-l{left:-40px;transform-origin:bottom center;animation:sway 7s ease-in-out infinite}
-.scene .palm-r{right:-50px;transform:scaleX(-1);height:min(38%,360px);animation:swayR 8s ease-in-out infinite}
-@keyframes sway{50%{transform:rotate(1.5deg)}}
-@keyframes swayR{50%{transform:scaleX(-1) rotate(1.5deg)}}
+.scene{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:linear-gradient(var(--page),#F1E3CF)}
+/* La foto empieza debajo del sobre (≈430px) para que no tape las caras; con el pase abierto se oculta. */
+.scene .photo{position:absolute;left:50%;top:430px;bottom:0;width:min(100%,760px);transform:translateX(-50%);background:url(img/historia-1.jpg) center 22%/cover;-webkit-mask:linear-gradient(transparent,#000 30%);mask:linear-gradient(transparent,#000 30%);opacity:.92;animation:fadeIn 1.4s ease-out .2s both}
+.stage-wrap:has(.pass) .scene .photo{display:none}
 .scene .plane-fly{position:absolute;top:13%;left:0;display:flex;align-items:center;color:var(--ink);opacity:0;animation:fly 7s ease-in-out .3s both}
 .scene .plane-fly svg{transform:rotate(90deg)}
 .scene .plane-fly i{display:block;width:140px;border-top:1.5px dashed var(--gold)}
@@ -135,6 +129,15 @@ h1,h2,h3{font-family:var(--display);font-weight:400;text-wrap:balance;margin:0}
 .barcode span{background:var(--ink);display:block}
 
 /* Reproductor */
+.polaroids{display:grid;gap:26px;margin-top:22px;justify-items:center}
+.polaroid{margin:0;background:#fff;padding:10px 10px 0;box-shadow:0 10px 24px -12px rgba(28,38,56,.45);width:min(100%,340px)}
+.polaroid:nth-child(odd){transform:rotate(-2.5deg)}
+.polaroid:nth-child(even){transform:rotate(2deg)}
+.polaroid img{display:block;width:100%;height:auto}
+.polaroid figcaption{font-family:var(--script);font-size:26px;line-height:1.2;text-align:center;padding:10px 6px 12px;color:var(--ink)}
+.polaroid figcaption small{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--ink-soft);margin-top:2px}
+html[lang=ja] .polaroid figcaption{font-family:var(--body);font-size:16px}
+@media (min-width:760px){.polaroids{grid-template-columns:repeat(3,1fr);align-items:start}}
 .music-btn{position:fixed;right:16px;bottom:16px;z-index:40;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--paper);color:var(--gold);font-size:22px;line-height:1;box-shadow:0 4px 14px rgba(28,38,56,.18);cursor:pointer}
 .music-btn[aria-pressed="false"]{color:var(--ink-soft);opacity:.6;text-decoration:line-through}
 .player{position:fixed;inset:0;z-index:50;background:rgba(14,19,29,.88);display:grid;place-items:center;padding:16px}
@@ -299,12 +302,9 @@ footer .names{font-family:var(--display);font-style:italic;font-size:26px}
 <div class="banner" id="banner"></div>
 <main id="app">
   <div class="stage-wrap" id="stageWrap">
-    <!-- Escena de playa dominicana al atardecer (ilustración en código, sin fotos) -->
+    <!-- Portada: foto de los novios en la parte de abajo, desvanecida hacia arriba -->
     <div class="scene" aria-hidden="true">
-      <div class="sun"></div>
-      <div class="sea"><i style="top:14%"></i><i style="top:34%;animation-delay:-1s"></i><i style="top:58%;animation-delay:-2s"></i><span class="glint"></span></div>
-      <svg class="palm palm-l" viewBox="0 0 200 400"><path d="M92 400C90 300 84 220 106 118L116 120C98 220 104 300 110 400Z"/><path d="M110 118C70 92 30 100 0 146C38 116 74 112 110 126Z"/><path d="M110 118C80 70 40 56 10 70C48 70 82 86 108 124Z"/><path d="M110 118C104 70 116 34 142 14C128 50 122 86 116 122Z"/><path d="M110 118C140 74 178 66 200 84C166 84 138 98 114 126Z"/><path d="M110 118C150 104 186 120 198 160C170 130 140 124 112 128Z"/><path d="M110 118C90 120 60 150 52 196C74 158 96 138 112 128Z"/><circle cx="106" cy="130" r="5"/><circle cx="116" cy="132" r="5"/></svg>
-      <svg class="palm palm-r" viewBox="0 0 200 400"><path d="M92 400C90 300 84 220 106 118L116 120C98 220 104 300 110 400Z"/><path d="M110 118C70 92 30 100 0 146C38 116 74 112 110 126Z"/><path d="M110 118C80 70 40 56 10 70C48 70 82 86 108 124Z"/><path d="M110 118C104 70 116 34 142 14C128 50 122 86 116 122Z"/><path d="M110 118C140 74 178 66 200 84C166 84 138 98 114 126Z"/><path d="M110 118C150 104 186 120 198 160C170 130 140 124 112 128Z"/><path d="M110 118C90 120 60 150 52 196C74 158 96 138 112 128Z"/><circle cx="106" cy="130" r="5"/><circle cx="116" cy="132" r="5"/></svg>
+      <div class="photo"></div>
       <div class="plane-fly"><i></i><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M21 15.5v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V8.5l-8 5v2l8-2.5V18l-2 1.5V21l3.5-1 3.5 1v-1.5L13 18v-5z"/></svg></div>
     </div>
     <section class="stage" id="stage"></section>
@@ -342,7 +342,12 @@ const DESTS = {
                `到着空港はサマナ・エル・カテイ国際空港（空港コード <span class="mono">AZS</span>）です。サントドミンゴ（<span class="mono">SDQ</span>）に到着し、車で約2〜3時間かけて向かうこともできます。`]}
 };
 const dest = () => DESTS[state.cfg.destination] || DESTS.puj;
-const MUSIC_SRC = SITE.musicSrc ?? "audio/cancion.mp3";
+const STORY = [   // fotos en img/historia-N.jpg
+  {es:"Chania, Creta", ja:"クレタ島 ハニア", date:"13 · 11 · 2026", dateJa:"2026年11月13日", w:1200, h:900},
+  {es:"Fuente de Neptuno, Messina", ja:"メッシーナ ネプチューンの噴水", date:"15 · 11 · 2026", dateJa:"2026年11月15日", w:900, h:1200},
+  {es:"Coliseo, Roma", ja:"ローマ コロッセオ", date:"17 · 11 · 2026", dateJa:"2026年11月17日", w:900, h:1200}
+];
+const MUSIC_SRC = SITE.musicSrc ?? "audio/cancion.m4a";
 const BASE_URL = SITE.siteUrl || "";        // URL pública de la invitación (config.js)
 const VIDEO_SRC = SITE.videoSrc || "video/revelacion.mp4";
 const MONTHS = ["ENE","FEB","MAR","ABR","MAY","JUN","JUL","AGO","SEP","OCT","NOV","DIC"];
@@ -698,6 +703,14 @@ function renderSections(){
       <h2 id="h-cd">${T("Cuenta regresiva","カウントダウン")}</h2>
       <div id="countdown"></div>
     </section>
+    <section class="section" aria-labelledby="h-hi">
+      <div class="eyebrow">${T("Nuestra historia","ふたりの物語")}</div>
+      <h2 id="h-hi">${T("Bitácora de viaje","旅の記録")}</h2>
+      <p>${T(`Antes de ${dest().es}, estos fueron algunos de nuestros destinos.`, `${dest().ja}の前に、ふたりで訪れた場所です。`)}</p>
+      <div class="polaroids">
+        ${STORY.map((f,i)=>`<figure class="polaroid"><img src="img/historia-${i+1}.jpg" alt="${esc(T(f.es, f.ja))}" loading="lazy" width="${f.w}" height="${f.h}"><figcaption>${esc(T(f.es, f.ja))}<small>${T(f.date, f.dateJa)}</small></figcaption></figure>`).join("")}
+      </div>
+    </section>
     <section class="section" aria-labelledby="h-it">
       <div class="eyebrow">${T("Itinerario","旅程")}</div>
       <h2 id="h-it">${T("Un día frente al mar","海辺での一日")}</h2>
@@ -1042,7 +1055,7 @@ function renderAdmin(){
     </div>
     <div class="card">
       <h2>Canción de fondo</h2>
-      <p class="muted">Empieza cuando el invitado abre el sobre y se puede pausar con el botón ♪. Súbela al repositorio en <span class="mono">audio/cancion.mp3</span>. Si no existe, la invitación no lleva música.</p>
+      <p class="muted">Empieza cuando el invitado abre el sobre y se puede pausar con el botón ♪. Súbela al repositorio en <span class="mono">audio/cancion.m4a</span>. Si no existe, la invitación no lleva música.</p>
     </div>
     <div class="card">
       <h2>Video de revelación</h2>

@@ -13,5 +13,5 @@ window.BODA_CONFIG = {
   videoSrc: "video/revelacion.mp4",
 
   // Canción de fondo (empieza al abrir el sobre). Si el archivo no existe, no hay música.
-  musicSrc: "audio/cancion.mp3"
+  musicSrc: "audio/cancion.m4a"
 };
