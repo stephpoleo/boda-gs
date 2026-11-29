@@ -67,14 +67,14 @@ h1,h2,h3{font-family:var(--display);font-weight:400;text-wrap:balance;margin:0}
 .scene .palm-r{right:-50px;transform:scaleX(-1);height:min(38%,360px);animation:swayR 8s ease-in-out infinite}
 @keyframes sway{50%{transform:rotate(1.5deg)}}
 @keyframes swayR{50%{transform:scaleX(-1) rotate(1.5deg)}}
-.scene .plane-fly{position:absolute;top:13%;left:0;display:flex;align-items:center;color:var(--ink);opacity:0;animation:fly 5s ease-in-out .3s both}
+.scene .plane-fly{position:absolute;top:13%;left:0;display:flex;align-items:center;color:var(--ink);opacity:0;animation:fly 7s ease-in-out .3s both}
 .scene .plane-fly svg{transform:rotate(90deg)}
 .scene .plane-fly i{display:block;width:140px;border-top:1.5px dashed var(--gold)}
 @keyframes fly{0%{opacity:0;transform:translateX(-200px)}12%{opacity:1}88%{opacity:1}100%{opacity:0;transform:translateX(110vw)}}
 /* Llegada del sobre */
 .arrive .intro{animation:fadeDown .7s ease-out .1s both}
-.arrive .envelope{animation:arrive 1.5s cubic-bezier(.2,.7,.25,1) .8s both}
-.arrive .hint{animation:fadeIn .6s ease-out 2.3s both}
+.arrive .envelope{animation:arrive 2.4s cubic-bezier(.2,.7,.25,1) .9s both}
+.arrive .hint{animation:fadeIn .8s ease-out 3.3s both}
 @keyframes fadeDown{from{opacity:0;transform:translateY(-14px)}}
 @keyframes fadeIn{from{opacity:0}}
 @keyframes arrive{0%{opacity:0;transform:translate(60vw,-40vh) rotate(28deg) scale(.4)}55%{opacity:1;transform:translate(-3%,3%) rotate(-4deg) scale(1.03)}78%{transform:translate(1%,-1%) rotate(1.2deg) scale(.995)}100%{transform:none}}
