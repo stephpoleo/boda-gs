@@ -481,6 +481,17 @@ function renderStage(){
   const g = currentGuest();
   const el = $("#stage");
   $("#sections").hidden = !(state.opened && state.revealed);
+  // Sin link personal (o con uno que no existe) no se puede abrir nada. Los novios sí ven el ejemplo.
+  if((g.sample && !state.canEdit) || g.missing){
+    $("#sections").hidden = true;
+    el.innerHTML = `
+      <div class="intro">
+        <div class="eyebrow">Pase de abordar</div>
+        <h1>Gerardo <em>&amp;</em> Stephanie se casan</h1>
+      </div>
+      <p class="muted" style="text-align:center;max-width:320px;margin:28px auto 0">${g.missing ? "No encontramos esta invitación." : "Esta invitación es personal."} Abre el link que te mandamos por WhatsApp para ver tu pase de abordar.</p>`;
+    return;
+  }
   if(!state.opened){
     el.innerHTML = `
       <div class="intro">
