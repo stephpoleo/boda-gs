@@ -268,8 +268,39 @@ footer .names{font-family:var(--display);font-style:italic;font-size:26px}
 .seg button[aria-pressed="true"] b{color:var(--gold-light)}
 .pager{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:14px;font-family:var(--mono);font-size:12px;color:var(--ink-soft)}
 .pager .ghost:disabled{opacity:.4;cursor:default}
-.seg.tabs{display:flex;margin:4px 0 20px}
-.seg.tabs button{flex:1;padding:11px 12px}
+.seg.tabs{display:grid;grid-template-columns:repeat(4,1fr);margin:4px 0 20px}
+.seg.tabs button{padding:11px 8px}
+@media (max-width:440px){.seg.tabs{grid-template-columns:repeat(2,1fr);border-radius:18px}}
+/* Presupuesto */
+.bars{display:grid;gap:12px}
+.bar-row{display:grid;grid-template-columns:1fr auto;gap:4px 10px;font-size:14px}
+.bar-row .pct{color:var(--ink-soft);font-family:var(--mono);font-size:12px}
+.bar-row .bar{grid-column:1/-1;height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.bar-row .bar i{display:block;height:100%;background:var(--gold)}
+.vcat + .vcat{margin-top:22px}
+.vcat h3{display:flex;justify-content:space-between;gap:10px;align-items:baseline;font-size:21px;margin-bottom:4px}
+.vcat h3 small{font-family:var(--mono);font-size:12px;color:var(--ink-soft)}
+.vendor{display:grid;grid-template-columns:1fr auto;gap:6px 12px;padding:12px 0;border-top:1px solid var(--line)}
+.vendor .nm{font-weight:500}
+.vendor.elegido .nm::after{content:" ✓";color:var(--ok)}
+.vendor.descartado{opacity:.55}
+.vendor .meta{font-family:var(--mono);font-size:12px;color:var(--ink-soft)}
+.vendor .notes{font-size:13px;color:var(--ink-soft);white-space:pre-line;margin-top:4px}
+.pill-select{border:1px solid var(--line);border-radius:999px;background:#fff;padding:6px 10px;font-size:13px}
+.vendor.elegido .pill-select{border-color:var(--ok);color:var(--ok)}
+/* Mesas */
+.tables-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.table-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px}
+.round{position:relative;width:min(160px,70%);aspect-ratio:1;margin:8px auto 14px}
+.round .top{position:absolute;inset:18%;border-radius:50%;background:var(--page);border:1px solid var(--gold-light);display:grid;place-content:center;text-align:center}
+.round .top b{font-family:var(--display);font-weight:400;font-size:19px;line-height:1.1}
+.round .top small{font-family:var(--mono);font-size:12px;color:var(--ink-soft)}
+.round.over .top{border-color:var(--no)}.round.over .top small{color:var(--no)}
+.round .seat{position:absolute;width:12px;height:12px;margin:-6px;border-radius:50%;border:1px solid var(--gold);background:#fff}
+.round .seat.on{background:var(--gold)}
+.chip{display:inline-flex;gap:4px;align-items:center;border:1px solid var(--line);border-radius:999px;padding:3px 4px 3px 10px;font-size:13px;margin:3px 2px;background:var(--paper)}
+.chip.tent{border-style:dashed}
+.chip button{border:0;background:none;color:var(--ink-soft);padding:0 6px;font-size:15px;line-height:1}
 .seg input:focus-visible+label{outline:2px solid var(--gold);outline-offset:-2px}
 .guest .edit-form{grid-column:1/-1;background:var(--page);border-radius:12px;padding:14px}
 .plus{font-weight:400;color:var(--ink-soft)}
@@ -364,6 +395,9 @@ const DAYS = ["Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Sábad
 /* País de origen del invitado: se guarda el código ISO de 2 letras (MX, VE…). Nombres y banderas salen del navegador. */
 const COUNTRIES = "AD AE AF AG AI AL AM AO AQ AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT BV BW BY BZ CA CC CD CF CG CH CI CK CL CM CN CO CR CU CV CW CX CY CZ DE DJ DK DM DO DZ EC EE EG EH ER ES ET FI FJ FK FM FO FR GA GB GD GE GF GG GH GI GL GM GN GP GQ GR GS GT GU GW GY HK HM HN HR HT HU ID IE IL IM IN IO IQ IR IS IT JE JM JO JP KE KG KH KI KM KN KP KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MF MG MH MK ML MM MN MO MP MQ MR MS MT MU MV MW MX MY MZ NA NC NE NF NG NI NL NO NP NR NU NZ OM PA PE PF PG PH PK PL PM PN PR PS PT PW PY QA RE RO RS RU RW SA SB SC SD SE SG SH SI SJ SK SL SM SN SO SR SS ST SV SX SY SZ TC TD TF TG TH TJ TK TL TM TN TO TR TT TV TW TZ UA UG UM US UY UZ VA VC VE VG VI VN VU WF WS YE YT ZA ZM ZW".split(" ");
 const PAGE_SIZE = 10;   // invitados por página en el panel
+const money = n => "US$" + (Math.round((Number(n)||0)*100)/100).toLocaleString("es-MX", {maximumFractionDigits:2});
+const VENDOR_CATS = ["Lugar","Banquete","Bebidas","Fotografía","Video","Música / DJ","Flores y decoración","Pastel","Vestido","Traje","Maquillaje y peinado","Oficiante","Transporte","Papelería","Otros"];
+const VSTATUS = {opcion:"Opción", elegido:"Elegido", descartado:"Descartado"};
 const SIDES = {novia:"Stephanie", novio:"Gerardo"};   // de parte de quién es el invitado
 const TOP_COUNTRIES = ["MX","VE","DO","US","CO","ES"];
 const REGION = new Intl.DisplayNames(["es"], {type:"region"});
@@ -398,7 +432,7 @@ const state = {
   cfg:{}, guests:[], rsvps:{},
   view:"guest", code:null, guest:null, rsvp:null,
   opened:false, revealed:false, editing:false,
-  copyFor:null, confirmDelete:null, addOpen:false, side:"", country:"", tent:"", page:0, tab:"inv", editGuest:null, nat:"", hasVisa:false, savedCfg:false, loadErr:false
+  copyFor:null, confirmDelete:null, addOpen:false, vendors:[], tables:[], editVendor:null, editTable:null, confirmDelV:null, confirmDelT:null, addVOpen:false, side:"", country:"", tent:"", page:0, tab:"inv", editGuest:null, nat:"", hasVisa:false, savedCfg:false, loadErr:false
 };
 let subsGuest = [], countdownTimer = null, playerTimer = null;
 
@@ -423,8 +457,12 @@ const reduced = () => window.matchMedia && matchMedia("(prefers-reduced-motion: 
 
 /* ---------- Almacenamiento: base de datos del artifact o modo vista previa ---------- */
 function makeSupabaseStore(sb){
-  const L = {cfg:new Set(), guests:new Set(), rsvps:new Set(), inv:new Map()};
-  const toGuest = r => ({id:r.id, name:r.name, companions:r.companions, companionNames:r.companion_names||"", origin:r.origin||"CASA", side:r.side||"", tentative:!!r.tentative, phone:r.phone||"", createdAt:Date.parse(r.created_at)||0});
+  const L = {cfg:new Set(), guests:new Set(), rsvps:new Set(), vendors:new Set(), tables:new Set(), inv:new Map()};
+  const toVendor = r => ({id:r.id, category:r.category, name:r.name, price:Number(r.price)||0, perPerson:!!r.per_person, status:r.status||"opcion", contact:r.contact||"", notes:r.notes||"", createdAt:Date.parse(r.created_at)||0});
+  const toTable = r => ({id:r.id, name:r.name, seats:r.seats, createdAt:Date.parse(r.created_at)||0});
+  async function loadVendors(){ const {data, error} = await sb.from("vendors").select("*"); if(error) throw error; const v = (data||[]).map(toVendor); L.vendors.forEach(f=>f(v)); }
+  async function loadTables(){ const {data, error} = await sb.from("seating_tables").select("*"); if(error) throw error; const t = (data||[]).map(toTable); L.tables.forEach(f=>f(t)); }
+  const toGuest = r => ({id:r.id, name:r.name, companions:r.companions, companionNames:r.companion_names||"", origin:r.origin||"CASA", side:r.side||"", tentative:!!r.tentative, travelHelp:Number(r.travel_help)||0, tableId:r.table_id||null, phone:r.phone||"", createdAt:Date.parse(r.created_at)||0});
   const toRsvp = r => {
     const comps = Array.isArray(r.companions) ? r.companions : [];
     return {attending:!!r.attending, count:r.count, companions:comps, names:comps.filter(c=>c.attending).map(c=>c.name).filter(Boolean).join(", "),
@@ -463,7 +501,7 @@ function makeSupabaseStore(sb){
     subGuest:(code,cb,er)=>{ const H = inv(code); H.g.add(cb); loadInv(code).catch(e=>{ er&&er(e); }); return ()=>H.g.delete(cb); },
     subRsvp:(code,cb)=>{ const H = inv(code); H.r.add(cb); return ()=>H.r.delete(cb); },
     saveGuest:async g=>{
-      const row = {id:g.id, name:g.name, companions:g.companions ?? Math.max(0,(g.seats||1)-1), companion_names:g.companionNames||"", origin:g.origin||"CASA", side:g.side||"", tentative:!!g.tentative, phone:g.phone||""};
+      const row = {id:g.id, name:g.name, companions:g.companions ?? Math.max(0,(g.seats||1)-1), companion_names:g.companionNames||"", origin:g.origin||"CASA", side:g.side||"", tentative:!!g.tentative, travel_help:Number(g.travelHelp)||0, table_id:g.tableId||null, phone:g.phone||""};
       const {error} = await sb.from("guests").upsert(row); if(error) throw error; await loadGuests();
     },
     deleteGuest:async id=>{ const {error} = await sb.from("guests").delete().eq("id", id); if(error) throw error; await Promise.all([loadGuests(), loadRsvps()]); },
@@ -473,7 +511,17 @@ function makeSupabaseStore(sb){
       if(L.rsvps.size) await loadRsvps();
     },
     saveCfg:async c=>{ const {error} = await sb.from("config").upsert({id:1, data:c}); if(error) throw error; await loadCfg(); },
-    refresh:()=>Promise.all([loadGuests(), loadRsvps(), loadCfg()])
+    subVendors:(cb,er)=>add(L.vendors, cb, loadVendors, er),
+    subTables:(cb,er)=>add(L.tables, cb, loadTables, er),
+    saveVendor:async v=>{
+      const row = {category:v.category, name:v.name, price:v.price, per_person:!!v.perPerson, status:v.status, contact:v.contact||"", notes:v.notes||""};
+      if(v.id) row.id = v.id;
+      const {error} = await sb.from("vendors").upsert(row); if(error) throw error; await loadVendors();
+    },
+    deleteVendor:async id=>{ const {error} = await sb.from("vendors").delete().eq("id", id); if(error) throw error; await loadVendors(); },
+    saveTable:async t=>{ const row = {name:t.name, seats:t.seats}; if(t.id) row.id = t.id; const {error} = await sb.from("seating_tables").upsert(row); if(error) throw error; await loadTables(); },
+    deleteTable:async id=>{ const {error} = await sb.from("seating_tables").delete().eq("id", id); if(error) throw error; await Promise.all([loadTables(), loadGuests()]); },
+    refresh:()=>Promise.all([loadGuests(), loadRsvps(), loadCfg(), loadVendors(), loadTables()])
   };
 }
 function makeDemoStore(){
@@ -486,6 +534,12 @@ function makeDemoStore(){
       ejm5jp:{name:"Yuki Tanaka (ejemplo)", companions:1, companionNames:"Ken Tanaka", seats:2, origin:"JP", side:"novia", tentative:true, phone:"", createdAt:now-4},
       ejm1tc:{name:"Tía Carmen (ejemplo)", companions:0, companionNames:"", seats:1, origin:"MX", side:"novio", phone:"", createdAt:now-1}
     },
+    vendors:{
+      v1:{category:"Banquete", name:"Banquetes del Caribe (ejemplo)", price:85, perPerson:true, status:"elegido", contact:"", notes:"Cena de 3 tiempos", createdAt:now-3},
+      v2:{category:"Banquete", name:"Sabor Dominicano (ejemplo)", price:70, perPerson:true, status:"opcion", contact:"", notes:"", createdAt:now-2},
+      v3:{category:"Fotografía", name:"Foto Playa (ejemplo)", price:2400, perPerson:false, status:"opcion", contact:"", notes:"8 horas", createdAt:now-1}
+    },
+    tables:{ m1:{name:"Mesa 1", seats:10, createdAt:now-2}, m2:{name:"Mesa 2", seats:8, createdAt:now-1} },
     rsvps:{ ejm2al:{attending:true, count:2, names:"Luis Pérez", diet:"", message:"¡Ahí estaremos!", updatedAt:now} }
   };
   const subs = new Set();
@@ -500,7 +554,13 @@ function makeDemoStore(){
     saveGuest:async g=>{const {id,...rest}=g; d.guests[id]=rest; emit();},
     deleteGuest:async id=>{delete d.guests[id]; delete d.rsvps[id]; emit();},
     saveRsvp:async (code,r)=>{d.rsvps[code]=r; emit();},
-    saveCfg:async c=>{d.cfg={...c}; emit();}
+    saveCfg:async c=>{d.cfg={...c}; emit();},
+    subVendors:cb=>on(()=>cb(Object.entries(d.vendors).map(([id,v])=>({...v,id})))),
+    subTables:cb=>on(()=>cb(Object.entries(d.tables).map(([id,t])=>({...t,id})))),
+    saveVendor:async v=>{const id=v.id||genCode(); d.vendors[id]={createdAt:Date.now(), ...v, id}; emit();},
+    deleteVendor:async id=>{delete d.vendors[id]; emit();},
+    saveTable:async t=>{const id=t.id||genCode(); d.tables[id]={createdAt:Date.now(), ...t, id}; emit();},
+    deleteTable:async id=>{delete d.tables[id]; Object.values(d.guests).forEach(g=>{ if(g.tableId===id) g.tableId=null; }); emit();}
   };
 }
 
@@ -984,7 +1044,7 @@ function renderAdmin(){
     if(state.editGuest === g.id) return `<div class="guest"><form class="gform edit-form" id="editForm" data-id="${g.id}" novalidate>${guestFields("e", g)}
       <div class="full-row"><button class="primary" type="submit">Guardar cambios</button> <button type="button" class="ghost" data-action="cancel-edit">Cancelar</button> <span class="err" id="e-err"></span></div></form></div>`;
     return `<div class="guest">
-      <div><div class="nm">${esc(g.name)}${g.tentative?` <span class="status tent">Tentativo</span>`:""}${comp?` <span class="plus">+ ${compText(comp)}</span>`:""}</div><div class="meta">${SIDES[g.side] ? `De ${SIDES[g.side]} · ` : ""}${comp ? (g.companionNames ? "Con " + esc(g.companionNames) : "Acompañantes sin nombre") : "Sin acompañantes"} · ${esc(originText(g.origin))} → ${dest().code}${g.phone?` · ${esc(g.phone)}`:""}</div></div>
+      <div><div class="nm">${esc(g.name)}${g.tentative?` <span class="status tent">Tentativo</span>`:""}${comp?` <span class="plus">+ ${compText(comp)}</span>`:""}</div><div class="meta">${SIDES[g.side] ? `De ${SIDES[g.side]} · ` : ""}${comp ? (g.companionNames ? "Con " + esc(g.companionNames) : "Acompañantes sin nombre") : "Sin acompañantes"} · ${esc(originText(g.origin))} → ${dest().code}${g.travelHelp?` · ✈ ${money(g.travelHelp)}`:""}${tableName(g)?` · ${esc(tableName(g))}`:""}${g.phone?` · ${esc(g.phone)}`:""}</div></div>
       <div><span class="status ${st.cls}">${st.txt}</span></div>
       ${r ? `<details><summary>Ver respuesta</summary>${Array.isArray(r.companions) && r.companions.length ? `<div>Acompañantes: ${r.companions.map((c,i)=>`${esc(c.name||"Acompañante "+(i+1))} ${c.attending?"(asiste)":"(no asiste)"}`).join(", ")}</div>` : (r.names?`<div>Acompañantes: ${esc(r.names)}</div>`:"")}${r.attending && r.lodging?`<div>Hospedaje: ${esc(LODGING[r.lodging]||r.lodging)}</div>`:""}${r.diet?`<div>Alimentación: ${esc(r.diet)}</div>`:""}${r.message?`<div>Mensaje: “${esc(r.message)}”</div>`:""}${!(r.companions&&r.companions.length)&&!r.names&&!r.diet&&!r.message?"<div>Sin comentarios.</div>":""}</details>` : ""}
       <div class="actions">
@@ -1001,7 +1061,7 @@ function renderAdmin(){
   $("#admin").innerHTML = `
     <div class="eyebrow">Solo para los novios</div>
     <h1>Lista de pasajeros</h1>
-    <div class="seg tabs" role="group" aria-label="Secciones del panel"><button type="button" data-action="tab" data-tab="inv" aria-pressed="${state.tab==="inv"}">Invitados</button><button type="button" data-action="tab" data-tab="evento" aria-pressed="${state.tab==="evento"}">Evento</button></div>
+    <div class="seg tabs" role="group" aria-label="Secciones del panel">${[["inv","Invitados"],["mesas","Mesas"],["presupuesto","Presupuesto"],["evento","Evento"]].map(([k,t])=>`<button type="button" data-action="tab" data-tab="${k}" aria-pressed="${state.tab===k}">${t}</button>`).join("")}</div>
     <section data-tab="inv" ${state.tab==="inv"?"":"hidden"}>
     <div class="tiles">
       <div class="tile"><b>${firm.length}</b><small>Invitaciones</small></div>
@@ -1028,6 +1088,8 @@ function renderAdmin(){
       <p class="muted" style="margin:0 0 12px">${(() => { const ess = seatsSum(shown.filter(g=>!g.tentative)), ten = seatsSum(shown.filter(g=>g.tentative));
         return `${shown.length} ${plural(shown.length,"invitación","invitaciones")} · ${ess} ${plural(ess,"persona esencial","personas esenciales")}${ten ? ` · ${ten} ${plural(ten,"tentativa","tentativas")} · ${ess+ten} con tentativos` : ""} · ${shownYes} ${plural(shownYes,"confirmada","confirmadas")}`; })()}</p>${!baseUrl()?`<p class="muted">Para copiar links personalizados, agrega la URL de la invitación en la sección Evento.</p>`:""}${rows}${pager}</div>
     </section>
+    <section data-tab="mesas" ${state.tab==="mesas"?"":"hidden"}>${seatingHtml()}</section>
+    <section data-tab="presupuesto" ${state.tab==="presupuesto"?"":"hidden"}>${budgetHtml()}</section>
     <section data-tab="evento" ${state.tab==="evento"?"":"hidden"}>
     <div class="card">
       <h2>Ajustes del evento</h2>
@@ -1068,6 +1130,141 @@ function renderAdmin(){
     </div>
     </section>`;
 }
+/* ---------- Mesas (acomodo por invitación) ---------- */
+const tableName = g => (state.tables.find(t=>t.id===g.tableId)||{}).name || "";
+// Lugares que ocupa una invitación: los que confirmaron, o los invitados si aún no responden; 0 si no asistirá.
+const seatsNeeded = g => { const r = state.rsvps[g.id]; return r && r.attending===false ? 0 : (r && r.attending && r.count!=null ? Number(r.count) : seatsOf(g)); };
+function seatingHtml(){
+  const tables = [...state.tables].sort((a,b)=>(a.createdAt||0)-(b.createdAt||0));
+  const active = state.guests.filter(g=>seatsNeeded(g)>0);
+  const unassigned = active.filter(g=>!tables.some(t=>t.id===g.tableId)).sort((a,b)=>a.name.localeCompare(b.name,"es"));
+  const sum = list => list.reduce((s,g)=>s+seatsNeeded(g),0);
+  const capacity = tables.reduce((s,t)=>s+t.seats,0), seated = sum(active) - sum(unassigned);
+  const card = t => {
+    const here = active.filter(g=>g.tableId===t.id), used = sum(here);
+    if(state.editTable === t.id) return `<div class="table-card"><form id="tEditForm" class="gform" data-id="${t.id}" novalidate>
+        <div class="f f-name"><label for="te-name">Nombre</label><input id="te-name" value="${esc(t.name)}" maxlength="40"></div>
+        <div class="f"><label for="te-seats">Lugares</label><input id="te-seats" type="number" min="1" max="40" value="${t.seats}"></div>
+        <div class="full-row"><button class="primary" type="submit">Guardar</button> <button type="button" class="ghost" data-action="cancel-table">Cancelar</button></div></form></div>`;
+    const dots = Array.from({length:t.seats}, (_,i)=>{ const a = 2*Math.PI*i/t.seats - Math.PI/2; return `<span class="seat ${i<used?"on":""}" style="left:${(50+47*Math.cos(a)).toFixed(1)}%;top:${(50+47*Math.sin(a)).toFixed(1)}%"></span>`; }).join("");
+    return `<div class="table-card">
+      <div class="round ${used>t.seats?"over":""}">${dots}<div class="top"><b>${esc(t.name)}</b><small>${used}/${t.seats}</small></div></div>
+      <div>${here.map(g=>`<span class="chip ${g.tentative?"tent":""}">${esc(g.name)}${seatsNeeded(g)>1?` (${seatsNeeded(g)})`:""}<button type="button" data-action="unseat" data-id="${g.id}" aria-label="Quitar a ${esc(g.name)} de la mesa">×</button></span>`).join("") || `<p class="muted" style="margin:0">Mesa vacía.</p>`}</div>
+      ${unassigned.length ? `<div class="f" style="margin-top:10px"><select data-seat-table="${t.id}" aria-label="Sentar una invitación en ${esc(t.name)}"><option value="">Sentar invitación…</option>${unassigned.map(g=>`<option value="${g.id}">${esc(g.name)} · ${seatsNeeded(g)} ${plural(seatsNeeded(g),"persona","personas")}${g.tentative?" · tentativo":""}</option>`).join("")}</select></div>` : ""}
+      <div class="actions" style="margin-top:10px"><button class="ghost" data-action="edit-table" data-id="${t.id}">Editar</button><button class="ghost danger" data-action="delete-table" data-id="${t.id}">${state.confirmDelT===t.id?"¿Eliminar? Toca otra vez":"Eliminar"}</button></div>
+    </div>`;
+  };
+  return `
+    <div class="tiles">
+      <div class="tile"><b>${tables.length}</b><small>Mesas</small></div>
+      <div class="tile"><b>${capacity}</b><small>Lugares</small></div>
+      <div class="tile ok"><b>${seated}</b><small>Personas sentadas</small></div>
+      <div class="tile wait"><b>${sum(unassigned)}</b><small>Personas sin mesa</small></div>
+    </div>
+    <div class="card">
+      <h2>Agregar mesa</h2>
+      <form class="gform" id="tAddForm" novalidate>
+        <div class="f"><label for="t-name">Nombre</label><input id="t-name" value="Mesa ${tables.length+1}" maxlength="40"></div>
+        <div class="f"><label for="t-seats">Lugares</label><input id="t-seats" type="number" min="1" max="40" value="10"></div>
+        <div class="full-row"><button class="primary" type="submit">Agregar mesa</button> <span class="err" id="t-err"></span></div>
+      </form>
+      <p class="muted" style="margin:10px 0 0">Cada invitación se sienta junta. Ocupa los lugares de quienes confirmaron, o de todos los invitados si aún no responde; quienes no asistirán no aparecen. Los tentativos llevan borde punteado.</p>
+    </div>
+    ${tables.length ? `<div class="tables-grid">${tables.map(card).join("")}</div>` : ""}
+    <div class="card" style="margin-top:18px"><h2>Sin mesa</h2>${unassigned.length ? unassigned.map(g=>`<span class="chip ${g.tentative?"tent":""}">${esc(g.name)} · ${seatsNeeded(g)}</span>`).join("") : `<p class="muted" style="margin:0">Todas las invitaciones tienen mesa.</p>`}</div>`;
+}
+
+/* ---------- Presupuesto (US$) ---------- */
+function vendorFields(p, v){
+  return `
+    <div class="f"><label for="${p}-cat">Categoría</label><input id="${p}-cat" list="vcats" value="${esc(v?.category||"")}" placeholder="Ej. Fotografía" maxlength="60"></div>
+    <div class="f"><label for="${p}-name">Proveedor</label><input id="${p}-name" value="${esc(v?.name||"")}" placeholder="Nombre del proveedor" maxlength="120"></div>
+    <div class="f"><label for="${p}-price">Precio (US$)</label><input id="${p}-price" type="number" min="0" step="0.01" inputmode="decimal" value="${v ? v.price : ""}" placeholder="0"></div>
+    <div class="f"><span class="lbl-row" id="${p}-pp-l">¿Cómo cobra?</span>
+      <div class="seg" role="radiogroup" aria-labelledby="${p}-pp-l"><input type="radio" name="${p}-pp" id="${p}-pp-no" value="no" ${v?.perPerson?"":"checked"}><label for="${p}-pp-no">Precio fijo</label><input type="radio" name="${p}-pp" id="${p}-pp-yes" value="yes" ${v?.perPerson?"checked":""}><label for="${p}-pp-yes">Por persona</label></div></div>
+    <div class="f"><label for="${p}-st">Estado</label><select id="${p}-st">${Object.entries(VSTATUS).map(([k,t])=>`<option value="${k}" ${(v?.status||"opcion")===k?"selected":""}>${t}</option>`).join("")}</select></div>
+    <div class="f"><label for="${p}-contact">Contacto (opcional)</label><input id="${p}-contact" value="${esc(v?.contact||"")}" placeholder="Teléfono, correo o Instagram" maxlength="200"></div>
+    <div class="f f-name"><label for="${p}-notes">Notas (opcional)</label><textarea id="${p}-notes" maxlength="1000" placeholder="Qué incluye, condiciones, fecha de la cotización…">${esc(v?.notes||"")}</textarea></div>`;
+}
+function readVendorFields(p){
+  return {
+    category: $(`#${p}-cat`).value.trim().slice(0,60), name: $(`#${p}-name`).value.trim().slice(0,120),
+    price: Math.max(0, Math.round((Number($(`#${p}-price`).value)||0)*100)/100),
+    perPerson: $(`#${p}-pp-yes`).checked, status: $(`#${p}-st`).value,
+    contact: $(`#${p}-contact`).value.trim().slice(0,200), notes: $(`#${p}-notes`).value.trim().slice(0,1000)
+  };
+}
+function budgetHtml(){
+  const gs = state.guests;
+  const nE = gs.filter(g=>!g.tentative).reduce((s,g)=>s+seatsOf(g),0), nA = gs.reduce((s,g)=>s+seatsOf(g),0);
+  const cost = (v,n) => v.perPerson ? v.price*n : v.price;
+  const chosen = state.vendors.filter(v=>v.status==="elegido");
+  const travelE = gs.filter(g=>!g.tentative).reduce((s,g)=>s+(g.travelHelp||0),0), travelA = gs.reduce((s,g)=>s+(g.travelHelp||0),0);
+  const totalE = chosen.reduce((s,v)=>s+cost(v,nE),0) + travelE, totalA = chosen.reduce((s,v)=>s+cost(v,nA),0) + travelA;
+  const cats = [...new Set(state.vendors.map(v=>v.category))].sort((a,b)=>a.localeCompare(b,"es"));
+  const pending = cats.filter(c=>!chosen.some(v=>v.category===c));
+  const parts = cats.map(c=>[c, chosen.filter(v=>v.category===c).reduce((s,v)=>s+cost(v,nE),0)]).concat([["Ayuda con pasajes", travelE]]).filter(([,n])=>n>0).sort((a,b)=>b[1]-a[1]);
+  const priceText = v => v.perPerson ? `${money(v.price)} por persona → ${money(cost(v,nE))} · ${money(cost(v,nA))} con tentativos` : `${money(v.price)} precio fijo`;
+  const row = v => state.editVendor === v.id
+    ? `<div class="guest"><form class="gform edit-form" id="vEditForm" data-id="${v.id}" novalidate>${vendorFields("ve", v)}
+        <div class="full-row"><button class="primary" type="submit">Guardar cambios</button> <button type="button" class="ghost" data-action="cancel-vendor">Cancelar</button> <span class="err" id="ve-err"></span></div></form></div>`
+    : `<div class="vendor ${v.status}">
+        <div><div class="nm">${esc(v.name)}</div><div class="meta">${priceText(v)}${v.contact?` · ${esc(v.contact)}`:""}</div>${v.notes?`<div class="notes">${esc(v.notes)}</div>`:""}</div>
+        <div><select class="pill-select" data-vstatus="${v.id}" aria-label="Estado de ${esc(v.name)}">${Object.entries(VSTATUS).map(([k,t])=>`<option value="${k}" ${v.status===k?"selected":""}>${t}</option>`).join("")}</select></div>
+        <div class="actions"><button class="ghost" data-action="edit-vendor" data-id="${v.id}">Editar</button><button class="ghost danger" data-action="delete-vendor" data-id="${v.id}">${state.confirmDelV===v.id?"¿Eliminar? Toca otra vez":"Eliminar"}</button></div>
+      </div>`;
+  return `
+    <div class="tiles">
+      <div class="tile ok"><b>${money(totalE)}</b><small>Total elegido con esenciales (${nE} ${plural(nE,"persona","personas")})</small></div>
+      <div class="tile tent"><b>${money(totalA)}</b><small>Total elegido con tentativos (${nA} ${plural(nA,"persona","personas")})</small></div>
+      <div class="tile"><b>${money(travelE)}</b><small>Ayuda con pasajes${travelA!==travelE?` · ${money(travelA)} con tentativos`:""}</small></div>
+      <div class="tile wait"><b>${pending.length}</b><small>${plural(pending.length,"Categoría sin elegir","Categorías sin elegir")}</small></div>
+    </div>
+    ${parts.length ? `<div class="card"><h2>Reparto</h2><div class="bars">${parts.map(([c,n])=>`<div class="bar-row"><span>${esc(c)}</span><span>${money(n)} <span class="pct">${Math.round(100*n/totalE)}%</span></span><div class="bar"><i style="width:${(100*n/totalE).toFixed(1)}%"></i></div></div>`).join("")}</div><p class="muted" style="margin:12px 0 0">Con las opciones elegidas y los invitados esenciales.</p></div>` : ""}
+    <details class="card add-card" id="addVCard" ${state.addVOpen?"open":""}>
+      <summary><h2>Agregar opción</h2></summary>
+      <form class="gform" id="vAddForm" novalidate>${vendorFields("va")}
+        <div class="full-row"><button class="primary" type="submit">Agregar opción</button> <span class="err" id="va-err"></span></div>
+      </form>
+      <datalist id="vcats">${[...new Set([...VENDOR_CATS, ...cats])].map(c=>`<option value="${esc(c)}">`).join("")}</datalist>
+    </details>
+    <div class="card"><h2>Opciones por categoría</h2>${cats.length ? cats.map(c=>{
+      const vs = state.vendors.filter(v=>v.category===c).sort((a,b)=>({elegido:0,opcion:1,descartado:2}[a.status]-{elegido:0,opcion:1,descartado:2}[b.status]) || cost(a,nE)-cost(b,nE));
+      const sel = vs.filter(v=>v.status==="elegido").reduce((s,v)=>s+cost(v,nE),0);
+      return `<div class="vcat"><h3>${esc(c)} <small>${sel ? money(sel) : "sin elegir"}</small></h3>${vs.map(row).join("")}</div>`;
+    }).join("") : `<div class="empty">Todavía no hay opciones. Agrega la primera arriba.</div>`}</div>`;
+}
+async function addVendor(){
+  const err = $("#va-err"); err.textContent = "";
+  const v = readVendorFields("va");
+  if(!v.category || !v.name){ err.textContent = "Pon la categoría y el proveedor."; return; }
+  try{ await state.store.saveVendor(v); state.addVOpen = true; renderAdmin(); }
+  catch(e){ err.textContent = "No se pudo guardar. ¿Ya corriste el SQL del presupuesto?"; }
+}
+async function saveVendorEdit(id){
+  const err = $("#ve-err"); err.textContent = "";
+  const v = readVendorFields("ve");
+  if(!v.category || !v.name){ err.textContent = "Pon la categoría y el proveedor."; return; }
+  try{ await state.store.saveVendor({...v, id}); state.editVendor = null; renderAdmin(); }
+  catch(e){ err.textContent = "No se pudieron guardar los cambios."; }
+}
+async function addTable(){
+  const err = $("#t-err"); err.textContent = "";
+  const name = $("#t-name").value.trim().slice(0,40), seats = Math.min(40, Math.max(1, Number($("#t-seats").value)||10));
+  if(!name){ err.textContent = "Ponle nombre a la mesa."; return; }
+  try{ await state.store.saveTable({name, seats}); renderAdmin(); }
+  catch(e){ err.textContent = "No se pudo guardar. ¿Ya corriste el SQL de las mesas?"; }
+}
+async function saveTableEdit(id){
+  const name = $("#te-name").value.trim().slice(0,40), seats = Math.min(40, Math.max(1, Number($("#te-seats").value)||10));
+  if(!name) return;
+  try{ await state.store.saveTable({id, name, seats}); state.editTable = null; renderAdmin(); }catch(e){}
+}
+async function seatGuest(id, tableId){
+  const g = state.guests.find(x=>x.id===id); if(!g) return;
+  try{ await state.store.saveGuest({...g, tableId}); renderAdmin(); }catch(e){}
+}
+
 function guestFields(p, g){
   const comp = g ? seatsOf(g) - 1 : 0;
   const origin = g && g.origin && g.origin !== "CASA" ? g.origin : "";
@@ -1086,6 +1283,7 @@ function guestFields(p, g){
       <optgroup label="Todos los países">${COUNTRY_SORTED.map(c=>`<option value="${c}" ${origin===c?"selected":""}>${countryName(c)}</option>`).join("")}</optgroup>
     </select></div>
     <div class="f full-row"><label class="chk-inline"><input type="checkbox" id="${p}-tent" ${g?.tentative?"checked":""}> Tentativo: todavía no es seguro que lo invitemos</label></div>
+    <div class="f"><label for="${p}-travel">Ayuda con pasaje (US$)</label><input id="${p}-travel" type="number" min="0" step="1" inputmode="decimal" value="${g?.travelHelp||""}" placeholder="0"></div>
     <div class="f"><label for="${p}-phone">WhatsApp (opcional)</label><input id="${p}-phone" value="${esc(g?.phone||"")}" inputmode="tel" placeholder="52 442 123 4567"></div>`;
 }
 function readGuestFields(p){
@@ -1098,6 +1296,7 @@ function readGuestFields(p){
     origin: $(`#${p}-origin`).value || "CASA",
     side: (document.querySelector(`input[name="${p}-side"]:checked`) || {}).value || "",
     tentative: $(`#${p}-tent`).checked,
+    travelHelp: Math.max(0, Math.round((Number($(`#${p}-travel`).value)||0)*100)/100),
     phone: $(`#${p}-phone`).value.trim().slice(0,30)
   };
 }
@@ -1141,14 +1340,14 @@ function uploadVideo(file){
 
 /* ---------- Exportar ---------- */
 function downloadCsv(){
-  const head = ["Invitado","Tentativo","De parte de","Acompañantes","Nombres de acompañantes","Estado","Personas que asisten","Quiénes asisten","Hospedaje","Alimentación","Mensaje","WhatsApp","Origen","Link"];
+  const head = ["Invitado","Tentativo","De parte de","Acompañantes","Nombres de acompañantes","Estado","Personas que asisten","Quiénes asisten","Hospedaje","Alimentación","Mensaje","WhatsApp","Origen","Ayuda con pasaje (USD)","Mesa","Link"];
   const rows = [...state.guests].sort((a,b)=>(a.createdAt||0)-(b.createdAt||0)).map(g=>{
     const r = state.rsvps[g.id];
     const estado = !r ? "Pendiente" : r.attending ? "Confirmado" : "No asistirá";
     const comps = r && Array.isArray(r.companions) ? r.companions : [];
     const quienes = r && r.attending ? [g.name, ...(comps.length ? comps.filter(c=>c.attending).map(c=>c.name||"Acompañante") : (r.names ? [r.names] : []))].join(", ") : "";
     return [g.name, g.tentative ? "Sí" : "No", SIDES[g.side]||"", seatsOf(g)-1, g.companionNames||"", estado, r ? (r.attending ? r.count : 0) : "", quienes,
-      r && r.lodging ? (LODGING[r.lodging]||r.lodging) : "", r ? r.diet||"" : "", r ? r.message||"" : "", g.phone||"", isCountry(g.origin) ? REGION.of(g.origin) : (g.origin||""), guestLink(g.id)];
+      r && r.lodging ? (LODGING[r.lodging]||r.lodging) : "", r ? r.diet||"" : "", r ? r.message||"" : "", g.phone||"", isCountry(g.origin) ? REGION.of(g.origin) : (g.origin||""), g.travelHelp||0, tableName(g), guestLink(g.id)];
   });
   const cell = v => { const t = String(v ?? ""); return /[",\n;]/.test(t) ? '"' + t.replace(/"/g,'""') + '"' : t; };
   const csv = "\ufeff" + [head, ...rows].map(r=>r.map(cell).join(",")).join("\r\n");
@@ -1207,6 +1406,13 @@ document.addEventListener("click", async e=>{
   else if(a==="edit-rsvp"){ state.editing=true; renderRsvp(); }
   else if(a==="edit-guest"){ state.editGuest = t.dataset.id; renderAdmin(); const i=$("#e-name"); if(i) i.focus(); }
   else if(a==="cancel-edit"){ state.editGuest = null; renderAdmin(); }
+  else if(a==="edit-vendor"){ state.editVendor = t.dataset.id; renderAdmin(); }
+  else if(a==="cancel-vendor"){ state.editVendor = null; renderAdmin(); }
+  else if(a==="delete-vendor"){ const id = t.dataset.id; if(state.confirmDelV===id){ state.confirmDelV = null; try{ await state.store.deleteVendor(id); }catch(_){} renderAdmin(); } else { state.confirmDelV = id; renderAdmin(); } }
+  else if(a==="edit-table"){ state.editTable = t.dataset.id; renderAdmin(); }
+  else if(a==="cancel-table"){ state.editTable = null; renderAdmin(); }
+  else if(a==="delete-table"){ const id = t.dataset.id; if(state.confirmDelT===id){ state.confirmDelT = null; try{ await state.store.deleteTable(id); }catch(_){} renderAdmin(); } else { state.confirmDelT = id; renderAdmin(); } }
+  else if(a==="unseat") seatGuest(t.dataset.id, null);
   else if(a==="side"){ state.side = t.dataset.side; state.page = 0; renderAdmin(); }
   else if(a==="page"){ state.page = Math.max(0, Number(t.dataset.page)||0); renderAdmin(); $("#f-country").closest(".card").scrollIntoView({block:"start"}); }
   // Sin volver a dibujar el panel, para no perder lo que se esté escribiendo en la otra sección.
@@ -1223,7 +1429,7 @@ document.addEventListener("click", async e=>{
   }
 });
 // "Agregar invitado" se queda abierto o cerrado aunque el panel se vuelva a dibujar.
-document.addEventListener("toggle", e=>{ if(e.target.id==="addCard") state.addOpen = e.target.open; }, true);
+document.addEventListener("toggle", e=>{ if(e.target.id==="addCard") state.addOpen = e.target.open; if(e.target.id==="addVCard") state.addVOpen = e.target.open; }, true);
 document.addEventListener("change", e=>{
   if(e.target.name==="att") syncYesOnly();
   if(e.target.id && e.target.id.startsWith("c-att-")){ const row = e.target.closest(".person"); if(row) row.classList.toggle("off", !e.target.checked); }
@@ -1231,6 +1437,8 @@ document.addEventListener("change", e=>{
   if(e.target.id==="hasVisa"){ state.hasVisa = e.target.checked; saveMem(); renderTravel(); }
   if(e.target.name && e.target.name.endsWith("-hc")){ const p = e.target.name.slice(0,-3), on = e.target.value==="yes" && e.target.checked; ["nwrap","cnwrap"].forEach(k=>{ const w=$(`#${p}-${k}`); if(w) w.hidden = !on; }); }
   if(e.target.id==="videoFile") uploadVideo(e.target.files[0]);
+  if(e.target.dataset && e.target.dataset.seatTable && e.target.value) seatGuest(e.target.value, e.target.dataset.seatTable);
+  if(e.target.dataset && e.target.dataset.vstatus){ const v = state.vendors.find(x=>x.id===e.target.dataset.vstatus); if(v) state.store.saveVendor({...v, status:e.target.value}).then(renderAdmin).catch(()=>{}); }
   if(e.target.id==="f-tent"){ state.tent = e.target.value; state.page = 0; renderAdmin(); }
   if(e.target.id==="f-country"){ state.country = e.target.value; state.page = 0; renderAdmin(); }
 });
@@ -1241,6 +1449,10 @@ document.addEventListener("submit", e=>{
   else if(e.target.id==="loginForm") doLogin();
   else if(e.target.id==="editForm") saveEdit(e.target.dataset.id);
   else if(e.target.id==="cfgForm") saveCfg();
+  else if(e.target.id==="vAddForm") addVendor();
+  else if(e.target.id==="vEditForm") saveVendorEdit(e.target.dataset.id);
+  else if(e.target.id==="tAddForm") addTable();
+  else if(e.target.id==="tEditForm") saveTableEdit(e.target.dataset.id);
 });
 window.addEventListener("hashchange", route);
 document.addEventListener("keydown", e=>{ if(e.key==="Escape" && !$("#player").hidden) finishReveal(); });
@@ -1250,9 +1462,11 @@ let adminStarted = false;
 function startAdminData(){
   if(adminStarted) return; adminStarted = true;
   const s = state.store;
-  const busy = () => { const a = document.activeElement; return a && a.closest && a.closest("#addForm,#editForm,#cfgForm"); };
+  const busy = () => { const a = document.activeElement; return a && a.closest && a.closest("#addForm,#editForm,#cfgForm,#vAddForm,#vEditForm,#tAddForm,#tEditForm"); };
   s.subGuests(g=>{ state.guests=g; if(state.view==="admin" && !busy()) renderAdmin(); }, ()=>{});
   s.subRsvps(r=>{ state.rsvps=r; if(state.view==="admin" && !busy()) renderAdmin(); }, ()=>{});
+  s.subVendors(v=>{ state.vendors=v; if(state.view==="admin" && !busy()) renderAdmin(); }, ()=>{});
+  s.subTables(t=>{ state.tables=t; if(state.view==="admin" && !busy()) renderAdmin(); }, ()=>{});
 }
 function startData(){
   const s = state.store;

@@ -26,6 +26,32 @@ alter table public.guests add column if not exists side text not null default ''
 -- Invitados tentativos (todavía no es seguro invitarlos).
 alter table public.guests add column if not exists tentative boolean not null default false;
 
+-- ---------- Presupuesto y mesas ----------
+-- Ayuda con el pasaje que ustedes le dan al invitado (US$).
+alter table public.guests add column if not exists travel_help numeric not null default 0;
+
+create table if not exists public.seating_tables (
+  id         uuid primary key default gen_random_uuid(),
+  name       text not null,
+  seats      int  not null default 10 check (seats between 1 and 40),
+  created_at timestamptz not null default now()
+);
+-- Mesa de cada invitación (al borrar la mesa, la invitación queda sin mesa).
+alter table public.guests add column if not exists table_id uuid references public.seating_tables(id) on delete set null;
+
+-- Opciones de proveedores (US$). per_person: el precio se multiplica por las personas.
+create table if not exists public.vendors (
+  id         uuid primary key default gen_random_uuid(),
+  category   text not null,
+  name       text not null,
+  price      numeric not null default 0,
+  per_person boolean not null default false,
+  status     text not null default 'opcion' check (status in ('opcion', 'elegido', 'descartado')),
+  contact    text not null default '',
+  notes      text not null default '',
+  created_at timestamptz not null default now()
+);
+
 create table if not exists public.rsvps (
   guest_id   text primary key references public.guests(id) on delete cascade,
   attending  boolean not null,
@@ -68,6 +94,17 @@ create policy "novios administran respuestas" on public.rsvps
 
 drop policy if exists "novios editan ajustes" on public.config;
 create policy "novios editan ajustes" on public.config
+  for all to authenticated using (public.is_admin()) with check (public.is_admin());
+
+alter table public.seating_tables enable row level security;
+alter table public.vendors        enable row level security;
+
+drop policy if exists "novios administran mesas" on public.seating_tables;
+create policy "novios administran mesas" on public.seating_tables
+  for all to authenticated using (public.is_admin()) with check (public.is_admin());
+
+drop policy if exists "novios administran presupuesto" on public.vendors;
+create policy "novios administran presupuesto" on public.vendors
   for all to authenticated using (public.is_admin()) with check (public.is_admin());
 
 drop policy if exists "todos leen ajustes" on public.config;
