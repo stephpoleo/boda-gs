@@ -13,9 +13,14 @@ create table if not exists public.guests (
   companions      int  not null default 0 check (companions between 0 and 11),
   companion_names text not null default '' check (char_length(companion_names) <= 200),
   origin          text not null default 'CASA' check (char_length(origin) <= 4),
+  side            text not null default '' check (side in ('', 'novio', 'novia')),
   phone           text not null default '' check (char_length(phone) <= 30),
   created_at      timestamptz not null default now()
 );
+
+-- Para bases creadas antes de que existiera la columna "side" (de parte de quién es el invitado).
+alter table public.guests add column if not exists side text not null default ''
+  check (side in ('', 'novio', 'novia'));
 
 create table if not exists public.rsvps (
   guest_id   text primary key references public.guests(id) on delete cascade,

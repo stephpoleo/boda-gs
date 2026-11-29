@@ -8,10 +8,13 @@
 <meta property="og:title" content="Gerardo &amp; Stephanie se casan">
 <meta property="og:description" content="Tienes un pase de abordar. Ábrelo para ver los detalles de nuestra boda en Punta Cana.">
 <meta property="og:type" content="website">
+<meta property="og:image" content="https://stephpoleo.github.io/boda-gs/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,600;1,400;1,500&family=Jost:wght@300;400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Bodoni+Moda:ital,wght@0,400;0,600;1,400;1,500&family=Jost:wght@300;400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
   /* Una sola columna con forma de boleto: el sobre se abre en un pase de abordar y debajo se despliega el itinerario del viaje */
@@ -27,6 +30,7 @@
   --display:"Bodoni Moda","Bodoni 72","Didot",Georgia,serif;
   --body:"Jost","Futura","Avenir Next",system-ui,sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --script:"Pinyon Script","Snell Roundhand",cursive;
   color-scheme:light;
 }
 *{box-sizing:border-box}
@@ -52,7 +56,7 @@ h1,h2,h3{font-family:var(--display);font-weight:400;text-wrap:balance;margin:0}
 /* Escena del sobre */
 .stage{padding:8px 16px 40px;text-align:center}
 .intro{margin:12px auto 26px;max-width:420px}
-.intro h1{font-size:clamp(34px,9vw,48px);line-height:1.05;margin-top:8px}
+.intro h1{font-size:clamp(18px,6.4vw,28px);line-height:1.05;margin-top:8px;white-space:nowrap}
 .intro h1 em{font-style:italic;color:var(--gold)}
 .envelope{position:relative;width:min(100%,380px);aspect-ratio:1.45;margin:0 auto;perspective:1400px}
 .env-back{position:absolute;inset:0;background:#18202F;border-radius:8px;box-shadow:0 24px 50px -24px rgba(28,38,56,.55)}
@@ -62,7 +66,8 @@ h1,h2,h3{font-family:var(--display);font-weight:400;text-wrap:balance;margin:0}
 .env-front{position:absolute;inset:0;z-index:2;background:var(--ink);border-radius:8px;clip-path:polygon(0 0,50% 48%,100% 0,100% 100%,0 100%)}
 .env-front .to{position:absolute;left:0;right:0;bottom:9%;color:var(--paper)}
 .env-front .to small{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.24em;color:var(--gold-light)}
-.env-front .to strong{display:block;font-family:var(--display);font-style:italic;font-weight:400;font-size:clamp(20px,5.4vw,26px);padding:0 16px}
+.env-front .to strong{display:block;font-family:var(--script);font-weight:400;font-size:clamp(28px,7.6vw,38px);line-height:1.15;padding:2px 16px 0}
+.script-name{font-family:var(--script);font-weight:400;font-size:30px;line-height:1.1}
 .env-flap{position:absolute;left:0;right:0;top:0;height:48%;z-index:3;transform-origin:top center;background:#243149;clip-path:polygon(0 0,100% 0,50% 100%);border-radius:8px 8px 0 0;transition:transform .7s cubic-bezier(.4,0,.2,1),z-index 0s .35s}
 .seal{position:absolute;left:50%;top:48%;z-index:4;width:68px;height:68px;margin:-34px 0 0 -34px;border-radius:50%;border:0;background:radial-gradient(circle at 35% 30%,#E9D3A2,#B8934F 55%,#8C6A33);box-shadow:0 4px 10px rgba(0,0,0,.35),inset 0 -3px 6px rgba(0,0,0,.25),inset 0 2px 4px rgba(255,255,255,.35);color:#5A4220;font-family:var(--display);font-style:italic;font-size:22px;display:grid;place-items:center;transition:opacity .35s,transform .35s}
 .seal::after{content:"";position:absolute;inset:6px;border-radius:50%;border:1px solid rgba(90,66,32,.35)}
@@ -177,7 +182,10 @@ h1,h2,h3{font-family:var(--display);font-weight:400;text-wrap:balance;margin:0}
 .choice input:checked+label{border-color:var(--ink);background:var(--ink);color:var(--paper)}
 .choice input:focus-visible+label{outline:2px solid var(--gold);outline-offset:2px}
 .f label{display:block;font-size:14px;font-weight:500;margin-bottom:6px}
-.f input,.f select,.f textarea{width:100%;border:1px solid var(--line);border-radius:10px;background:#fff;padding:11px 12px}
+input[type=file]{max-width:100%}
+.f input:not([type=radio]):not([type=checkbox]),.f select,.f textarea{width:100%;border:1px solid var(--line);border-radius:10px;background:#fff;padding:11px 12px}
+.f select{appearance:none;-webkit-appearance:none;padding-right:36px;cursor:pointer;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%239E7C45' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 14px center}
+.f select:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(158,124,69,.15)}
 .f textarea{min-height:84px;resize:vertical}
 .primary{border:0;border-radius:999px;background:var(--ink);color:var(--paper);padding:14px 22px;font-size:15px;letter-spacing:.02em}
 .primary:disabled{opacity:.5;cursor:default}
@@ -206,6 +214,14 @@ footer .names{font-family:var(--display);font-style:italic;font-size:26px}
 .seg input{position:absolute;opacity:0;pointer-events:none}
 .f .seg label{display:inline-block;margin:0;padding:9px 20px;font-weight:400;cursor:pointer}
 .seg input:checked+label{background:var(--ink);color:var(--paper)}
+.seg button{border:0;background:none;padding:8px 12px;cursor:pointer;white-space:nowrap}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.seg button b{font-weight:500;color:var(--gold);margin-left:4px}
+.seg button[aria-pressed="true"] b{color:var(--gold-light)}
+.pager{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:14px;font-family:var(--mono);font-size:12px;color:var(--ink-soft)}
+.pager .ghost:disabled{opacity:.4;cursor:default}
+.seg.tabs{display:flex;margin:4px 0 20px}
+.seg.tabs button{flex:1;padding:11px 12px}
 .seg input:focus-visible+label{outline:2px solid var(--gold);outline-offset:-2px}
 .guest .edit-form{grid-column:1/-1;background:var(--page);border-radius:12px;padding:14px}
 .plus{font-weight:400;color:var(--ink-soft)}
@@ -275,6 +291,17 @@ const MONTHS = ["ENE","FEB","MAR","ABR","MAY","JUN","JUL","AGO","SEP","OCT","NOV
 const MONTHS_LONG = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
 const LODGING = {hotel:"En el hotel con tarifa especial", otro:"En otro lugar", nose:"Todavía no lo sé"};
 const DAYS = ["Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"];
+/* País de origen del invitado: se guarda el código ISO de 2 letras (MX, VE…). Nombres y banderas salen del navegador. */
+const COUNTRIES = "AD AE AF AG AI AL AM AO AQ AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT BV BW BY BZ CA CC CD CF CG CH CI CK CL CM CN CO CR CU CV CW CX CY CZ DE DJ DK DM DO DZ EC EE EG EH ER ES ET FI FJ FK FM FO FR GA GB GD GE GF GG GH GI GL GM GN GP GQ GR GS GT GU GW GY HK HM HN HR HT HU ID IE IL IM IN IO IQ IR IS IT JE JM JO JP KE KG KH KI KM KN KP KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MF MG MH MK ML MM MN MO MP MQ MR MS MT MU MV MW MX MY MZ NA NC NE NF NG NI NL NO NP NR NU NZ OM PA PE PF PG PH PK PL PM PN PR PS PT PW PY QA RE RO RS RU RW SA SB SC SD SE SG SH SI SJ SK SL SM SN SO SR SS ST SV SX SY SZ TC TD TF TG TH TJ TK TL TM TN TO TR TT TV TW TZ UA UG UM US UY UZ VA VC VE VG VI VN VU WF WS YE YT ZA ZM ZW".split(" ");
+const PAGE_SIZE = 10;   // invitados por página en el panel
+const SIDES = {novio:"Gerardo", novia:"Stephanie"};   // de parte de quién es el invitado
+const TOP_COUNTRIES = ["MX","VE","DO","US","CO","ES"];
+const REGION = new Intl.DisplayNames(["es"], {type:"region"});
+const isCountry = o => COUNTRIES.includes(o);
+const flag = c => String.fromCodePoint(...[...c].map(ch => 0x1F1A5 + ch.charCodeAt(0)));
+const countryName = c => `${flag(c)} ${REGION.of(c)}`;
+const COUNTRY_SORTED = COUNTRIES.filter(c => !TOP_COUNTRIES.includes(c)).sort((a,b) => REGION.of(a).localeCompare(REGION.of(b), "es"));
+const originText = o => isCountry(o) ? countryName(o) : (o && o !== "CASA" ? o : "Tu casa");
 
 /* ---------- Requisitos de entrada a República Dominicana (revisados en noviembre de 2026) ----------
    Fuentes: godominicanrepublic.com (Mitur), lista MIREX de países que requieren visa con pasaporte ordinario,
@@ -290,7 +317,7 @@ const state = {
   cfg:{}, guests:[], rsvps:{},
   view:"guest", code:null, guest:null, rsvp:null,
   opened:false, revealed:false, editing:false,
-  copyFor:null, confirmDelete:null, editGuest:null, nat:"", hasVisa:false, savedCfg:false, loadErr:false
+  copyFor:null, confirmDelete:null, side:"", country:"", page:0, tab:"inv", editGuest:null, nat:"", hasVisa:false, savedCfg:false, loadErr:false
 };
 let subsGuest = [], countdownTimer = null, playerTimer = null;
 
@@ -316,7 +343,7 @@ const reduced = () => window.matchMedia && matchMedia("(prefers-reduced-motion: 
 /* ---------- Almacenamiento: base de datos del artifact o modo vista previa ---------- */
 function makeSupabaseStore(sb){
   const L = {cfg:new Set(), guests:new Set(), rsvps:new Set(), inv:new Map()};
-  const toGuest = r => ({id:r.id, name:r.name, companions:r.companions, companionNames:r.companion_names||"", origin:r.origin||"CASA", phone:r.phone||"", createdAt:Date.parse(r.created_at)||0});
+  const toGuest = r => ({id:r.id, name:r.name, companions:r.companions, companionNames:r.companion_names||"", origin:r.origin||"CASA", side:r.side||"", phone:r.phone||"", createdAt:Date.parse(r.created_at)||0});
   const toRsvp = r => {
     const comps = Array.isArray(r.companions) ? r.companions : [];
     return {attending:!!r.attending, count:r.count, companions:comps, names:comps.filter(c=>c.attending).map(c=>c.name).filter(Boolean).join(", "),
@@ -355,7 +382,7 @@ function makeSupabaseStore(sb){
     subGuest:(code,cb,er)=>{ const H = inv(code); H.g.add(cb); loadInv(code).catch(e=>{ er&&er(e); }); return ()=>H.g.delete(cb); },
     subRsvp:(code,cb)=>{ const H = inv(code); H.r.add(cb); return ()=>H.r.delete(cb); },
     saveGuest:async g=>{
-      const row = {id:g.id, name:g.name, companions:g.companions ?? Math.max(0,(g.seats||1)-1), companion_names:g.companionNames||"", origin:g.origin||"CASA", phone:g.phone||""};
+      const row = {id:g.id, name:g.name, companions:g.companions ?? Math.max(0,(g.seats||1)-1), companion_names:g.companionNames||"", origin:g.origin||"CASA", side:g.side||"", phone:g.phone||""};
       const {error} = await sb.from("guests").upsert(row); if(error) throw error; await loadGuests();
     },
     deleteGuest:async id=>{ const {error} = await sb.from("guests").delete().eq("id", id); if(error) throw error; await Promise.all([loadGuests(), loadRsvps()]); },
@@ -373,9 +400,9 @@ function makeDemoStore(){
   const d = {
     cfg:{},
     guests:{
-      ejm4fl:{name:"Familia López (ejemplo)", companions:3, companionNames:"", seats:4, origin:"QRO", phone:"", createdAt:now-3},
-      ejm2al:{name:"Ana Pérez (ejemplo)", companions:1, companionNames:"Luis Pérez", seats:2, origin:"CCS", phone:"", createdAt:now-2},
-      ejm1tc:{name:"Tía Carmen (ejemplo)", companions:0, companionNames:"", seats:1, origin:"MEX", phone:"", createdAt:now-1}
+      ejm4fl:{name:"Familia López (ejemplo)", companions:3, companionNames:"", seats:4, origin:"MX", side:"novio", phone:"", createdAt:now-3},
+      ejm2al:{name:"Ana Pérez (ejemplo)", companions:1, companionNames:"Luis Pérez", seats:2, origin:"VE", side:"novia", phone:"", createdAt:now-2},
+      ejm1tc:{name:"Tía Carmen (ejemplo)", companions:0, companionNames:"", seats:1, origin:"MX", side:"novio", phone:"", createdAt:now-1}
     },
     rsvps:{ ejm2al:{attending:true, count:2, names:"Luis Pérez", diet:"", message:"¡Ahí estaremos!", updatedAt:now} }
   };
@@ -478,14 +505,14 @@ function renderStage(){
     <div class="pass" id="pass">
       <div class="pass-top"><span>PASE DE ABORDAR</span><b>GS AIR · VUELO 1011</b></div>
       <div class="route">
-        <div><div class="code">${esc((g.origin||"CASA").toUpperCase())}</div><div class="city">${g.origin && g.origin.toUpperCase()!=="CASA" ? "Tu ciudad" : "Tu casa"}</div></div>
+        <div><div class="code">${esc((g.origin||"CASA").toUpperCase())}</div><div class="city">${esc(originText(g.origin))}</div></div>
         <div class="plane" aria-hidden="true"><i></i>
           <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M21 15.5v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V8.5l-8 5v2l8-2.5V18l-2 1.5V21l3.5-1 3.5 1v-1.5L13 18v-5z"/></svg>
         <i></i></div>
         <div class="to-side"><div class="code">PUJ</div><div class="city">Punta Cana</div></div>
       </div>
       <div class="fields">
-        <div class="field wide"><span class="lbl">${comp?"Pasajeros":"Pasajero"}</span><div class="v">${esc(g.name)}${comp?` <span class="plus">+ ${compText(comp)}</span>`:""}</div></div>
+        <div class="field wide"><span class="lbl">${comp?"Pasajeros":"Pasajero"}</span><div class="v"><span class="script-name">${esc(g.name)}</span>${comp?` <span class="plus">+ ${compText(comp)}</span>`:""}</div></div>
         <div class="field"><span class="lbl">Vuelo</span><div class="v">GS 1011</div></div>
         <div class="field"><span class="lbl">${plural(seats,"Asiento","Asientos")}</span><div class="v">${seats} ${plural(seats,"pase","pases")}</div></div>
         <div class="field"><span class="lbl">Puerta</span><div class="v">Playa · Gazebo</div></div>
@@ -785,16 +812,29 @@ function renderAdmin(){
   const gs = [...state.guests].sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
   const seats = gs.reduce((s,g)=>s+seatsOf(g),0);
   let yes=0, no=0, pending=0, inHotel=0;
+  const bySide = k => gs.filter(g=>g.side===k).reduce((s,g)=>s+seatsOf(g),0);
   gs.forEach(g=>{ const r=state.rsvps[g.id]; if(!r) pending++; else if(r.attending){ const n = r.count != null ? Number(r.count) : seatsOf(g); yes += n; if(r.lodging==="hotel") inHotel += n; } else no++; });
   const c = state.cfg;
-  const rows = gs.length ? gs.map(g=>{
+  const originOf = g => g.origin || "CASA";
+  if(state.country && !gs.some(g=>originOf(g)===state.country)) state.country = "";
+  const inCountry = state.country ? gs.filter(g=>originOf(g)===state.country) : gs;
+  const shown = state.side ? inCountry.filter(g=>g.side===state.side) : inCountry;
+  const pages = Math.max(1, Math.ceil(shown.length / PAGE_SIZE));
+  state.page = Math.min(state.page, pages - 1);
+  const pageGuests = shown.slice(state.page * PAGE_SIZE, (state.page + 1) * PAGE_SIZE);
+  const origins = [...new Set(gs.map(originOf))].map(o => [o, isCountry(o) ? countryName(o) : o === "CASA" ? "Sin país" : o]).sort((a,b) => a[1].replace(/^\S+ /,"").localeCompare(b[1].replace(/^\S+ /,""), "es"));
+  const countrySel = `<div class="f" style="margin:0 0 10px"><label for="f-country">País</label><select id="f-country"><option value="">Todos los países (${gs.length})</option>${origins.map(([o,t])=>`<option value="${esc(o)}" ${state.country===o?"selected":""}>${esc(t)} (${gs.filter(g=>originOf(g)===o).length})</option>`).join("")}</select></div>`;
+  const pager = pages > 1 ? `<div class="pager"><button type="button" class="ghost" data-action="page" data-page="${state.page-1}" ${state.page?"":"disabled"}>‹ Anterior</button><span>Página ${state.page+1} de ${pages}</span><button type="button" class="ghost" data-action="page" data-page="${state.page+1}" ${state.page<pages-1?"":"disabled"}>Siguiente ›</button></div>` : "";
+  const shownYes = shown.reduce((s,g)=>{ const r=state.rsvps[g.id]; return s + (r && r.attending ? (r.count != null ? Number(r.count) : seatsOf(g)) : 0); },0);
+  const sideBtn = (k,t) => `<button type="button" data-action="side" data-side="${k}" aria-pressed="${state.side===k}">${t}<b>${(k ? inCountry.filter(g=>g.side===k) : inCountry).length}</b></button>`;
+  const rows = !shown.length ? `<div class="empty">${gs.length ? "No hay invitados con estos filtros." : "Todavía no hay invitados. Agrega el primero arriba."}</div>` : pageGuests.map(g=>{
     const st = statusOf(g.id), r = state.rsvps[g.id], link = guestLink(g.id);
     const wa = link ? `https://wa.me/${(g.phone||"").replace(/\D/g,"")}?text=${encodeURIComponent(`¡Hola ${g.name}! Gerardo y Stephanie te invitan a su boda en Punta Cana. Abre tu pase de abordar aquí: ${link}`)}` : "";
     const comp = seatsOf(g) - 1;
     if(state.editGuest === g.id) return `<div class="guest"><form class="gform edit-form" id="editForm" data-id="${g.id}" novalidate>${guestFields("e", g)}
       <div class="full-row"><button class="primary" type="submit">Guardar cambios</button> <button type="button" class="ghost" data-action="cancel-edit">Cancelar</button> <span class="err" id="e-err"></span></div></form></div>`;
     return `<div class="guest">
-      <div><div class="nm">${esc(g.name)}${comp?` <span class="plus">+ ${compText(comp)}</span>`:""}</div><div class="meta">${comp ? (g.companionNames ? "Con " + esc(g.companionNames) : "Acompañantes sin nombre") : "Sin acompañantes"} · ${esc((g.origin||"CASA").toUpperCase())} → PUJ${g.phone?` · ${esc(g.phone)}`:""}</div></div>
+      <div><div class="nm">${esc(g.name)}${comp?` <span class="plus">+ ${compText(comp)}</span>`:""}</div><div class="meta">${SIDES[g.side] ? `De ${SIDES[g.side]} · ` : ""}${comp ? (g.companionNames ? "Con " + esc(g.companionNames) : "Acompañantes sin nombre") : "Sin acompañantes"} · ${esc(originText(g.origin))} → PUJ${g.phone?` · ${esc(g.phone)}`:""}</div></div>
       <div><span class="status ${st.cls}">${st.txt}</span></div>
       ${r ? `<details><summary>Ver respuesta</summary>${Array.isArray(r.companions) && r.companions.length ? `<div>Acompañantes: ${r.companions.map((c,i)=>`${esc(c.name||"Acompañante "+(i+1))} ${c.attending?"(asiste)":"(no asiste)"}`).join(", ")}</div>` : (r.names?`<div>Acompañantes: ${esc(r.names)}</div>`:"")}${r.attending && r.lodging?`<div>Hospedaje: ${esc(LODGING[r.lodging]||r.lodging)}</div>`:""}${r.diet?`<div>Alimentación: ${esc(r.diet)}</div>`:""}${r.message?`<div>Mensaje: “${esc(r.message)}”</div>`:""}${!(r.companions&&r.companions.length)&&!r.names&&!r.diet&&!r.message?"<div>Sin comentarios.</div>":""}</details>` : ""}
       <div class="actions">
@@ -806,11 +846,13 @@ function renderAdmin(){
       </div>
       ${state.copyFor===g.id?`<div class="copybox"><input readonly value="${esc(link)}" aria-label="Link de ${esc(g.name)}"></div>`:""}
     </div>`;
-  }).join("") : `<div class="empty">Todavía no hay invitados. Agrega el primero arriba.</div>`;
+  }).join("");
 
   $("#admin").innerHTML = `
     <div class="eyebrow">Solo para los novios</div>
     <h1>Lista de pasajeros</h1>
+    <div class="seg tabs" role="group" aria-label="Secciones del panel"><button type="button" data-action="tab" data-tab="inv" aria-pressed="${state.tab==="inv"}">Invitados</button><button type="button" data-action="tab" data-tab="evento" aria-pressed="${state.tab==="evento"}">Evento</button></div>
+    <section data-tab="inv" ${state.tab==="inv"?"":"hidden"}>
     <div class="tiles">
       <div class="tile"><b>${gs.length}</b><small>Invitaciones</small></div>
       <div class="tile"><b>${seats}</b><small>Personas invitadas</small></div>
@@ -818,16 +860,22 @@ function renderAdmin(){
       <div class="tile no"><b>${no}</b><small>Invitaciones que no asistirán</small></div>
       <div class="tile wait"><b>${pending}</b><small>Sin responder</small></div>
       <div class="tile"><b>${inHotel}</b><small>Personas en el hotel</small></div>
+      <div class="tile"><b>${bySide("novio")}</b><small>Personas de Gerardo</small></div>
+      <div class="tile"><b>${bySide("novia")}</b><small>Personas de Stephanie</small></div>
     </div>
     <div class="card">
       <h2>Agregar invitado</h2>
       <form class="gform" id="addForm" novalidate>${guestFields("g")}
         <div class="full-row"><button class="primary" type="submit">Agregar invitado</button></div>
       </form>
-      <p class="muted" style="margin:10px 0 0">Ustedes deciden si la invitación incluye acompañantes y cuántos; el invitado solo confirma si asiste. Origen es el código de 3 o 4 letras que sale en el pase (ej. QRO, MEX, CCS); vacío dice CASA.</p>
+      <p class="muted" style="margin:10px 0 0">Ustedes deciden si la invitación incluye acompañantes y cuántos; el invitado solo confirma si asiste. El país de origen sale en el pase de abordar; si lo dejas vacío dice CASA.</p>
       <p class="err" id="g-err"></p>
     </div>
-    <div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px"><h2 style="margin:0">Invitados</h2><button class="ghost" data-action="csv" ${gs.length?"":"disabled"}>Descargar CSV</button></div>${!baseUrl()?`<p class="muted">Para copiar links personalizados, agrega la URL de la invitación en Ajustes.</p>`:""}${rows}</div>
+    <div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px"><h2 style="margin:0">Invitados</h2><button class="ghost" data-action="csv" ${gs.length?"":"disabled"}>Descargar CSV</button></div>
+      <div class="seg" role="group" aria-label="Filtrar invitados" style="margin-bottom:10px">${sideBtn("","Todos")}${sideBtn("novio","Gerardo")}${sideBtn("novia","Stephanie")}</div>${countrySel}
+      <p class="muted" style="margin:0 0 12px">${shown.length} ${plural(shown.length,"invitación","invitaciones")} · ${(n=>`${n} ${plural(n,"persona invitada","personas invitadas")}`)(shown.reduce((s,g)=>s+seatsOf(g),0))} · ${shownYes} ${plural(shownYes,"confirmada","confirmadas")}</p>${!baseUrl()?`<p class="muted">Para copiar links personalizados, agrega la URL de la invitación en la sección Evento.</p>`:""}${rows}${pager}</div>
+    </section>
+    <section data-tab="evento" ${state.tab==="evento"?"":"hidden"}>
     <div class="card">
       <h2>Ajustes del evento</h2>
       <form id="cfgForm" class="cfg-grid" novalidate>
@@ -853,7 +901,8 @@ function renderAdmin(){
       <p class="muted">Para probar otro video sin subirlo, elígelo aquí. Solo se verá en esta pantalla.</p>
       <input type="file" id="videoFile" accept="video/mp4,video/webm" aria-label="Elegir video de prueba">
       <p class="err" id="v-err"></p>
-    </div>`;
+    </div>
+    </section>`;
 }
 function guestFields(p, g){
   const comp = g ? seatsOf(g) - 1 : 0;
@@ -864,7 +913,14 @@ function guestFields(p, g){
       <div class="seg" role="radiogroup" aria-labelledby="${p}-hc-l"><input type="radio" name="${p}-hc" id="${p}-hc-no" value="no" ${comp?"":"checked"}><label for="${p}-hc-no">No</label><input type="radio" name="${p}-hc" id="${p}-hc-yes" value="yes" ${comp?"checked":""}><label for="${p}-hc-yes">Sí</label></div></div>
     <div class="f" id="${p}-nwrap" ${comp?"":"hidden"}><label for="${p}-n">¿Cuántos acompañantes?</label><input id="${p}-n" type="number" min="1" max="11" value="${comp||1}"></div>
     <div class="f" id="${p}-cnwrap" ${comp?"":"hidden"}><label for="${p}-cn">Nombres de acompañantes (opcional)</label><input id="${p}-cn" value="${esc(g?.companionNames||"")}" placeholder="Ej. Luis Pérez" maxlength="200"></div>
-    <div class="f"><label for="${p}-origin">Origen</label><input id="${p}-origin" maxlength="4" value="${esc(origin)}" placeholder="QRO"></div>
+    <div class="f"><span class="lbl-row" id="${p}-side-l">¿De parte de quién?</span>
+      <div class="seg" role="radiogroup" aria-labelledby="${p}-side-l">${Object.entries(SIDES).map(([k,t])=>`<input type="radio" name="${p}-side" id="${p}-side-${k}" value="${k}" ${g?.side===k?"checked":""}><label for="${p}-side-${k}">${t}</label>`).join("")}</div></div>
+    <div class="f"><label for="${p}-origin">País de origen</label><select id="${p}-origin">
+      <option value="">Sin país (dice CASA)</option>
+      ${origin && !isCountry(origin) ? `<option value="${esc(origin)}" selected>${esc(origin)}</option>` : ""}
+      <optgroup label="Frecuentes">${TOP_COUNTRIES.map(c=>`<option value="${c}" ${origin===c?"selected":""}>${countryName(c)}</option>`).join("")}</optgroup>
+      <optgroup label="Todos los países">${COUNTRY_SORTED.map(c=>`<option value="${c}" ${origin===c?"selected":""}>${countryName(c)}</option>`).join("")}</optgroup>
+    </select></div>
     <div class="f"><label for="${p}-phone">WhatsApp (opcional)</label><input id="${p}-phone" value="${esc(g?.phone||"")}" inputmode="tel" placeholder="52 442 123 4567"></div>`;
 }
 function readGuestFields(p){
@@ -874,7 +930,8 @@ function readGuestFields(p){
     name: $(`#${p}-name`).value.trim().slice(0,80),
     companions, seats: 1 + companions,
     companionNames: has ? $(`#${p}-cn`).value.trim().slice(0,200) : "",
-    origin: ($(`#${p}-origin`).value.trim().toUpperCase().replace(/[^A-Z]/g,"")||"CASA").slice(0,4),
+    origin: $(`#${p}-origin`).value || "CASA",
+    side: (document.querySelector(`input[name="${p}-side"]:checked`) || {}).value || "",
     phone: $(`#${p}-phone`).value.trim().slice(0,30)
   };
 }
@@ -915,14 +972,14 @@ function uploadVideo(file){
 
 /* ---------- Exportar ---------- */
 function downloadCsv(){
-  const head = ["Invitado","Acompañantes","Nombres de acompañantes","Estado","Personas que asisten","Quiénes asisten","Hospedaje","Alimentación","Mensaje","WhatsApp","Origen","Link"];
+  const head = ["Invitado","De parte de","Acompañantes","Nombres de acompañantes","Estado","Personas que asisten","Quiénes asisten","Hospedaje","Alimentación","Mensaje","WhatsApp","Origen","Link"];
   const rows = [...state.guests].sort((a,b)=>(a.createdAt||0)-(b.createdAt||0)).map(g=>{
     const r = state.rsvps[g.id];
     const estado = !r ? "Pendiente" : r.attending ? "Confirmado" : "No asistirá";
     const comps = r && Array.isArray(r.companions) ? r.companions : [];
     const quienes = r && r.attending ? [g.name, ...(comps.length ? comps.filter(c=>c.attending).map(c=>c.name||"Acompañante") : (r.names ? [r.names] : []))].join(", ") : "";
-    return [g.name, seatsOf(g)-1, g.companionNames||"", estado, r ? (r.attending ? r.count : 0) : "", quienes,
-      r && r.lodging ? (LODGING[r.lodging]||r.lodging) : "", r ? r.diet||"" : "", r ? r.message||"" : "", g.phone||"", g.origin||"", guestLink(g.id)];
+    return [g.name, SIDES[g.side]||"", seatsOf(g)-1, g.companionNames||"", estado, r ? (r.attending ? r.count : 0) : "", quienes,
+      r && r.lodging ? (LODGING[r.lodging]||r.lodging) : "", r ? r.diet||"" : "", r ? r.message||"" : "", g.phone||"", isCountry(g.origin) ? REGION.of(g.origin) : (g.origin||""), guestLink(g.id)];
   });
   const cell = v => { const t = String(v ?? ""); return /[",\n;]/.test(t) ? '"' + t.replace(/"/g,'""') + '"' : t; };
   const csv = "\ufeff" + [head, ...rows].map(r=>r.map(cell).join(",")).join("\r\n");
@@ -980,6 +1037,10 @@ document.addEventListener("click", async e=>{
   else if(a==="edit-rsvp"){ state.editing=true; renderRsvp(); }
   else if(a==="edit-guest"){ state.editGuest = t.dataset.id; renderAdmin(); const i=$("#e-name"); if(i) i.focus(); }
   else if(a==="cancel-edit"){ state.editGuest = null; renderAdmin(); }
+  else if(a==="side"){ state.side = t.dataset.side; state.page = 0; renderAdmin(); }
+  else if(a==="page"){ state.page = Math.max(0, Number(t.dataset.page)||0); renderAdmin(); $("#f-country").closest(".card").scrollIntoView({block:"start"}); }
+  // Sin volver a dibujar el panel, para no perder lo que se esté escribiendo en la otra sección.
+  else if(a==="tab"){ state.tab = t.dataset.tab; document.querySelectorAll("#admin [data-tab]").forEach(e => e.tagName==="SECTION" ? e.hidden = e.dataset.tab!==state.tab : e.setAttribute("aria-pressed", e.dataset.tab===state.tab)); scrollTo(0,0); }
   else if(a==="copy"){
     const link = guestLink(t.dataset.id);
     try{ await navigator.clipboard.writeText(link); t.textContent = "¡Copiado!"; setTimeout(()=>{ if(t.isConnected) t.textContent="Copiar link"; },1800); }
@@ -998,6 +1059,7 @@ document.addEventListener("change", e=>{
   if(e.target.id==="hasVisa"){ state.hasVisa = e.target.checked; saveMem(); renderTravel(); }
   if(e.target.name && e.target.name.endsWith("-hc")){ const p = e.target.name.slice(0,-3), on = e.target.value==="yes" && e.target.checked; ["nwrap","cnwrap"].forEach(k=>{ const w=$(`#${p}-${k}`); if(w) w.hidden = !on; }); }
   if(e.target.id==="videoFile") uploadVideo(e.target.files[0]);
+  if(e.target.id==="f-country"){ state.country = e.target.value; state.page = 0; renderAdmin(); }
 });
 document.addEventListener("submit", e=>{
   e.preventDefault();
