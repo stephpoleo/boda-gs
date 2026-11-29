@@ -58,7 +58,7 @@ h1,h2,h3{font-family:var(--display);font-weight:400;text-wrap:balance;margin:0}
 .intro{margin:12px auto 26px;max-width:420px}
 .intro h1{font-size:clamp(18px,6.4vw,28px);line-height:1.05;margin-top:8px;white-space:nowrap}
 .intro h1 em{font-style:italic;color:var(--gold)}
-.envelope{position:relative;width:min(100%,380px);aspect-ratio:1.45;margin:0 auto;perspective:1400px}
+.envelope{position:relative;container-type:inline-size;width:min(100%,380px);aspect-ratio:1.45;margin:0 auto;perspective:1400px}
 .env-back{position:absolute;inset:0;background:#18202F;border-radius:8px;box-shadow:0 24px 50px -24px rgba(28,38,56,.55)}
 .env-card{position:absolute;left:7%;right:7%;top:7%;height:82%;background:var(--paper);border-radius:6px;z-index:1;transition:transform .9s cubic-bezier(.2,.7,.2,1) .45s;padding:14px;text-align:left}
 .env-card .mini{font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--gold)}
@@ -238,6 +238,9 @@ footer .names{font-family:var(--display);font-style:italic;font-size:26px}
 .guest .nm{font-weight:500}
 .guest .meta{font-family:var(--mono);font-size:12px;color:var(--ink-soft)}
 .status{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.status.tent,.tile.tent b{background:#E8E4F1;color:#5B4F80}.tile.tent b{background:none}
+.chk-inline{display:flex!important;gap:10px;align-items:center;font-weight:400!important;cursor:pointer}
+.chk-inline input{width:18px;height:18px;accent-color:var(--ink)}
 .status.ok{background:#DCEBE2;color:var(--ok)}.status.no{background:#F2DEDC;color:var(--no)}.status.wait{background:#F2E8D2;color:var(--wait)}
 .actions{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px}
 .actions .ghost{padding:6px 12px;font-size:13px;text-decoration:none;color:var(--ink)}
@@ -301,7 +304,18 @@ const isCountry = o => COUNTRIES.includes(o);
 const flag = c => String.fromCodePoint(...[...c].map(ch => 0x1F1A5 + ch.charCodeAt(0)));
 const countryName = c => `${flag(c)} ${REGION.of(c)}`;
 const COUNTRY_SORTED = COUNTRIES.filter(c => !TOP_COUNTRIES.includes(c)).sort((a,b) => REGION.of(a).localeCompare(REGION.of(b), "es"));
-const originText = o => isCountry(o) ? countryName(o) : (o && o !== "CASA" ? o : "Tu casa");
+const REGION_JA = new Intl.DisplayNames(["ja"], {type:"region"});
+const originText = o => isCountry(o) ? (isJa() ? `${flag(o)} ${REGION_JA.of(o)}` : countryName(o)) : (o && o !== "CASA" ? o : T("Tu casa","ご自宅"));
+
+/* ---------- Japonés: si el país del invitado es Japón, su invitación sale en japonés ---------- */
+const isJa = () => state.view === "guest" && !!state.guest && state.guest.origin === "JP";
+const T = (es, ja) => isJa() ? ja : es;
+// Textos que escriben los novios en Evento: en japonés usan la versión ja_ si existe.
+const cfgText = k => (isJa() && state.cfg["ja_" + k]) || state.cfg[k];
+const DAYS_JA = ["日曜日","月曜日","火曜日","水曜日","木曜日","金曜日","土曜日"];
+const LODGING_JA = {hotel:"特別料金のホテル", otro:"別の宿泊先", nose:"まだ決めていません"};
+// Nombre del país del pasaporte (lista NATIONS en español) en el idioma del invitado.
+const natLabel = n => { if(!isJa()) return n; const c = COUNTRIES.find(x => REGION.of(x) === n); return c ? REGION_JA.of(c) : n; };
 
 /* ---------- Requisitos de entrada a República Dominicana (revisados en noviembre de 2026) ----------
    Fuentes: godominicanrepublic.com (Mitur), lista MIREX de países que requieren visa con pasaporte ordinario,
@@ -317,7 +331,7 @@ const state = {
   cfg:{}, guests:[], rsvps:{},
   view:"guest", code:null, guest:null, rsvp:null,
   opened:false, revealed:false, editing:false,
-  copyFor:null, confirmDelete:null, side:"", country:"", page:0, tab:"inv", editGuest:null, nat:"", hasVisa:false, savedCfg:false, loadErr:false
+  copyFor:null, confirmDelete:null, side:"", country:"", tent:"", page:0, tab:"inv", editGuest:null, nat:"", hasVisa:false, savedCfg:false, loadErr:false
 };
 let subsGuest = [], countdownTimer = null, playerTimer = null;
 
@@ -326,12 +340,12 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const plural = (n, a, b) => n === 1 ? a : b;
 const seatsOf = g => g && g.companions != null ? 1 + (Number(g.companions)||0) : (Number(g && g.seats)||1);
-const compText = n => n ? `${n} ${plural(n,"acompañante","acompañantes")}` : "";
-const tbd = (v, label="Por confirmar") => v ? esc(v) : `<span class="tbd">${label}</span>`;
+const compText = n => n ? T(`${n} ${plural(n,"acompañante","acompañantes")}`, `同伴者${n}名`) : "";
+const tbd = (v, label) => v ? esc(v) : `<span class="tbd">${label || T("Por confirmar","未定")}</span>`;
 function genCode(){ const a="abcdefghjkmnpqrstuvwxyz23456789"; let s=""; for(let i=0;i<6;i++) s+=a[Math.floor(Math.random()*a.length)]; return s; }
-function weekday(){ return DAYS[new Date(Date.UTC(WEDDING.y, WEDDING.m-1, WEDDING.d)).getUTCDay()]; }
-function fmtTime(t){ if(!t) return ""; const [h,m]=t.split(":").map(Number); const ap=h>=12?"p. m.":"a. m."; return `${((h+11)%12)+1}:${String(m).padStart(2,"0")} ${ap}`; }
-function fmtDate(iso){ if(!iso) return ""; const [y,m,d]=iso.split("-").map(Number); return `${d} de ${MONTHS_LONG[m-1]} de ${y}`; }
+function weekday(){ return (isJa() ? DAYS_JA : DAYS)[new Date(Date.UTC(WEDDING.y, WEDDING.m-1, WEDDING.d)).getUTCDay()]; }
+function fmtTime(t){ if(!t) return ""; const [h,m]=t.split(":").map(Number); const hm=`${((h+11)%12)+1}:${String(m).padStart(2,"0")}`; return isJa() ? `${h>=12?"午後":"午前"}${hm}` : `${hm} ${h>=12?"p. m.":"a. m."}`; }
+function fmtDate(iso){ if(!iso) return ""; const [y,m,d]=iso.split("-").map(Number); return isJa() ? `${y}年${m}月${d}日` : `${d} de ${MONTHS_LONG[m-1]} de ${y}`; }
 function targetMs(){ const t = state.cfg.ceremonyTime || "00:00"; return Date.parse(`${WEDDING.y}-${String(WEDDING.m).padStart(2,"0")}-${String(WEDDING.d).padStart(2,"0")}T${t}:00${TZ}`); }
 function baseUrl(){ return (state.cfg.baseUrl || BASE_URL || "").replace(/#.*$/,""); }
 function guestLink(id){ const b = baseUrl(); return b ? `${b}#inv-${id}` : ""; }
@@ -343,7 +357,7 @@ const reduced = () => window.matchMedia && matchMedia("(prefers-reduced-motion: 
 /* ---------- Almacenamiento: base de datos del artifact o modo vista previa ---------- */
 function makeSupabaseStore(sb){
   const L = {cfg:new Set(), guests:new Set(), rsvps:new Set(), inv:new Map()};
-  const toGuest = r => ({id:r.id, name:r.name, companions:r.companions, companionNames:r.companion_names||"", origin:r.origin||"CASA", side:r.side||"", phone:r.phone||"", createdAt:Date.parse(r.created_at)||0});
+  const toGuest = r => ({id:r.id, name:r.name, companions:r.companions, companionNames:r.companion_names||"", origin:r.origin||"CASA", side:r.side||"", tentative:!!r.tentative, phone:r.phone||"", createdAt:Date.parse(r.created_at)||0});
   const toRsvp = r => {
     const comps = Array.isArray(r.companions) ? r.companions : [];
     return {attending:!!r.attending, count:r.count, companions:comps, names:comps.filter(c=>c.attending).map(c=>c.name).filter(Boolean).join(", "),
@@ -382,7 +396,7 @@ function makeSupabaseStore(sb){
     subGuest:(code,cb,er)=>{ const H = inv(code); H.g.add(cb); loadInv(code).catch(e=>{ er&&er(e); }); return ()=>H.g.delete(cb); },
     subRsvp:(code,cb)=>{ const H = inv(code); H.r.add(cb); return ()=>H.r.delete(cb); },
     saveGuest:async g=>{
-      const row = {id:g.id, name:g.name, companions:g.companions ?? Math.max(0,(g.seats||1)-1), companion_names:g.companionNames||"", origin:g.origin||"CASA", side:g.side||"", phone:g.phone||""};
+      const row = {id:g.id, name:g.name, companions:g.companions ?? Math.max(0,(g.seats||1)-1), companion_names:g.companionNames||"", origin:g.origin||"CASA", side:g.side||"", tentative:!!g.tentative, phone:g.phone||""};
       const {error} = await sb.from("guests").upsert(row); if(error) throw error; await loadGuests();
     },
     deleteGuest:async id=>{ const {error} = await sb.from("guests").delete().eq("id", id); if(error) throw error; await Promise.all([loadGuests(), loadRsvps()]); },
@@ -402,6 +416,7 @@ function makeDemoStore(){
     guests:{
       ejm4fl:{name:"Familia López (ejemplo)", companions:3, companionNames:"", seats:4, origin:"MX", side:"novio", phone:"", createdAt:now-3},
       ejm2al:{name:"Ana Pérez (ejemplo)", companions:1, companionNames:"Luis Pérez", seats:2, origin:"VE", side:"novia", phone:"", createdAt:now-2},
+      ejm5jp:{name:"Yuki Tanaka (ejemplo)", companions:1, companionNames:"Ken Tanaka", seats:2, origin:"JP", side:"novia", tentative:true, phone:"", createdAt:now-4},
       ejm1tc:{name:"Tía Carmen (ejemplo)", companions:0, companionNames:"", seats:1, origin:"MX", side:"novio", phone:"", createdAt:now-1}
     },
     rsvps:{ ejm2al:{attending:true, count:2, names:"Luis Pérez", diet:"", message:"¡Ahí estaremos!", updatedAt:now} }
@@ -429,11 +444,12 @@ function route(){
   state.editing = false;
   if(h === "admin"){ state.view = state.canEdit ? "admin" : "login"; render(); window.scrollTo(0,0); return; }
   state.view = "guest";
+  document.documentElement.lang = "es";
   state.code = h.startsWith("inv-") ? h.slice(4) : null;
   state.guest = null; state.rsvp = null;
   loadMem();
   if(state.code && state.store){
-    subsGuest.push(state.store.subGuest(state.code, g=>{ state.guest=g; renderStage(); renderRsvp(); }, ()=>{}));
+    subsGuest.push(state.store.subGuest(state.code, g=>{ state.guest=g; document.documentElement.lang = T("es","ja"); renderStage(); renderSections(); }, ()=>{}));
     subsGuest.push(state.store.subRsvp(state.code, r=>{ state.rsvp=r; renderRsvp(); }, ()=>{}));
   }
   render();
@@ -465,7 +481,7 @@ function renderTop(){
   $("#topActions").innerHTML = html;
   let b = "";
   if(state.demo) b = "Vista previa sin base de datos: llena config.js para guardar invitados y confirmaciones.";
-  else if(state.loadErr) b = "Todavía no se pudo cargar la información guardada. Revisa tu conexión.";
+  else if(state.loadErr) b = T("Todavía no se pudo cargar la información guardada. Revisa tu conexión.", "情報を読み込めませんでした。接続を確認してください。");
   $("#banner").textContent = b;
 }
 
@@ -495,49 +511,49 @@ function renderStage(){
   if(!state.opened){
     el.innerHTML = `
       <div class="intro">
-        <div class="eyebrow">Tienes un pase de abordar</div>
-        <h1>Gerardo <em>&amp;</em> Stephanie se casan</h1>
+        <div class="eyebrow">${T("Tienes un pase de abordar","搭乗券が届きました")}</div>
+        <h1>Gerardo <em>&amp;</em> Stephanie ${T("se casan","の結婚式")}</h1>
       </div>
       <div class="envelope" id="envelope">
         <div class="env-back"></div>
-        <div class="env-card"><div class="mini">PASE DE ABORDAR · GS 1011</div><div class="mini-route">${esc((g.origin||"CASA").toUpperCase())} → PUJ</div></div>
-        <div class="env-front"><div class="to"><small>PARA</small><strong>${esc(g.name)}</strong></div></div>
+        <div class="env-card"><div class="mini">${T("PASE DE ABORDAR","搭乗券")} · GS 1011</div><div class="mini-route">${esc((g.origin||"CASA").toUpperCase())} → PUJ</div></div>
+        <div class="env-front"><div class="to"><small>${T("PARA","ご招待")}</small><strong style="font-size:max(16px,min(38px,${(180/Math.max(1,envName(g).length)).toFixed(2)}cqw));white-space:nowrap">${esc(envName(g))}</strong></div></div>
         <div class="env-flap"></div>
-        <button class="seal" data-action="open" aria-label="Abrir la invitación">${MONOGRAM}</button>
+        <button class="seal" data-action="open" aria-label="${T("Abrir la invitación","招待状を開く")}">${MONOGRAM}</button>
       </div>
-      <p class="hint"><span class="dot"></span>Toca el sello para abrir tu invitación</p>`;
+      <p class="hint"><span class="dot"></span>${T("Toca el sello para abrir tu invitación","封蝋をタップして招待状を開いてください")}</p>`;
     return;
   }
   const seats = seatsOf(g), comp = seats - 1;
   const dateHtml = state.revealed
-    ? `<div class="date-big" id="dateBig"><small>${weekday()}</small>${WEDDING.d} · ${MONTHS[WEDDING.m-1]} · ${WEDDING.y}</div>`
-    : `<button class="reveal-btn" data-action="reveal">Toca para revelar</button>`;
+    ? `<div class="date-big" id="dateBig"><small>${weekday()}</small>${isJa() ? `${WEDDING.y}年${WEDDING.m}月${WEDDING.d}日` : `${WEDDING.d} · ${MONTHS[WEDDING.m-1]} · ${WEDDING.y}`}</div>`
+    : `<button class="reveal-btn" data-action="reveal">${T("Toca para revelar","タップして日付を表示")}</button>`;
   el.innerHTML = `
     <div class="pass" id="pass">
-      <div class="pass-top"><span>PASE DE ABORDAR</span><b>GS AIR · VUELO 1011</b></div>
+      <div class="pass-top"><span>${T("PASE DE ABORDAR","搭乗券")}</span><b>GS AIR · ${T("VUELO 1011","1011便")}</b></div>
       <div class="route">
         <div><div class="code">${esc((g.origin||"CASA").toUpperCase())}</div><div class="city">${esc(originText(g.origin))}</div></div>
         <div class="plane" aria-hidden="true"><i></i>
           <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M21 15.5v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V8.5l-8 5v2l8-2.5V18l-2 1.5V21l3.5-1 3.5 1v-1.5L13 18v-5z"/></svg>
         <i></i></div>
-        <div class="to-side"><div class="code">PUJ</div><div class="city">Punta Cana</div></div>
+        <div class="to-side"><div class="code">PUJ</div><div class="city">${T("Punta Cana","プンタカナ")}</div></div>
       </div>
       <div class="fields">
-        <div class="field wide"><span class="lbl">${comp?"Pasajeros":"Pasajero"}</span><div class="v"><span class="script-name">${esc(g.name)}</span>${comp?` <span class="plus">+ ${compText(comp)}</span>`:""}</div></div>
-        <div class="field"><span class="lbl">Vuelo</span><div class="v">GS 1011</div></div>
-        <div class="field"><span class="lbl">${plural(seats,"Asiento","Asientos")}</span><div class="v">${seats} ${plural(seats,"pase","pases")}</div></div>
-        <div class="field"><span class="lbl">Puerta</span><div class="v">Playa · Gazebo</div></div>
-        <div class="field"><span class="lbl">Embarque</span><div class="v">${state.cfg.ceremonyTime ? esc(fmtTime(state.cfg.ceremonyTime)) : "Por confirmar"}</div></div>
-        <div class="field wide"><span class="lbl">Fecha de salida</span>${dateHtml}</div>
+        <div class="field wide"><span class="lbl">${T(comp?"Pasajeros":"Pasajero","搭乗者")}</span><div class="v"><span class="script-name">${esc(joinY(partyNames(g).all))}</span>${partyNames(g).extra?` <span class="plus">+ ${compText(partyNames(g).extra)}</span>`:""}</div></div>
+        <div class="field"><span class="lbl">${T("Vuelo","便名")}</span><div class="v">GS 1011</div></div>
+        <div class="field"><span class="lbl">${T(plural(seats,"Asiento","Asientos"),"座席")}</span><div class="v">${T(`${seats} ${plural(seats,"pase","pases")}`, `${seats}名様`)}</div></div>
+        <div class="field"><span class="lbl">${T("Puerta","搭乗口")}</span><div class="v">${T("Playa · Gazebo","ビーチ · ガゼボ")}</div></div>
+        <div class="field"><span class="lbl">${T("Embarque","搭乗時刻")}</span><div class="v">${state.cfg.ceremonyTime ? esc(fmtTime(state.cfg.ceremonyTime)) : T("Por confirmar","未定")}</div></div>
+        <div class="field wide"><span class="lbl">${T("Fecha de salida","出発日")}</span>${dateHtml}</div>
       </div>
       <div class="perf"></div>
       <div class="stub">
-        <div><div class="names">${COUPLE}</div><div class="cls">Clase: familia y amigos</div></div>
+        <div><div class="names">${COUPLE}</div><div class="cls">${T("Clase: familia y amigos","クラス：ご家族・ご友人")}</div></div>
         ${barcode(state.code || "gs1011")}
       </div>
     </div>
-    ${state.revealed ? "" : `<p class="hint">Revela la fecha para ver todos los detalles del viaje</p>`}
-    <p style="margin-top:14px"><button class="ghost" data-action="replay">Volver a abrir el sobre</button></p>`;
+    ${state.revealed ? "" : `<p class="hint">${T("Revela la fecha para ver todos los detalles del viaje","日付を表示すると、旅の詳細をご覧いただけます")}</p>`}
+    <p style="margin-top:14px"><button class="ghost" data-action="replay">${T("Volver a abrir el sobre","封筒をもう一度開く")}</button></p>`;
 }
 function animateSections(){
   const sec = $("#sections"); if(!sec || reduced()) return;
@@ -557,6 +573,7 @@ function openEnvelope(){
 function openPlayer(){
   const box = $("#player"), media = $("#playerMedia"), bar = $("#playerBar");
   box.hidden = false; bar.style.transition = "none"; bar.style.width = "0";
+  $(".player-skip").textContent = T("Saltar video","動画をスキップ");
   const vid = state.localVideo || VIDEO_SRC;
   if(vid){
     media.innerHTML = `<video id="vid" playsinline preload="auto" src="${esc(vid)}"></video>`;
@@ -572,7 +589,7 @@ function openPlayer(){
 }
 function placeholder(note){
   return `<div class="ph"><div class="sun"></div><div class="sea"><div class="wave" style="top:20%"></div><div class="wave" style="top:45%;animation-delay:-1s"></div><div class="wave" style="top:70%;animation-delay:-2s"></div></div>
-    <div class="txt"><strong>Aquí irá su video</strong><small>${esc(note || "Vista previa · 6 segundos")}</small></div></div>`;
+    <div class="txt"><strong>${T("Aquí irá su video","ここに動画が入ります")}</strong><small>${esc(note || T("Vista previa · 6 segundos","プレビュー · 6秒"))}</small></div></div>`;
 }
 function fakeRun(){
   const bar = $("#playerBar");
@@ -595,68 +612,68 @@ function renderSections(){
   const c = state.cfg;
   $("#sections").innerHTML = `
     <section class="section" aria-labelledby="h-cd">
-      <div class="eyebrow">Próximo embarque</div>
-      <h2 id="h-cd">Cuenta regresiva</h2>
+      <div class="eyebrow">${T("Próximo embarque","次の搭乗")}</div>
+      <h2 id="h-cd">${T("Cuenta regresiva","カウントダウン")}</h2>
       <div id="countdown"></div>
     </section>
     <section class="section" aria-labelledby="h-it">
-      <div class="eyebrow">Itinerario</div>
-      <h2 id="h-it">Un día frente al mar</h2>
+      <div class="eyebrow">${T("Itinerario","旅程")}</div>
+      <h2 id="h-it">${T("Un día frente al mar","海辺での一日")}</h2>
       <ul class="timeline">
-        <li><div class="t">${c.ceremonyTime ? esc(fmtTime(c.ceremonyTime)) : "Por confirmar"}</div><div><h3>Ceremonia</h3><p>En la playa, en un gazebo frente al mar.</p></div></li>
-        <li><div class="t">${c.receptionTime ? esc(fmtTime(c.receptionTime)) : "Por confirmar"}</div><div><h3>Recepción</h3><p>Cena, brindis y fiesta para celebrar juntos.</p></div></li>
+        <li><div class="t">${c.ceremonyTime ? esc(fmtTime(c.ceremonyTime)) : T("Por confirmar","未定")}</div><div><h3>${T("Ceremonia","挙式")}</h3><p>${T("En la playa, en un gazebo frente al mar.","海を望むビーチのガゼボにて。")}</p></div></li>
+        <li><div class="t">${c.receptionTime ? esc(fmtTime(c.receptionTime)) : T("Por confirmar","未定")}</div><div><h3>${T("Recepción","披露宴")}</h3><p>${T("Cena, brindis y fiesta para celebrar juntos.","ディナーと乾杯、そしてパーティーで一緒にお祝いしましょう。")}</p></div></li>
       </ul>
-      <p class="muted" style="margin-top:12px">Lugar: ${tbd(c.venue)}</p>
+      <p class="muted" style="margin-top:12px">${T("Lugar: ","会場：")}${tbd(cfgText("venue"))}</p>
     </section>
     <section class="section" aria-labelledby="h-de">
-      <div class="eyebrow">Destino</div>
-      <h2 id="h-de">Punta Cana, República Dominicana</h2>
-      <p>Llega al Aeropuerto Internacional de Punta Cana, código <span class="mono">PUJ</span>.</p>
-      <p>Reserva tu vuelo y hospedaje con anticipación.</p>
-      <a class="link-btn" href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(c.venue ? c.venue + ", Punta Cana" : "Punta Cana, República Dominicana")}" target="_blank" rel="noopener">Ver en el mapa</a>
+      <div class="eyebrow">${T("Destino","目的地")}</div>
+      <h2 id="h-de">${T("Punta Cana, República Dominicana","ドミニカ共和国 プンタカナ")}</h2>
+      <p>${T(`Llega al Aeropuerto Internacional de Punta Cana, código <span class="mono">PUJ</span>.`, `到着空港はプンタカナ国際空港（空港コード <span class="mono">PUJ</span>）です。`)}</p>
+      <p>${T("Reserva tu vuelo y hospedaje con anticipación.","航空券と宿泊先はお早めにご予約ください。")}</p>
+      <a class="link-btn" href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(c.venue ? c.venue + ", Punta Cana" : "Punta Cana, República Dominicana")}" target="_blank" rel="noopener">${T("Ver en el mapa","地図で見る")}</a>
     </section>
     <section class="section" aria-labelledby="h-ho">
-      <div class="eyebrow">Hospedaje</div>
-      <h2 id="h-ho">Dónde quedarte</h2>
+      <div class="eyebrow">${T("Hospedaje","宿泊")}</div>
+      <h2 id="h-ho">${T("Dónde quedarte","宿泊先")}</h2>
       ${c.hotelName ? `<div class="hotel">
-        <div class="eyebrow">Tarifa especial para invitados</div>
+        <div class="eyebrow">${T("Tarifa especial para invitados","ゲスト限定の特別料金")}</div>
         <h3>${esc(c.hotelName)}</h3>
-        ${c.hotelRate ? `<p class="rate">${esc(c.hotelRate)}</p>` : ""}
-        ${c.hotelCode ? `<div class="code">Código: ${esc(c.hotelCode)}</div>` : ""}
-        ${c.hotelDeadline ? `<p class="muted">Reserva antes del ${esc(fmtDate(c.hotelDeadline))} para conservar la tarifa.</p>` : ""}
-        ${/^https:\/\//.test(c.hotelUrl||"") ? `<a class="link-btn" href="${esc(c.hotelUrl)}" target="_blank" rel="noopener">Reservar con tarifa especial</a>` : ""}
-      </div>` : `<p>Estamos cerrando un acuerdo con un hotel para darles una tarifa especial. Aquí aparecerán los datos para reservar. <span class="tbd">Por confirmar</span></p>`}
-      <p>Si prefieres hospedarte en otro lugar, con toda libertad. Solo ten a la mano la dirección, porque la necesitarás para el e-Ticket de migración.</p>
+        ${c.hotelRate ? `<p class="rate">${esc(cfgText("hotelRate"))}</p>` : ""}
+        ${c.hotelCode ? `<div class="code">${T("Código: ","予約コード：")}${esc(c.hotelCode)}</div>` : ""}
+        ${c.hotelDeadline ? `<p class="muted">${T(`Reserva antes del ${esc(fmtDate(c.hotelDeadline))} para conservar la tarifa.`, `特別料金でのご予約は${esc(fmtDate(c.hotelDeadline))}までにお願いします。`)}</p>` : ""}
+        ${/^https:\/\//.test(c.hotelUrl||"") ? `<a class="link-btn" href="${esc(c.hotelUrl)}" target="_blank" rel="noopener">${T("Reservar con tarifa especial","特別料金で予約する")}</a>` : ""}
+      </div>` : `<p>${T("Estamos cerrando un acuerdo con un hotel para darles una tarifa especial. Aquí aparecerán los datos para reservar.","ゲストの皆さまに特別料金をご用意できるよう、ホテルと調整中です。決まり次第、こちらに予約方法を掲載します。")} <span class="tbd">${T("Por confirmar","未定")}</span></p>`}
+      <p>${T("Si prefieres hospedarte en otro lugar, con toda libertad. Solo ten a la mano la dirección, porque la necesitarás para el e-Ticket de migración.","別の宿泊先をご希望の場合も、もちろん大丈夫です。入国用の e-Ticket に滞在先の住所が必要になりますので、控えておいてください。")}</p>
     </section>
     <section class="section" aria-labelledby="h-mg" id="travelSection">
-      <div class="eyebrow">Migración</div>
-      <h2 id="h-mg">Requisitos según tu pasaporte</h2>
+      <div class="eyebrow">${T("Migración","入国手続き")}</div>
+      <h2 id="h-mg">${T("Requisitos según tu pasaporte","パスポート別の入国条件")}</h2>
       <div class="req-pick">
-        <div class="f"><label for="nat">¿De qué país es el pasaporte con el que viajarás?</label>
-          <select id="nat"><option value="">Elige tu país</option>${NATIONS.map(n=>`<option ${state.nat===n?"selected":""}>${n}</option>`).join("")}<option value="otro" ${state.nat==="otro"?"selected":""}>Otro país</option></select></div>
-        <label class="chk" for="hasVisa"><input type="checkbox" id="hasVisa" ${state.hasVisa?"checked":""}><span>Tengo visa vigente o residencia legal de Estados Unidos, Canadá, Reino Unido o algún país Schengen</span></label>
+        <div class="f"><label for="nat">${T("¿De qué país es el pasaporte con el que viajarás?","渡航に使うパスポートの発行国はどちらですか？")}</label>
+          <select id="nat"><option value="">${T("Elige tu país","国を選択してください")}</option>${NATIONS.map(n=>`<option value="${n}" ${state.nat===n?"selected":""}>${natLabel(n)}</option>`).join("")}<option value="otro" ${state.nat==="otro"?"selected":""}>${T("Otro país","その他の国")}</option></select></div>
+        <label class="chk" for="hasVisa"><input type="checkbox" id="hasVisa" ${state.hasVisa?"checked":""}><span>${T("Tengo visa vigente o residencia legal de Estados Unidos, Canadá, Reino Unido o algún país Schengen","米国・カナダ・英国・シェンゲン協定加盟国のいずれかの有効なビザ、または合法的な居住資格を持っている")}</span></label>
       </div>
       <div id="travelResult"></div>
     </section>
     <section class="section" aria-labelledby="h-eq">
-      <div class="eyebrow">Equipaje</div>
-      <h2 id="h-eq">Código de vestimenta</h2>
-      <p>${c.dressCode ? esc(c.dressCode) : `<span class="tbd">Por confirmar</span>`}</p>
-      <p class="muted">La ceremonia será sobre la arena: piensa en telas ligeras y calzado cómodo para playa.</p>
+      <div class="eyebrow">${T("Equipaje","お荷物")}</div>
+      <h2 id="h-eq">${T("Código de vestimenta","ドレスコード")}</h2>
+      <p>${tbd(cfgText("dressCode"))}</p>
+      <p class="muted">${T("La ceremonia será sobre la arena: piensa en telas ligeras y calzado cómodo para playa.","挙式は砂浜で行います。軽やかな素材の服と、ビーチで歩きやすい靴がおすすめです。")}</p>
     </section>
     <section class="section" aria-labelledby="h-re">
-      <div class="eyebrow">Regalos</div>
-      <h2 id="h-re">Tu presencia es nuestro regalo</h2>
-      <p>Sabemos que viajar hasta allá es un gran esfuerzo, y que nos acompañes ya es más que suficiente. Si aun así quieres tener un detalle con nosotros, puedes hacerlo con un depósito opcional.</p>
-      <button class="ghost" data-action="toggle-gift" aria-expanded="false" id="giftBtn">Ver datos para depósito</button>
-      <div class="gift-box" id="giftBox" hidden>${c.gift ? esc(c.gift) : "Datos por agregar"}</div>
+      <div class="eyebrow">${T("Regalos","ご祝儀")}</div>
+      <h2 id="h-re">${T("Tu presencia es nuestro regalo","ご出席いただけることが何よりの贈り物です")}</h2>
+      <p>${T("Sabemos que viajar hasta allá es un gran esfuerzo, y que nos acompañes ya es más que suficiente. Si aun así quieres tener un detalle con nosotros, puedes hacerlo con un depósito opcional.","遠くまでお越しいただくのは大変なことと承知しております。ご一緒いただけるだけで十分です。それでもお気持ちを形にしたいという方は、任意でお振込みいただくこともできます。")}</p>
+      <button class="ghost" data-action="toggle-gift" aria-expanded="false" id="giftBtn">${T("Ver datos para depósito","振込先を見る")}</button>
+      <div class="gift-box" id="giftBox" hidden>${c.gift ? esc(cfgText("gift")) : T("Datos por agregar","準備中")}</div>
     </section>
     <section class="section" aria-labelledby="h-rs" id="rsvpSection">
-      <div class="eyebrow">Confirma tu asiento</div>
-      <h2 id="h-rs">¿Nos acompañas?</h2>
+      <div class="eyebrow">${T("Confirma tu asiento","ご出欠の確認")}</div>
+      <h2 id="h-rs">${T("¿Nos acompañas?","ご出席いただけますか？")}</h2>
       <div id="rsvp"></div>
     </section>
-    <footer><div class="names">${COUPLE}</div><div class="eyebrow" style="margin-top:6px">11 · 10 · 2027 · Punta Cana</div></footer>`;
+    <footer><div class="names">${COUPLE}</div><div class="eyebrow" style="margin-top:6px">${T("11 · 10 · 2027 · Punta Cana","2027 · 10 · 11 · プンタカナ")}</div></footer>`;
   renderCountdown();
   renderTravel();
   renderRsvp();
@@ -664,47 +681,53 @@ function renderSections(){
 function renderTravel(){
   const el = $("#travelResult"); if(!el) return;
   const n = state.nat;
-  if(!n){ el.innerHTML = `<p class="muted">Elige tu país para ver qué necesitas para entrar a República Dominicana.</p>`; return; }
+  if(!n){ el.innerHTML = `<p class="muted">${T("Elige tu país para ver qué necesitas para entrar a República Dominicana.","国を選ぶと、ドミニカ共和国への入国に必要なものが表示されます。")}</p>`; return; }
   let badge, head;
+  const mirex = (es, ja) => `<a href="${MIREX_URL}" target="_blank" rel="noopener">${T(es, ja)}</a>`;
+  const nn = esc(natLabel(n));
   if(n === "otro"){
-    badge = `<span class="badge wait">Revisa</span>`;
-    head = `Consulta tu país en el <a href="${MIREX_URL}" target="_blank" rel="noopener">verificador oficial de la Cancillería dominicana</a>.`;
+    badge = `<span class="badge wait">${T("Revisa","要確認")}</span>`;
+    head = T(`Consulta tu país en el ${mirex("verificador oficial de la Cancillería dominicana")}.`, `${mirex("","ドミニカ共和国外務省の公式サイト")}でご確認ください。`);
   } else if(!VISA_REQUIRED.has(n)){
-    badge = `<span class="badge ok">Sin visa</span>`;
-    head = `Con pasaporte de ${esc(n)} no necesitas visa para entrar como turista.`;
+    badge = `<span class="badge ok">${T("Sin visa","ビザ不要")}</span>`;
+    head = T(`Con pasaporte de ${nn} no necesitas visa para entrar como turista.`, `${nn}のパスポートなら、観光目的の入国にビザは不要です。`);
   } else if(state.hasVisa){
-    badge = `<span class="badge ok">Sin visa</span>`;
-    head = `Con pasaporte de ${esc(n)} normalmente necesitarías visa, pero tu visa o residencia de EE. UU., Canadá, Reino Unido o Schengen te exenta. Debe estar vigente al viajar.`;
+    badge = `<span class="badge ok">${T("Sin visa","ビザ不要")}</span>`;
+    head = T(`Con pasaporte de ${nn} normalmente necesitarías visa, pero tu visa o residencia de EE. UU., Canadá, Reino Unido o Schengen te exenta. Debe estar vigente al viajar.`,
+             `${nn}のパスポートでは通常ビザが必要ですが、米国・カナダ・英国・シェンゲン協定加盟国の有効なビザまたは居住資格があれば免除されます。渡航時に有効である必要があります。`);
   } else {
-    badge = `<span class="badge no">Visa necesaria</span>`;
-    head = `Con pasaporte de ${esc(n)} necesitas tramitar una visa de turista dominicana en un consulado antes de viajar.`;
+    badge = `<span class="badge no">${T("Visa necesaria","ビザが必要")}</span>`;
+    head = T(`Con pasaporte de ${nn} necesitas tramitar una visa de turista dominicana en un consulado antes de viajar.`, `${nn}のパスポートでは、渡航前に領事館でドミニカ共和国の観光ビザを取得する必要があります。`);
   }
   const passport = PASSPORT_FLEX.has(n)
-    ? `Lleva tu pasaporte con al menos 6 meses de vigencia. Hasta el 31 de diciembre de 2026 a tu país le basta con que esté vigente durante la estancia, pero esa medida tiene fecha de vencimiento: revísala antes de viajar.`
-    : `Lleva tu pasaporte con al menos 6 meses de vigencia al llegar.`;
+    ? T(`Lleva tu pasaporte con al menos 6 meses de vigencia. Hasta el 31 de diciembre de 2026 a tu país le basta con que esté vigente durante la estancia, pero esa medida tiene fecha de vencimiento: revísala antes de viajar.`,
+        `残存期間が6か月以上あるパスポートをお持ちください。2026年12月31日までは、滞在期間中に有効であれば入国できる特例がありますが、期限付きの措置ですので渡航前にご確認ください。`)
+    : T(`Lleva tu pasaporte con al menos 6 meses de vigencia al llegar.`, `入国時に残存期間が6か月以上あるパスポートをお持ちください。`);
   const visaTip = VISA_REQUIRED.has(n) && !state.hasVisa
-    ? `<li><b>Visa</b>Tramítala con tiempo: la Cancillería indica entre 1 y 10 días hábiles, y para pedirla el pasaporte debe tener al menos 6 meses de vigencia. <a href="${MIREX_URL}" target="_blank" rel="noopener">Ver requisitos oficiales</a></li>` : "";
+    ? `<li><b>${T("Visa","ビザ")}</b>${T("Tramítala con tiempo: la Cancillería indica entre 1 y 10 días hábiles, y para pedirla el pasaporte debe tener al menos 6 meses de vigencia.","お早めに申請してください。外務省によると手続きには1〜10営業日かかり、申請時にはパスポートの残存期間が6か月以上必要です。")} ${mirex("Ver requisitos oficiales","公式の申請条件を見る")}</li>` : "";
   el.innerHTML = `<div class="req-card">
     <div class="req-head">${badge}<strong>${head}</strong></div>
     <ul class="req-list">
       ${visaTip}
-      <li><b>Pasaporte</b>${passport}</li>
-      <li><b>e-Ticket</b>Llena el formulario gratuito de entrada en <a href="${ETICKET_URL}" target="_blank" rel="noopener">eticket.migracion.gob.do</a> antes de documentar tu vuelo y guarda el código QR. Una persona puede registrar hasta 6 familiares. Usa solo el sitio oficial: hay páginas que cobran por este trámite.</li>
-      <li><b>Al llegar</b>Boleto de regreso, la dirección donde te hospedarás y medios suficientes para tu estancia.</li>
-      <li><b>Estancia</b>Si te quedas más de 30 días, pagarás un cargo adicional al salir.</li>
+      <li><b>${T("Pasaporte","パスポート")}</b>${passport}</li>
+      <li><b>e-Ticket</b>${T(`Llena el formulario gratuito de entrada en <a href="${ETICKET_URL}" target="_blank" rel="noopener">eticket.migracion.gob.do</a> antes de documentar tu vuelo y guarda el código QR. Una persona puede registrar hasta 6 familiares. Usa solo el sitio oficial: hay páginas que cobran por este trámite.`,
+        `搭乗手続きの前に、<a href="${ETICKET_URL}" target="_blank" rel="noopener">eticket.migracion.gob.do</a> で無料の入国フォームに記入し、QRコードを保存してください。1人で家族6人まで登録できます。手数料を請求する非公式サイトもあるため、必ず公式サイトをご利用ください。`)}</li>
+      <li><b>${T("Al llegar","到着時")}</b>${T("Boleto de regreso, la dirección donde te hospedarás y medios suficientes para tu estancia.","帰りの航空券、滞在先の住所、滞在中の十分な資金が必要です。")}</li>
+      <li><b>${T("Estancia","滞在期間")}</b>${T("Si te quedas más de 30 días, pagarás un cargo adicional al salir.","30日を超えて滞在する場合は、出国時に追加料金がかかります。")}</li>
     </ul>
-    <div class="req-foot">Información revisada en noviembre de 2026. Las reglas pueden cambiar: confírmalas en el <a href="${MIREX_URL}" target="_blank" rel="noopener">sitio de la Cancillería</a> antes de comprar tu vuelo.</div>
+    <div class="req-foot">${T(`Información revisada en noviembre de 2026. Las reglas pueden cambiar: confírmalas en el ${mirex("sitio de la Cancillería")} antes de comprar tu vuelo.`,
+      `2026年11月時点の情報です。規則は変わる可能性がありますので、航空券を購入する前に${mirex("","外務省のサイト")}でご確認ください。`)}</div>
   </div>`;
 }
 function renderCountdown(){
   const el = $("#countdown"); if(!el) return;
   clearInterval(countdownTimer);
   if(!state.revealed){
-    el.innerHTML = `<div class="locked">Revela la fecha en tu pase de abordar para iniciar la cuenta regresiva.</div>`;
+    el.innerHTML = `<div class="locked">${T("Revela la fecha en tu pase de abordar para iniciar la cuenta regresiva.","搭乗券の日付を表示すると、カウントダウンが始まります。")}</div>`;
     return;
   }
-  el.innerHTML = `<div class="cd"><div><b id="cdD">0</b><small>días</small></div><div><b id="cdH">0</b><small>horas</small></div><div><b id="cdM">0</b><small>min</small></div><div><b id="cdS">0</b><small>seg</small></div></div>
-    ${state.cfg.ceremonyTime ? "" : `<p class="muted" style="margin-top:10px">Contamos hasta el inicio del día; la hora de la ceremonia está por confirmar.</p>`}`;
+  el.innerHTML = `<div class="cd"><div><b id="cdD">0</b><small>${T("días","日")}</small></div><div><b id="cdH">0</b><small>${T("horas","時間")}</small></div><div><b id="cdM">0</b><small>${T("min","分")}</small></div><div><b id="cdS">0</b><small>${T("seg","秒")}</small></div></div>
+    ${state.cfg.ceremonyTime ? "" : `<p class="muted" style="margin-top:10px">${T("Contamos hasta el inicio del día; la hora de la ceremonia está por confirmar.","挙式の時刻が未定のため、当日の0時までをカウントしています。")}</p>`}`;
   const tick = () => {
     let s = Math.max(0, Math.floor((targetMs() - Date.now())/1000));
     const D = Math.floor(s/86400); s%=86400; const H=Math.floor(s/3600); s%=3600; const M=Math.floor(s/60); const S=s%60;
@@ -718,27 +741,39 @@ function compNames(g){
   const raw = (g.companionNames||"").split(/\s*(?:,|;|\sy\s|\se\s)\s*/).map(x=>x.trim()).filter(Boolean);
   return raw.length === comp ? raw : Array(comp).fill("");
 }
+// Invitado principal + acompañantes con nombre (escritos como "Luis, María" o "Luis y María"); extra = acompañantes sin nombre.
+function partyNames(g){
+  const comp = seatsOf(g) - 1;
+  const named = (g.companionNames||"").split(/\s*,\s*|\s+y\s+/).map(x=>x.trim()).filter(Boolean).slice(0, comp);
+  return {all:[g.name, ...named], extra: comp - named.length};
+}
+const joinY = a => isJa() ? a.join("、") : a.length < 2 ? a.join("") : a.slice(0,-1).join(", ") + " y " + a[a.length-1];
+const envName = g => joinY(partyNames(g).all) + T("", " 様");
 function partyText(g){
   const comp = seatsOf(g) - 1;
-  if(!comp) return `Esta invitación es para <strong>${esc(g.name)}</strong>.`;
   const names = (g.companionNames||"").trim();
+  if(isJa()) return !comp ? `この招待状は <strong>${esc(g.name)}</strong> 様宛てです。`
+    : `この招待状は <strong>${esc(g.name)}</strong> 様と、${names ? `ご同伴の <strong>${esc(names)}</strong> 様` : `<strong>${compText(comp)}</strong>`}宛てです。`;
+  if(!comp) return `Esta invitación es para <strong>${esc(g.name)}</strong>.`;
   return `Esta invitación es para <strong>${esc(g.name)}</strong> y ${names ? `sus acompañantes: <strong>${esc(names)}</strong>` : `<strong>${compText(comp)}</strong>`}.`;
 }
 function confirmText(g, r){
   const comp = seatsOf(g) - 1;
-  if(!comp) return "Te esperamos en Punta Cana.";
+  if(!comp) return T("Te esperamos en Punta Cana.","プンタカナでお待ちしています。");
   const list = Array.isArray(r.companions) ? r.companions : null;
-  if(!list) return `Los esperamos a los ${r.count || seatsOf(g)} en Punta Cana.`;
+  if(!list) return T(`Los esperamos a los ${r.count || seatsOf(g)} en Punta Cana.`, `${r.count || seatsOf(g)}名様のお越しをプンタカナでお待ちしています。`);
   const going = list.filter(c=>c.attending);
-  if(!going.length) return "Te esperamos en Punta Cana. Tus acompañantes no asistirán.";
+  if(!going.length) return T("Te esperamos en Punta Cana. Tus acompañantes no asistirán.","プンタカナでお待ちしています。同伴者の方はご欠席と承りました。");
   const names = going.map(c=>c.name).filter(Boolean);
+  const miss = list.length - going.length;
+  if(isJa()) return `プンタカナで${r.count}名様のお越しをお待ちしています${names.length ? "（ご本人、" + esc(names.join("、")) + "）" : ""}。` + (miss ? `同伴者${miss}名はご欠席と承りました。` : "");
   return `Los esperamos en Punta Cana: ${r.count} ${plural(r.count,"persona","personas")}${names.length ? " (tú, " + esc(names.join(", ")) + ")" : ""}.` + (going.length < list.length ? ` ${list.length-going.length} ${plural(list.length-going.length,"acompañante no asistirá","acompañantes no asistirán")}.` : "");
 }
 function renderRsvp(){
   const el = $("#rsvp"); if(!el || state.view !== "guest") return;
   const g = currentGuest();
   const c = state.cfg;
-  const deadline = c.rsvpDeadline ? `Confirma antes del ${esc(fmtDate(c.rsvpDeadline))}.` : `Fecha límite para confirmar: <span class="tbd">por confirmar</span>`;
+  const deadline = c.rsvpDeadline ? T(`Confirma antes del ${esc(fmtDate(c.rsvpDeadline))}.`, `${esc(fmtDate(c.rsvpDeadline))}までにご返信ください。`) : T(`Fecha límite para confirmar: <span class="tbd">por confirmar</span>`, `ご返信の期限：<span class="tbd">未定</span>`);
   if(g.missing){ el.innerHTML = `<p>No encontramos esta invitación. Pide a los novios tu link personal.</p>`; return; }
   if(g.loading){ el.innerHTML = `<p class="muted">Cargando tu invitación…</p>`; return; }
   const seats = seatsOf(g), comp = seats - 1;
@@ -746,40 +781,40 @@ function renderRsvp(){
   const r = state.rsvp;
   if(r && !state.editing){
     el.innerHTML = intro + (r.attending
-      ? `<div class="stamp">CONFIRMADO</div><p>¡Qué alegría! ${confirmText(g, r)}</p>`
-      : `<div class="stamp no">NO ASISTIRÁ</div><p>Gracias por avisarnos. ${comp ? "Los" : "Te"} vamos a extrañar.</p>`)
-      + `<button class="ghost" data-action="edit-rsvp">Cambiar mi respuesta</button>`;
+      ? `<div class="stamp">${T("CONFIRMADO","ご出席")}</div><p>${T("¡Qué alegría! ","ありがとうございます！")}${confirmText(g, r)}</p>`
+      : `<div class="stamp no">${T("NO ASISTIRÁ","ご欠席")}</div><p>${T(`Gracias por avisarnos. ${comp ? "Los" : "Te"} vamos a extrañar.`, "ご連絡ありがとうございます。お会いできず残念です。")}</p>`)
+      + `<button class="ghost" data-action="edit-rsvp">${T("Cambiar mi respuesta","回答を変更する")}</button>`;
     return;
   }
   const v = r || {};
   const preset = compNames(g);
   const prev = Array.isArray(v.companions) ? v.companions : [];
   const partyHtml = comp ? `<fieldset class="party">
-      <legend>¿Quiénes asisten?</legend>
-      <div class="person"><input type="checkbox" checked disabled aria-label="${esc(g.name)} asiste"><div class="who">${esc(g.name)}<small>Invitado principal</small></div></div>
+      <legend>${T("¿Quiénes asisten?","どなたが出席されますか？")}</legend>
+      <div class="person"><input type="checkbox" checked disabled aria-label="${esc(g.name)}"><div class="who">${esc(g.name)}<small>${T("Invitado principal","ご本人")}</small></div></div>
       ${preset.map((nm,i)=>{
         const on = prev[i] ? prev[i].attending !== false : true;
         const val = prev[i] && prev[i].name ? prev[i].name : nm;
-        return `<div class="person ${on?"":"off"}" id="pc-${i}"><input type="checkbox" id="c-att-${i}" ${on?"checked":""} aria-label="Acompañante ${i+1} asiste">
-          ${nm ? `<label class="who" for="c-att-${i}">${esc(nm)}<small>Acompañante</small></label><input type="hidden" id="c-name-${i}" value="${esc(nm)}">`
-               : `<div class="f"><label for="c-name-${i}" style="font-size:13px;margin-bottom:4px">Acompañante ${i+1}</label><input id="c-name-${i}" value="${esc(val)}" placeholder="Nombre"></div>`}
+        return `<div class="person ${on?"":"off"}" id="pc-${i}"><input type="checkbox" id="c-att-${i}" ${on?"checked":""} aria-label="${T("Acompañante","同伴者")} ${i+1}">
+          ${nm ? `<label class="who" for="c-att-${i}">${esc(nm)}<small>${T("Acompañante","同伴者")}</small></label><input type="hidden" id="c-name-${i}" value="${esc(nm)}">`
+               : `<div class="f"><label for="c-name-${i}" style="font-size:13px;margin-bottom:4px">${T("Acompañante","同伴者")} ${i+1}</label><input id="c-name-${i}" value="${esc(val)}" placeholder="${T("Nombre","お名前")}"></div>`}
         </div>`;}).join("")}
-      <p class="muted" style="margin:4px 0 0">Desmarca a quien no pueda asistir.</p>
+      <p class="muted" style="margin:4px 0 0">${T("Desmarca a quien no pueda asistir.","欠席される方のチェックを外してください。")}</p>
     </fieldset>` : "";
   el.innerHTML = intro + `
     <form class="rsvp-form" id="rsvpForm" novalidate>
       <fieldset class="choice">
-        <legend>${comp ? "¿Van a asistir?" : "¿Vas a asistir?"}</legend>
-        <div><input type="radio" name="att" id="att-yes" value="yes" ${v.attending!==false?"checked":""}><label for="att-yes">${comp ? "Sí, ahí estaremos" : "Sí, ahí estaré"}</label></div>
-        <div><input type="radio" name="att" id="att-no" value="no" ${v.attending===false?"checked":""}><label for="att-no">${comp ? "No podremos ir" : "No podré ir"}</label></div>
+        <legend>${T(comp ? "¿Van a asistir?" : "¿Vas a asistir?", "ご出席されますか？")}</legend>
+        <div><input type="radio" name="att" id="att-yes" value="yes" ${v.attending!==false?"checked":""}><label for="att-yes">${T(comp ? "Sí, ahí estaremos" : "Sí, ahí estaré", "はい、出席します")}</label></div>
+        <div><input type="radio" name="att" id="att-no" value="no" ${v.attending===false?"checked":""}><label for="att-no">${T(comp ? "No podremos ir" : "No podré ir", "いいえ、欠席します")}</label></div>
       </fieldset>
       <div class="yes-only" id="yesOnly">
         ${partyHtml}
-        <div class="f" style="margin-bottom:14px"><label for="r-lodg">¿Dónde planeas hospedarte?</label><select id="r-lodg"><option value="">Elige una opción</option>${Object.entries(LODGING).map(([k,t])=>`<option value="${k}" ${v.lodging===k?"selected":""}>${t}</option>`).join("")}</select></div>
-        <div class="f"><label for="r-diet">Alergias o restricciones alimentarias</label><input id="r-diet" value="${esc(v.diet||"")}" placeholder="Opcional"></div>
+        <div class="f" style="margin-bottom:14px"><label for="r-lodg">${T("¿Dónde planeas hospedarte?","宿泊先のご予定は？")}</label><select id="r-lodg"><option value="">${T("Elige una opción","選択してください")}</option>${Object.entries(T(LODGING, LODGING_JA)).map(([k,t])=>`<option value="${k}" ${v.lodging===k?"selected":""}>${t}</option>`).join("")}</select></div>
+        <div class="f"><label for="r-diet">${T("Alergias o restricciones alimentarias","アレルギー・食事制限")}</label><input id="r-diet" value="${esc(v.diet||"")}" placeholder="${T("Opcional","任意")}"></div>
       </div>
-      <div class="f"><label for="r-msg">Mensaje para los novios</label><textarea id="r-msg" placeholder="Opcional">${esc(v.message||"")}</textarea></div>
-      <div><button class="primary" type="submit" id="r-submit">Confirmar mi respuesta</button> <span class="err" id="r-err"></span></div>
+      <div class="f"><label for="r-msg">${T("Mensaje para los novios","新郎新婦へのメッセージ")}</label><textarea id="r-msg" placeholder="${T("Opcional","任意")}">${esc(v.message||"")}</textarea></div>
+      <div><button class="primary" type="submit" id="r-submit">${T("Confirmar mi respuesta","回答を送信する")}</button> <span class="err" id="r-err"></span></div>
     </form>`;
   syncYesOnly();
 }
@@ -808,7 +843,7 @@ async function submitRsvp(){
   const btn = $("#r-submit"), err = $("#r-err");
   btn.disabled = true; err.textContent = "";
   try{ await state.store.saveRsvp(state.code, r); state.rsvp = r; state.editing = false; renderRsvp(); }
-  catch(e){ btn.disabled = false; err.textContent = "No se pudo guardar tu respuesta. Intenta de nuevo en un momento."; }
+  catch(e){ btn.disabled = false; err.textContent = T("No se pudo guardar tu respuesta. Intenta de nuevo en un momento.","回答を保存できませんでした。しばらくしてからもう一度お試しください。"); }
 }
 
 /* ---------- Panel de invitados ---------- */
@@ -821,31 +856,35 @@ function statusOf(id){
 }
 function renderAdmin(){
   const gs = [...state.guests].sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
-  const seats = gs.reduce((s,g)=>s+seatsOf(g),0);
+  // Los tentativos no suman en los totales; tienen su propio recuadro.
+  const firm = gs.filter(g=>!g.tentative);
+  const seats = firm.reduce((s,g)=>s+seatsOf(g),0);
+  const tentSeats = gs.filter(g=>g.tentative).reduce((s,g)=>s+seatsOf(g),0);
   let yes=0, no=0, pending=0, inHotel=0;
-  const bySide = k => gs.filter(g=>g.side===k).reduce((s,g)=>s+seatsOf(g),0);
-  gs.forEach(g=>{ const r=state.rsvps[g.id]; if(!r) pending++; else if(r.attending){ const n = r.count != null ? Number(r.count) : seatsOf(g); yes += n; if(r.lodging==="hotel") inHotel += n; } else no++; });
+  const bySide = k => firm.filter(g=>g.side===k).reduce((s,g)=>s+seatsOf(g),0);
+  firm.forEach(g=>{ const r=state.rsvps[g.id]; if(!r) pending++; else if(r.attending){ const n = r.count != null ? Number(r.count) : seatsOf(g); yes += n; if(r.lodging==="hotel") inHotel += n; } else no++; });
   const c = state.cfg;
   const originOf = g => g.origin || "CASA";
   if(state.country && !gs.some(g=>originOf(g)===state.country)) state.country = "";
   const inCountry = state.country ? gs.filter(g=>originOf(g)===state.country) : gs;
-  const shown = state.side ? inCountry.filter(g=>g.side===state.side) : inCountry;
+  const ofSide = state.side ? inCountry.filter(g=>g.side===state.side) : inCountry;
+  const shown = state.tent ? ofSide.filter(g=>!!g.tentative === (state.tent==="si")) : ofSide;
   const pages = Math.max(1, Math.ceil(shown.length / PAGE_SIZE));
   state.page = Math.min(state.page, pages - 1);
   const pageGuests = shown.slice(state.page * PAGE_SIZE, (state.page + 1) * PAGE_SIZE);
   const origins = [...new Set(gs.map(originOf))].map(o => [o, isCountry(o) ? countryName(o) : o === "CASA" ? "Sin país" : o]).sort((a,b) => a[1].replace(/^\S+ /,"").localeCompare(b[1].replace(/^\S+ /,""), "es"));
-  const countrySel = `<div class="f" style="margin:0 0 10px"><label for="f-country">País</label><select id="f-country"><option value="">Todos los países (${gs.length})</option>${origins.map(([o,t])=>`<option value="${esc(o)}" ${state.country===o?"selected":""}>${esc(t)} (${gs.filter(g=>originOf(g)===o).length})</option>`).join("")}</select></div>`;
+  const countrySel = `<div class="f"><label for="f-country">País</label><select id="f-country"><option value="">Todos los países (${gs.length})</option>${origins.map(([o,t])=>`<option value="${esc(o)}" ${state.country===o?"selected":""}>${esc(t)} (${gs.filter(g=>originOf(g)===o).length})</option>`).join("")}</select></div>`;
   const pager = pages > 1 ? `<div class="pager"><button type="button" class="ghost" data-action="page" data-page="${state.page-1}" ${state.page?"":"disabled"}>‹ Anterior</button><span>Página ${state.page+1} de ${pages}</span><button type="button" class="ghost" data-action="page" data-page="${state.page+1}" ${state.page<pages-1?"":"disabled"}>Siguiente ›</button></div>` : "";
   const shownYes = shown.reduce((s,g)=>{ const r=state.rsvps[g.id]; return s + (r && r.attending ? (r.count != null ? Number(r.count) : seatsOf(g)) : 0); },0);
   const sideBtn = (k,t) => `<button type="button" data-action="side" data-side="${k}" aria-pressed="${state.side===k}">${t}<b>${(k ? inCountry.filter(g=>g.side===k) : inCountry).length}</b></button>`;
   const rows = !shown.length ? `<div class="empty">${gs.length ? "No hay invitados con estos filtros." : "Todavía no hay invitados. Agrega el primero arriba."}</div>` : pageGuests.map(g=>{
     const st = statusOf(g.id), r = state.rsvps[g.id], link = guestLink(g.id);
-    const wa = link ? `https://wa.me/${(g.phone||"").replace(/\D/g,"")}?text=${encodeURIComponent(`¡Hola ${g.name}! Gerardo y Stephanie te invitan a su boda en Punta Cana. Abre tu pase de abordar aquí: ${link}`)}` : "";
+    const wa = link ? `https://wa.me/${(g.phone||"").replace(/\D/g,"")}?text=${encodeURIComponent(g.origin === "JP" ? `${g.name}様\nGerardo と Stephanie の結婚式（ドミニカ共和国・プンタカナ）にご招待いたします。こちらから搭乗券をご覧ください：${link}` : `¡Hola ${g.name}! Gerardo y Stephanie te invitan a su boda en Punta Cana. Abre tu pase de abordar aquí: ${link}`)}` : "";
     const comp = seatsOf(g) - 1;
     if(state.editGuest === g.id) return `<div class="guest"><form class="gform edit-form" id="editForm" data-id="${g.id}" novalidate>${guestFields("e", g)}
       <div class="full-row"><button class="primary" type="submit">Guardar cambios</button> <button type="button" class="ghost" data-action="cancel-edit">Cancelar</button> <span class="err" id="e-err"></span></div></form></div>`;
     return `<div class="guest">
-      <div><div class="nm">${esc(g.name)}${comp?` <span class="plus">+ ${compText(comp)}</span>`:""}</div><div class="meta">${SIDES[g.side] ? `De ${SIDES[g.side]} · ` : ""}${comp ? (g.companionNames ? "Con " + esc(g.companionNames) : "Acompañantes sin nombre") : "Sin acompañantes"} · ${esc(originText(g.origin))} → PUJ${g.phone?` · ${esc(g.phone)}`:""}</div></div>
+      <div><div class="nm">${esc(g.name)}${g.tentative?` <span class="status tent">Tentativo</span>`:""}${comp?` <span class="plus">+ ${compText(comp)}</span>`:""}</div><div class="meta">${SIDES[g.side] ? `De ${SIDES[g.side]} · ` : ""}${comp ? (g.companionNames ? "Con " + esc(g.companionNames) : "Acompañantes sin nombre") : "Sin acompañantes"} · ${esc(originText(g.origin))} → PUJ${g.phone?` · ${esc(g.phone)}`:""}</div></div>
       <div><span class="status ${st.cls}">${st.txt}</span></div>
       ${r ? `<details><summary>Ver respuesta</summary>${Array.isArray(r.companions) && r.companions.length ? `<div>Acompañantes: ${r.companions.map((c,i)=>`${esc(c.name||"Acompañante "+(i+1))} ${c.attending?"(asiste)":"(no asiste)"}`).join(", ")}</div>` : (r.names?`<div>Acompañantes: ${esc(r.names)}</div>`:"")}${r.attending && r.lodging?`<div>Hospedaje: ${esc(LODGING[r.lodging]||r.lodging)}</div>`:""}${r.diet?`<div>Alimentación: ${esc(r.diet)}</div>`:""}${r.message?`<div>Mensaje: “${esc(r.message)}”</div>`:""}${!(r.companions&&r.companions.length)&&!r.names&&!r.diet&&!r.message?"<div>Sin comentarios.</div>":""}</details>` : ""}
       <div class="actions">
@@ -865,7 +904,7 @@ function renderAdmin(){
     <div class="seg tabs" role="group" aria-label="Secciones del panel"><button type="button" data-action="tab" data-tab="inv" aria-pressed="${state.tab==="inv"}">Invitados</button><button type="button" data-action="tab" data-tab="evento" aria-pressed="${state.tab==="evento"}">Evento</button></div>
     <section data-tab="inv" ${state.tab==="inv"?"":"hidden"}>
     <div class="tiles">
-      <div class="tile"><b>${gs.length}</b><small>Invitaciones</small></div>
+      <div class="tile"><b>${firm.length}</b><small>Invitaciones</small></div>
       <div class="tile"><b>${seats}</b><small>Personas invitadas</small></div>
       <div class="tile ok"><b>${yes}</b><small>Personas confirmadas</small></div>
       <div class="tile no"><b>${no}</b><small>Invitaciones que no asistirán</small></div>
@@ -873,6 +912,7 @@ function renderAdmin(){
       <div class="tile"><b>${inHotel}</b><small>Personas en el hotel</small></div>
       <div class="tile"><b>${bySide("novio")}</b><small>Personas de Gerardo</small></div>
       <div class="tile"><b>${bySide("novia")}</b><small>Personas de Stephanie</small></div>
+      <div class="tile tent"><b>${tentSeats}</b><small>Personas tentativas</small></div>
     </div>
     <div class="card">
       <h2>Agregar invitado</h2>
@@ -883,7 +923,7 @@ function renderAdmin(){
       <p class="err" id="g-err"></p>
     </div>
     <div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px"><h2 style="margin:0">Invitados</h2><button class="ghost" data-action="csv" ${gs.length?"":"disabled"}>Descargar CSV</button></div>
-      <div class="seg" role="group" aria-label="Filtrar invitados" style="margin-bottom:10px">${sideBtn("","Todos")}${sideBtn("novio","Gerardo")}${sideBtn("novia","Stephanie")}</div>${countrySel}
+      <div class="seg" role="group" aria-label="Filtrar invitados" style="margin-bottom:10px">${sideBtn("","Todos")}${sideBtn("novio","Gerardo")}${sideBtn("novia","Stephanie")}</div><div class="cfg-grid" style="margin-bottom:10px">${countrySel}<div class="f"><label for="f-tent">Lista</label><select id="f-tent"><option value="">Firmes y tentativos</option><option value="no" ${state.tent==="no"?"selected":""}>Solo firmes</option><option value="si" ${state.tent==="si"?"selected":""}>Solo tentativos (${gs.filter(g=>g.tentative).length})</option></select></div></div>
       <p class="muted" style="margin:0 0 12px">${shown.length} ${plural(shown.length,"invitación","invitaciones")} · ${(n=>`${n} ${plural(n,"persona invitada","personas invitadas")}`)(shown.reduce((s,g)=>s+seatsOf(g),0))} · ${shownYes} ${plural(shownYes,"confirmada","confirmadas")}</p>${!baseUrl()?`<p class="muted">Para copiar links personalizados, agrega la URL de la invitación en la sección Evento.</p>`:""}${rows}${pager}</div>
     </section>
     <section data-tab="evento" ${state.tab==="evento"?"":"hidden"}>
@@ -903,6 +943,12 @@ function renderAdmin(){
         <div class="f"><label for="c-hcode">Código de reservación</label><input id="c-hcode" value="${esc(c.hotelCode||"")}" placeholder="Opcional"></div>
         <div class="f"><label for="c-hdl">Reservar antes del</label><input id="c-hdl" type="date" value="${esc(c.hotelDeadline||"")}"></div>
         <div class="f full"><label for="c-hurl">Link para reservar</label><input id="c-hurl" value="${esc(c.hotelUrl||"")}" placeholder="https://…"></div>
+        <h3>Versión en japonés</h3>
+        <p class="muted full" style="margin:0">Para invitados de Japón. Si un campo queda vacío, se muestra el texto en español.</p>
+        <div class="f full"><label for="c-ja-venue">Lugar (japonés)</label><input id="c-ja-venue" value="${esc(c.ja_venue||"")}" lang="ja"></div>
+        <div class="f full"><label for="c-ja-dress">Código de vestimenta (japonés)</label><input id="c-ja-dress" value="${esc(c.ja_dressCode||"")}" lang="ja"></div>
+        <div class="f full"><label for="c-ja-gift">Datos para depósito (japonés)</label><textarea id="c-ja-gift" lang="ja">${esc(c.ja_gift||"")}</textarea></div>
+        <div class="f full"><label for="c-ja-hrate">Detalles de la tarifa del hotel (japonés)</label><textarea id="c-ja-hrate" lang="ja">${esc(c.ja_hotelRate||"")}</textarea></div>
         <div class="full"><button class="primary" type="submit">Guardar ajustes</button>${state.savedCfg?`<span class="saved-note">Guardado</span>`:""} <span class="err" id="c-err"></span></div>
       </form>
     </div>
@@ -932,6 +978,7 @@ function guestFields(p, g){
       <optgroup label="Frecuentes">${TOP_COUNTRIES.map(c=>`<option value="${c}" ${origin===c?"selected":""}>${countryName(c)}</option>`).join("")}</optgroup>
       <optgroup label="Todos los países">${COUNTRY_SORTED.map(c=>`<option value="${c}" ${origin===c?"selected":""}>${countryName(c)}</option>`).join("")}</optgroup>
     </select></div>
+    <div class="f full-row"><label class="chk-inline"><input type="checkbox" id="${p}-tent" ${g?.tentative?"checked":""}> Tentativo: todavía no es seguro que lo invitemos</label></div>
     <div class="f"><label for="${p}-phone">WhatsApp (opcional)</label><input id="${p}-phone" value="${esc(g?.phone||"")}" inputmode="tel" placeholder="52 442 123 4567"></div>`;
 }
 function readGuestFields(p){
@@ -943,6 +990,7 @@ function readGuestFields(p){
     companionNames: has ? $(`#${p}-cn`).value.trim().slice(0,200) : "",
     origin: $(`#${p}-origin`).value || "CASA",
     side: (document.querySelector(`input[name="${p}-side"]:checked`) || {}).value || "",
+    tentative: $(`#${p}-tent`).checked,
     phone: $(`#${p}-phone`).value.trim().slice(0,30)
   };
 }
@@ -970,7 +1018,9 @@ async function saveCfg(){
     baseUrl:$("#c-url").value.trim().slice(0,300),
     hotelName:$("#c-hname").value.trim().slice(0,120), hotelRate:$("#c-hrate").value.trim().slice(0,600),
     hotelCode:$("#c-hcode").value.trim().slice(0,60), hotelDeadline:$("#c-hdl").value,
-    hotelUrl:$("#c-hurl").value.trim().slice(0,400)
+    hotelUrl:$("#c-hurl").value.trim().slice(0,400),
+    ja_venue:$("#c-ja-venue").value.trim().slice(0,160), ja_dressCode:$("#c-ja-dress").value.trim().slice(0,200),
+    ja_gift:$("#c-ja-gift").value.trim().slice(0,600), ja_hotelRate:$("#c-ja-hrate").value.trim().slice(0,600)
   };
   try{ await state.store.saveCfg(next); state.cfg = next; state.savedCfg = true; renderAdmin(); setTimeout(()=>{state.savedCfg=false;},2500); }
   catch(e){ $("#c-err").textContent = "No se pudieron guardar los ajustes."; }
@@ -983,13 +1033,13 @@ function uploadVideo(file){
 
 /* ---------- Exportar ---------- */
 function downloadCsv(){
-  const head = ["Invitado","De parte de","Acompañantes","Nombres de acompañantes","Estado","Personas que asisten","Quiénes asisten","Hospedaje","Alimentación","Mensaje","WhatsApp","Origen","Link"];
+  const head = ["Invitado","Tentativo","De parte de","Acompañantes","Nombres de acompañantes","Estado","Personas que asisten","Quiénes asisten","Hospedaje","Alimentación","Mensaje","WhatsApp","Origen","Link"];
   const rows = [...state.guests].sort((a,b)=>(a.createdAt||0)-(b.createdAt||0)).map(g=>{
     const r = state.rsvps[g.id];
     const estado = !r ? "Pendiente" : r.attending ? "Confirmado" : "No asistirá";
     const comps = r && Array.isArray(r.companions) ? r.companions : [];
     const quienes = r && r.attending ? [g.name, ...(comps.length ? comps.filter(c=>c.attending).map(c=>c.name||"Acompañante") : (r.names ? [r.names] : []))].join(", ") : "";
-    return [g.name, SIDES[g.side]||"", seatsOf(g)-1, g.companionNames||"", estado, r ? (r.attending ? r.count : 0) : "", quienes,
+    return [g.name, g.tentative ? "Sí" : "No", SIDES[g.side]||"", seatsOf(g)-1, g.companionNames||"", estado, r ? (r.attending ? r.count : 0) : "", quienes,
       r && r.lodging ? (LODGING[r.lodging]||r.lodging) : "", r ? r.diet||"" : "", r ? r.message||"" : "", g.phone||"", isCountry(g.origin) ? REGION.of(g.origin) : (g.origin||""), guestLink(g.id)];
   });
   const cell = v => { const t = String(v ?? ""); return /[",\n;]/.test(t) ? '"' + t.replace(/"/g,'""') + '"' : t; };
@@ -1037,7 +1087,7 @@ document.addEventListener("click", async e=>{
   if(a==="open") openEnvelope();
   else if(a==="reveal") openPlayer();
   else if(a==="skip-video") finishReveal();
-  else if(a==="toggle-gift"){ const b=$("#giftBox"); b.hidden=!b.hidden; t.setAttribute("aria-expanded", String(!b.hidden)); t.textContent = b.hidden ? "Ver datos para depósito" : "Ocultar datos"; }
+  else if(a==="toggle-gift"){ const b=$("#giftBox"); b.hidden=!b.hidden; t.setAttribute("aria-expanded", String(!b.hidden)); t.textContent = b.hidden ? T("Ver datos para depósito","振込先を見る") : T("Ocultar datos","閉じる"); }
   else if(a==="go-admin"){ if(location.hash === "#admin") route(); else location.hash = "admin"; }
   else if(a==="go-invite"){ location.hash = ""; window.scrollTo(0,0); }
   else if(a==="logout"){ doLogout(); }
@@ -1070,6 +1120,7 @@ document.addEventListener("change", e=>{
   if(e.target.id==="hasVisa"){ state.hasVisa = e.target.checked; saveMem(); renderTravel(); }
   if(e.target.name && e.target.name.endsWith("-hc")){ const p = e.target.name.slice(0,-3), on = e.target.value==="yes" && e.target.checked; ["nwrap","cnwrap"].forEach(k=>{ const w=$(`#${p}-${k}`); if(w) w.hidden = !on; }); }
   if(e.target.id==="videoFile") uploadVideo(e.target.files[0]);
+  if(e.target.id==="f-tent"){ state.tent = e.target.value; state.page = 0; renderAdmin(); }
   if(e.target.id==="f-country"){ state.country = e.target.value; state.page = 0; renderAdmin(); }
 });
 document.addEventListener("submit", e=>{
