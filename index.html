@@ -129,15 +129,16 @@ h1,h2,h3{font-family:var(--display);font-weight:400;text-wrap:balance;margin:0}
 .barcode span{background:var(--ink);display:block}
 
 /* Reproductor */
-.polaroids{display:grid;gap:26px;margin-top:22px;justify-items:center}
-.polaroid{margin:0;background:#fff;padding:10px 10px 0;box-shadow:0 10px 24px -12px rgba(28,38,56,.45);width:min(100%,340px)}
-.polaroid:nth-child(odd){transform:rotate(-2.5deg)}
-.polaroid:nth-child(even){transform:rotate(2deg)}
-.polaroid img{display:block;width:100%;height:auto}
-.polaroid figcaption{font-family:var(--script);font-size:26px;line-height:1.2;text-align:center;padding:10px 6px 12px;color:var(--ink)}
-.polaroid figcaption small{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--ink-soft);margin-top:2px}
-html[lang=ja] .polaroid figcaption{font-family:var(--body);font-size:16px}
-@media (min-width:760px){.polaroids{grid-template-columns:repeat(3,1fr);align-items:start}}
+/* Fotos de los novios como decoración: tres polaroids en abanico */
+.polaroids{position:relative;height:clamp(230px,68vw,330px);width:calc(100% - 40px);max-width:440px;margin:12px auto 30px}
+.polaroid{position:absolute;margin:0;width:42%;background:#fff;padding:7px 7px 28px;box-shadow:0 12px 26px -12px rgba(28,38,56,.5)}
+.polaroid img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+/* Orden: Messina (izq.), Coliseo (centro, encima), Chania (der.). El encuadre deja las caras fuera de lo que tapa la foto del centro. */
+.polaroid:nth-child(1){left:0;top:14%;transform:rotate(-8deg)}
+.polaroid:nth-child(1) img{object-position:40% 80%}
+.polaroid:nth-child(2){left:29%;top:0;transform:rotate(2deg);z-index:1}
+.polaroid:nth-child(3){right:0;top:18%;transform:rotate(7deg)}
+.polaroid:nth-child(3) img{object-position:62% 50%}
 .music-btn{position:fixed;right:16px;bottom:16px;z-index:40;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--paper);color:var(--gold);font-size:22px;line-height:1;box-shadow:0 4px 14px rgba(28,38,56,.18);cursor:pointer}
 .music-btn[aria-pressed="false"]{color:var(--ink-soft);opacity:.6;text-decoration:line-through}
 .player{position:fixed;inset:0;z-index:50;background:rgba(14,19,29,.88);display:grid;place-items:center;padding:16px}
@@ -342,11 +343,6 @@ const DESTS = {
                `到着空港はサマナ・エル・カテイ国際空港（空港コード <span class="mono">AZS</span>）です。サントドミンゴ（<span class="mono">SDQ</span>）に到着し、車で約2〜3時間かけて向かうこともできます。`]}
 };
 const dest = () => DESTS[state.cfg.destination] || DESTS.puj;
-const STORY = [   // fotos en img/historia-N.jpg
-  {es:"Chania, Creta", ja:"クレタ島 ハニア", date:"13 · 11 · 2026", dateJa:"2026年11月13日", w:1200, h:900},
-  {es:"Fuente de Neptuno, Messina", ja:"メッシーナ ネプチューンの噴水", date:"15 · 11 · 2026", dateJa:"2026年11月15日", w:900, h:1200},
-  {es:"Coliseo, Roma", ja:"ローマ コロッセオ", date:"17 · 11 · 2026", dateJa:"2026年11月17日", w:900, h:1200}
-];
 const MUSIC_SRC = SITE.musicSrc ?? "audio/cancion.m4a";
 const BASE_URL = SITE.siteUrl || "";        // URL pública de la invitación (config.js)
 const VIDEO_SRC = SITE.videoSrc || "video/revelacion.mp4";
@@ -703,14 +699,7 @@ function renderSections(){
       <h2 id="h-cd">${T("Cuenta regresiva","カウントダウン")}</h2>
       <div id="countdown"></div>
     </section>
-    <section class="section" aria-labelledby="h-hi">
-      <div class="eyebrow">${T("Nuestra historia","ふたりの物語")}</div>
-      <h2 id="h-hi">${T("Bitácora de viaje","旅の記録")}</h2>
-      <p>${T(`Antes de ${dest().es}, estos fueron algunos de nuestros destinos.`, `${dest().ja}の前に、ふたりで訪れた場所です。`)}</p>
-      <div class="polaroids">
-        ${STORY.map((f,i)=>`<figure class="polaroid"><img src="img/historia-${i+1}.jpg" alt="${esc(T(f.es, f.ja))}" loading="lazy" width="${f.w}" height="${f.h}"><figcaption>${esc(T(f.es, f.ja))}<small>${T(f.date, f.dateJa)}</small></figcaption></figure>`).join("")}
-      </div>
-    </section>
+    <div class="polaroids" aria-hidden="true">${[2,3,1].map(n=>`<figure class="polaroid"><img src="img/historia-${n}.jpg" alt="" loading="lazy"></figure>`).join("")}</div>
     <section class="section" aria-labelledby="h-it">
       <div class="eyebrow">${T("Itinerario","旅程")}</div>
       <h2 id="h-it">${T("Un día frente al mar","海辺での一日")}</h2>
