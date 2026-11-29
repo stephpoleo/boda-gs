@@ -1,4 +1,4 @@
-# Invitación · Gerardo & Stephanie
+# Invitación · Stephanie & Gerardo
 
 Invitación digital con sobre, pase de abordar y video de revelación. Funciona como página estática en **GitHub Pages**. Los invitados y las confirmaciones se guardan en **Supabase** (plan gratis).
 

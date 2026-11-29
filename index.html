@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Invitación Gerardo &amp; Stephanie</title>
+<title>Invitación Stephanie &amp; Gerardo</title>
 <meta name="description" content="Tienes un pase de abordar. Ábrelo para ver los detalles de nuestra boda en Punta Cana.">
-<meta property="og:title" content="Gerardo &amp; Stephanie se casan">
+<meta property="og:title" content="Stephanie &amp; Gerardo se casan">
 <meta property="og:description" content="Tienes un pase de abordar. Ábrelo para ver los detalles de nuestra boda en Punta Cana.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://stephpoleo.github.io/boda-gs/og.png">
@@ -283,8 +283,8 @@ footer .names{font-family:var(--display);font-style:italic;font-size:26px}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
 <script>
 /* ---------- Datos fijos del evento ---------- */
-const COUPLE = "Gerardo & Stephanie";
-const MONOGRAM = "G&amp;S";
+const COUPLE = "Stephanie & Gerardo";
+const MONOGRAM = "S&amp;G";
 const WEDDING = {y:2027, m:10, d:11};      // 11 de octubre de 2027
 const TZ = "-04:00";                         // Punta Cana (sin horario de verano)
 const SITE = window.BODA_CONFIG || {};
@@ -297,7 +297,7 @@ const DAYS = ["Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Sábad
 /* País de origen del invitado: se guarda el código ISO de 2 letras (MX, VE…). Nombres y banderas salen del navegador. */
 const COUNTRIES = "AD AE AF AG AI AL AM AO AQ AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT BV BW BY BZ CA CC CD CF CG CH CI CK CL CM CN CO CR CU CV CW CX CY CZ DE DJ DK DM DO DZ EC EE EG EH ER ES ET FI FJ FK FM FO FR GA GB GD GE GF GG GH GI GL GM GN GP GQ GR GS GT GU GW GY HK HM HN HR HT HU ID IE IL IM IN IO IQ IR IS IT JE JM JO JP KE KG KH KI KM KN KP KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MF MG MH MK ML MM MN MO MP MQ MR MS MT MU MV MW MX MY MZ NA NC NE NF NG NI NL NO NP NR NU NZ OM PA PE PF PG PH PK PL PM PN PR PS PT PW PY QA RE RO RS RU RW SA SB SC SD SE SG SH SI SJ SK SL SM SN SO SR SS ST SV SX SY SZ TC TD TF TG TH TJ TK TL TM TN TO TR TT TV TW TZ UA UG UM US UY UZ VA VC VE VG VI VN VU WF WS YE YT ZA ZM ZW".split(" ");
 const PAGE_SIZE = 10;   // invitados por página en el panel
-const SIDES = {novio:"Gerardo", novia:"Stephanie"};   // de parte de quién es el invitado
+const SIDES = {novia:"Stephanie", novio:"Gerardo"};   // de parte de quién es el invitado
 const TOP_COUNTRIES = ["MX","VE","DO","US","CO","ES"];
 const REGION = new Intl.DisplayNames(["es"], {type:"region"});
 const isCountry = o => COUNTRIES.includes(o);
@@ -503,7 +503,7 @@ function renderStage(){
     el.innerHTML = `
       <div class="intro">
         <div class="eyebrow">Pase de abordar</div>
-        <h1>Gerardo <em>&amp;</em> Stephanie se casan</h1>
+        <h1>Stephanie <em>&amp;</em> Gerardo se casan</h1>
       </div>
       <p class="muted" style="text-align:center;max-width:320px;margin:28px auto 0">${g.missing ? "No encontramos esta invitación." : "Esta invitación es personal."} Abre el link que te mandamos por WhatsApp para ver tu pase de abordar.</p>`;
     return;
@@ -512,7 +512,7 @@ function renderStage(){
     el.innerHTML = `
       <div class="intro">
         <div class="eyebrow">${T("Tienes un pase de abordar","搭乗券が届きました")}</div>
-        <h1>Gerardo <em>&amp;</em> Stephanie ${T("se casan","の結婚式")}</h1>
+        <h1>Stephanie <em>&amp;</em> Gerardo ${T("se casan","の結婚式")}</h1>
       </div>
       <div class="envelope" id="envelope">
         <div class="env-back"></div>
@@ -873,14 +873,15 @@ function renderAdmin(){
   state.page = Math.min(state.page, pages - 1);
   const pageGuests = shown.slice(state.page * PAGE_SIZE, (state.page + 1) * PAGE_SIZE);
   const origins = [...new Set(gs.map(originOf))].map(o => [o, isCountry(o) ? countryName(o) : o === "CASA" ? "Sin país" : o]).sort((a,b) => a[1].replace(/^\S+ /,"").localeCompare(b[1].replace(/^\S+ /,""), "es"));
-  const people = list => list.reduce((s,g)=>s+seatsOf(g),0);   // personas = invitados + acompañantes
+  // Personas = invitados + acompañantes. Los conteos de los filtros no incluyen tentativos (salvo con "Solo tentativos").
+  const people = list => list.filter(g => state.tent==="si" ? g.tentative : !g.tentative).reduce((s,g)=>s+seatsOf(g),0);
   const countrySel = `<div class="f"><label for="f-country">País</label><select id="f-country"><option value="">Todos los países (${people(gs)})</option>${origins.map(([o,t])=>`<option value="${esc(o)}" ${state.country===o?"selected":""}>${esc(t)} (${people(gs.filter(g=>originOf(g)===o))})</option>`).join("")}</select></div>`;
   const pager = pages > 1 ? `<div class="pager"><button type="button" class="ghost" data-action="page" data-page="${state.page-1}" ${state.page?"":"disabled"}>‹ Anterior</button><span>Página ${state.page+1} de ${pages}</span><button type="button" class="ghost" data-action="page" data-page="${state.page+1}" ${state.page<pages-1?"":"disabled"}>Siguiente ›</button></div>` : "";
-  const shownYes = shown.reduce((s,g)=>{ const r=state.rsvps[g.id]; return s + (r && r.attending ? (r.count != null ? Number(r.count) : seatsOf(g)) : 0); },0);
+  const shownYes = shown.filter(g => state.tent==="si" || !g.tentative).reduce((s,g)=>{ const r=state.rsvps[g.id]; return s + (r && r.attending ? (r.count != null ? Number(r.count) : seatsOf(g)) : 0); },0);
   const sideBtn = (k,t) => `<button type="button" data-action="side" data-side="${k}" aria-pressed="${state.side===k}">${t}<b>${people(k ? inCountry.filter(g=>g.side===k) : inCountry)}</b></button>`;
   const rows = !shown.length ? `<div class="empty">${gs.length ? "No hay invitados con estos filtros." : "Todavía no hay invitados. Agrega el primero arriba."}</div>` : pageGuests.map(g=>{
     const st = statusOf(g.id), r = state.rsvps[g.id], link = guestLink(g.id);
-    const wa = link ? `https://wa.me/${(g.phone||"").replace(/\D/g,"")}?text=${encodeURIComponent(g.origin === "JP" ? `${g.name}様\nGerardo と Stephanie の結婚式（ドミニカ共和国・プンタカナ）にご招待いたします。こちらから搭乗券をご覧ください：${link}` : `¡Hola ${g.name}! Gerardo y Stephanie te invitan a su boda en Punta Cana. Abre tu pase de abordar aquí: ${link}`)}` : "";
+    const wa = link ? `https://wa.me/${(g.phone||"").replace(/\D/g,"")}?text=${encodeURIComponent(g.origin === "JP" ? `${g.name}様\nStephanie と Gerardo の結婚式（ドミニカ共和国・プンタカナ）にご招待いたします。こちらから搭乗券をご覧ください：${link}` : `¡Hola ${g.name}! Stephanie y Gerardo te invitan a su boda en Punta Cana. Abre tu pase de abordar aquí: ${link}`)}` : "";
     const comp = seatsOf(g) - 1;
     if(state.editGuest === g.id) return `<div class="guest"><form class="gform edit-form" id="editForm" data-id="${g.id}" novalidate>${guestFields("e", g)}
       <div class="full-row"><button class="primary" type="submit">Guardar cambios</button> <button type="button" class="ghost" data-action="cancel-edit">Cancelar</button> <span class="err" id="e-err"></span></div></form></div>`;
@@ -911,8 +912,8 @@ function renderAdmin(){
       <div class="tile no"><b>${no}</b><small>Invitaciones que no asistirán</small></div>
       <div class="tile wait"><b>${pending}</b><small>Sin responder</small></div>
       <div class="tile"><b>${inHotel}</b><small>Personas en el hotel</small></div>
-      <div class="tile"><b>${bySide("novio")}</b><small>Personas de Gerardo</small></div>
       <div class="tile"><b>${bySide("novia")}</b><small>Personas de Stephanie</small></div>
+      <div class="tile"><b>${bySide("novio")}</b><small>Personas de Gerardo</small></div>
       <div class="tile tent"><b>${tentSeats}</b><small>Personas tentativas</small></div>
     </div>
     <div class="card">
@@ -924,8 +925,8 @@ function renderAdmin(){
       <p class="err" id="g-err"></p>
     </div>
     <div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px"><h2 style="margin:0">Invitados</h2><button class="ghost" data-action="csv" ${gs.length?"":"disabled"}>Descargar CSV</button></div>
-      <div class="seg" role="group" aria-label="Filtrar invitados" style="margin-bottom:10px">${sideBtn("","Todos")}${sideBtn("novio","Gerardo")}${sideBtn("novia","Stephanie")}</div><div class="cfg-grid" style="margin-bottom:10px">${countrySel}<div class="f"><label for="f-tent">Lista</label><select id="f-tent"><option value="">Firmes y tentativos</option><option value="no" ${state.tent==="no"?"selected":""}>Solo firmes</option><option value="si" ${state.tent==="si"?"selected":""}>Solo tentativos (${people(gs.filter(g=>g.tentative))})</option></select></div></div>
-      <p class="muted" style="margin:0 0 12px">${shown.length} ${plural(shown.length,"invitación","invitaciones")} · ${(n=>`${n} ${plural(n,"persona invitada","personas invitadas")}`)(shown.reduce((s,g)=>s+seatsOf(g),0))} · ${shownYes} ${plural(shownYes,"confirmada","confirmadas")}</p>${!baseUrl()?`<p class="muted">Para copiar links personalizados, agrega la URL de la invitación en la sección Evento.</p>`:""}${rows}${pager}</div>
+      <div class="seg" role="group" aria-label="Filtrar invitados" style="margin-bottom:10px">${sideBtn("","Todos")}${sideBtn("novia","Stephanie")}${sideBtn("novio","Gerardo")}</div><div class="cfg-grid" style="margin-bottom:10px">${countrySel}<div class="f"><label for="f-tent">Lista</label><select id="f-tent"><option value="">Firmes y tentativos</option><option value="no" ${state.tent==="no"?"selected":""}>Solo firmes</option><option value="si" ${state.tent==="si"?"selected":""}>Solo tentativos (${gs.filter(g=>g.tentative).reduce((s,g)=>s+seatsOf(g),0)})</option></select></div></div>
+      <p class="muted" style="margin:0 0 12px">${(n=>`${n} ${plural(n,"invitación","invitaciones")}`)(shown.filter(g => state.tent==="si" || !g.tentative).length)} · ${(n=>`${n} ${plural(n,"persona invitada","personas invitadas")}`)(people(shown))} · ${shownYes} ${plural(shownYes,"confirmada","confirmadas")}${(n => state.tent==="" && n ? ` · sin contar ${n} ${plural(n,"persona tentativa","personas tentativas")}` : "")(shown.filter(g=>g.tentative).reduce((s,g)=>s+seatsOf(g),0))}</p>${!baseUrl()?`<p class="muted">Para copiar links personalizados, agrega la URL de la invitación en la sección Evento.</p>`:""}${rows}${pager}</div>
     </section>
     <section data-tab="evento" ${state.tab==="evento"?"":"hidden"}>
     <div class="card">

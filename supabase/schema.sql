@@ -1,4 +1,4 @@
--- Invitación Gerardo & Stephanie · esquema de Supabase
+-- Invitación Stephanie & Gerardo · esquema de Supabase
 -- Pega todo este archivo en Supabase → SQL Editor → Run.
 -- Se puede volver a correr sin perder datos.
 
