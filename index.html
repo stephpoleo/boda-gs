@@ -57,10 +57,23 @@ h1,h2,h3{font-family:var(--display);font-weight:400;text-wrap:balance;margin:0}
 .stage{position:relative;z-index:1;padding:8px 16px 40px;text-align:center}
 /* Escena de fondo */
 .stage-wrap{position:relative;min-height:calc(100svh - 44px);isolation:isolate}
-.scene{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:linear-gradient(var(--page),#F1E3CF)}
-/* La foto empieza debajo del sobre (≈430px) para que no tape las caras; con el pase abierto se oculta. */
-.scene .photo{position:absolute;left:50%;top:430px;bottom:0;width:min(100%,760px);transform:translateX(-50%);background:url(img/historia-1.jpg) center 22%/cover;-webkit-mask:linear-gradient(transparent,#000 30%);mask:linear-gradient(transparent,#000 30%);opacity:.92;animation:fadeIn 1.4s ease-out .2s both}
-.stage-wrap:has(.pass) .scene .photo{display:none}
+.scene{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .28 0 0 0 0 .18 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),radial-gradient(120% 70% at 50% 0%,#FBF6EC 0%,#F3EADB 55%,#EADFCB 100%)}
+/* Marco dorado de doble línea, como el borde de una invitación impresa */
+body.cover .stage-wrap::after{content:"";position:absolute;inset:10px;z-index:3;pointer-events:none;border:1px solid rgba(158,124,69,.55);outline:1px solid rgba(158,124,69,.3);outline-offset:-6px;border-radius:4px}
+.ornament{display:flex;align-items:center;justify-content:center;gap:10px;color:var(--gold);margin:10px auto 0;font-size:10px}
+.ornament::before,.ornament::after{content:"";width:56px;height:1px;background:linear-gradient(90deg,transparent,var(--gold-light))}
+.ornament::after{transform:scaleX(-1)}
+/* Portada (sobre cerrado): ocupa exactamente el alto de la pantalla, sin scroll */
+body.cover .topbar{position:absolute;top:0;left:0;right:0;z-index:5}
+body.cover .banner{position:absolute;bottom:24px;left:24px;right:24px;z-index:5}
+body.cover .stage-wrap{height:100svh;min-height:0;overflow:hidden}
+body.cover .stage{height:100%;display:flex;flex-direction:column;align-items:center;padding:max(40px,7svh) 28px 17px}
+body.cover .intro{margin:0 auto clamp(14px,3svh,26px)}
+body.cover .envelope{flex:none}
+body.cover .hint{margin-top:clamp(12px,2.6svh,22px)}
+/* Foto de los novios: llena el espacio bajo el sobre, dentro del marco, desvanecida arriba y a los lados */
+.cover-photo{flex:1 1 0;min-height:0;width:calc(100% + 22px);max-width:760px;margin-top:14px;background:url(img/historia-1.jpg) center 22%/cover;-webkit-mask:linear-gradient(transparent,#000 32%),linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(transparent,#000 32%),linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-composite:intersect;animation:fadeIn 1.4s ease-out .2s both}
+@media (max-height:560px){.cover-photo{display:none}}
 .scene .plane-fly{position:absolute;top:13%;left:0;display:flex;align-items:center;color:var(--ink);opacity:0;animation:fly 7s ease-in-out .3s both}
 .scene .plane-fly svg{transform:rotate(90deg)}
 .scene .plane-fly i{display:block;width:140px;border-top:1.5px dashed var(--gold)}
@@ -74,7 +87,7 @@ h1,h2,h3{font-family:var(--display);font-weight:400;text-wrap:balance;margin:0}
 @keyframes arrive{0%{opacity:0;transform:translate(60vw,-40vh) rotate(28deg) scale(.4)}55%{opacity:1;transform:translate(-3%,3%) rotate(-4deg) scale(1.03)}78%{transform:translate(1%,-1%) rotate(1.2deg) scale(.995)}100%{transform:none}}
 .stage .hint{display:inline-block;background:rgba(248,244,236,.85);padding:6px 14px;border-radius:999px}
 .intro{margin:12px auto 26px;max-width:420px}
-.intro h1{font-size:clamp(18px,6.4vw,28px);line-height:1.05;margin-top:8px;white-space:nowrap}
+.intro h1{font-size:clamp(17px,5.9vw,28px);line-height:1.05;margin-top:8px;white-space:nowrap}
 .intro h1 em{font-style:italic;color:var(--gold)}
 .envelope{position:relative;container-type:inline-size;width:min(100%,380px);aspect-ratio:1.45;margin:0 auto;perspective:1400px}
 .env-back{position:absolute;inset:0;background:#18202F;border-radius:8px;box-shadow:0 24px 50px -24px rgba(28,38,56,.55)}
@@ -129,16 +142,6 @@ h1,h2,h3{font-family:var(--display);font-weight:400;text-wrap:balance;margin:0}
 .barcode span{background:var(--ink);display:block}
 
 /* Reproductor */
-/* Fotos de los novios como decoración: tres polaroids en abanico */
-.polaroids{position:relative;height:clamp(230px,68vw,330px);width:calc(100% - 40px);max-width:440px;margin:12px auto 30px}
-.polaroid{position:absolute;margin:0;width:42%;background:#fff;padding:7px 7px 28px;box-shadow:0 12px 26px -12px rgba(28,38,56,.5)}
-.polaroid img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
-/* Orden: Messina (izq.), Coliseo (centro, encima), Chania (der.). El encuadre deja las caras fuera de lo que tapa la foto del centro. */
-.polaroid:nth-child(1){left:0;top:14%;transform:rotate(-8deg)}
-.polaroid:nth-child(1) img{object-position:40% 80%}
-.polaroid:nth-child(2){left:29%;top:0;transform:rotate(2deg);z-index:1}
-.polaroid:nth-child(3){right:0;top:18%;transform:rotate(7deg)}
-.polaroid:nth-child(3) img{object-position:62% 50%}
 .music-btn{position:fixed;right:16px;bottom:16px;z-index:40;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--paper);color:var(--gold);font-size:22px;line-height:1;box-shadow:0 4px 14px rgba(28,38,56,.18);cursor:pointer}
 .music-btn[aria-pressed="false"]{color:var(--ink-soft);opacity:.6;text-decoration:line-through}
 .player{position:fixed;inset:0;z-index:50;background:rgba(14,19,29,.88);display:grid;place-items:center;padding:16px}
@@ -303,9 +306,8 @@ footer .names{font-family:var(--display);font-style:italic;font-size:26px}
 <div class="banner" id="banner"></div>
 <main id="app">
   <div class="stage-wrap" id="stageWrap">
-    <!-- Portada: foto de los novios en la parte de abajo, desvanecida hacia arriba -->
+    <!-- Fondo de papelería: papel crema con textura sutil; el marco dorado va en .stage-wrap::after -->
     <div class="scene" aria-hidden="true">
-      <div class="photo"></div>
       <div class="plane-fly"><i></i><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M21 15.5v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V8.5l-8 5v2l8-2.5V18l-2 1.5V21l3.5-1 3.5 1v-1.5L13 18v-5z"/></svg></div>
     </div>
     <section class="stage" id="stage"></section>
@@ -522,6 +524,7 @@ function render(){
   const admin = state.view === "admin" || state.view === "login";
   $("#admin").hidden = !admin;
   $("#stageWrap").hidden = admin;
+  if(admin) document.body.classList.remove("cover");
   $("#sections").hidden = admin || !(state.opened && state.revealed);
   if(state.view === "login"){ renderLogin(); }
   else if(admin){ renderAdmin(); }
@@ -556,7 +559,7 @@ function renderStage(){
   // Sin link personal (o con uno que no existe) no se puede abrir nada. Los novios sí ven el ejemplo.
   if((g.sample && !state.canEdit) || g.missing){
     $("#sections").hidden = true;
-    el.dataset.key = ""; el.classList.remove("arrive");
+    el.dataset.key = ""; el.classList.remove("arrive"); document.body.classList.remove("cover");
     el.innerHTML = `
       <div class="intro">
         <div class="eyebrow">Pase de abordar</div>
@@ -566,14 +569,15 @@ function renderStage(){
     return;
   }
   if(!state.opened){
-    if(g.loading){ el.dataset.key = ""; el.classList.remove("arrive"); el.innerHTML = `<div class="intro"><div class="eyebrow">${T("Tienes un pase de abordar","搭乗券が届きました")}</div></div>`; return; }
+    if(g.loading){ el.dataset.key = ""; el.classList.remove("arrive"); document.body.classList.add("cover"); el.innerHTML = `<div class="intro"><div class="eyebrow">${T("Tienes un pase de abordar","搭乗券が届きました")}</div></div>`; return; }
     const key = JSON.stringify([envName(g), g.origin, dest().code, document.documentElement.lang]);
     if(el.dataset.key === key && $("#envelope")) return;
-    el.dataset.key = key; el.classList.add("arrive");
+    el.dataset.key = key; el.classList.add("arrive"); document.body.classList.add("cover");
     el.innerHTML = `
       <div class="intro">
         <div class="eyebrow">${T("Tienes un pase de abordar","搭乗券が届きました")}</div>
         <h1>Stephanie <em>&amp;</em> Gerardo ${T("se casan","の結婚式")}</h1>
+        <div class="ornament" aria-hidden="true">✦</div>
       </div>
       <div class="envelope" id="envelope">
         <div class="env-back"></div>
@@ -582,10 +586,11 @@ function renderStage(){
         <div class="env-flap"></div>
         <button class="seal" data-action="open" aria-label="${T("Abrir la invitación","招待状を開く")}">${MONOGRAM}</button>
       </div>
-      <p class="hint"><span class="dot"></span>${T("Toca el sello para abrir tu invitación","封蝋をタップして招待状を開いてください")}</p>`;
+      <p class="hint"><span class="dot"></span>${T("Toca el sello para abrir tu invitación","封蝋をタップして招待状を開いてください")}</p>
+      <div class="cover-photo" aria-hidden="true"></div>`;
     return;
   }
-  el.dataset.key = ""; el.classList.remove("arrive");
+  el.dataset.key = ""; el.classList.remove("arrive"); document.body.classList.remove("cover");
   const seats = seatsOf(g), comp = seats - 1;
   const dateHtml = state.revealed
     ? `<div class="date-big" id="dateBig"><small>${weekday()}</small>${isJa() ? `${WEDDING.y}年${WEDDING.m}月${WEDDING.d}日` : `${WEDDING.d} · ${MONTHS[WEDDING.m-1]} · ${WEDDING.y}`}</div>`
@@ -699,7 +704,6 @@ function renderSections(){
       <h2 id="h-cd">${T("Cuenta regresiva","カウントダウン")}</h2>
       <div id="countdown"></div>
     </section>
-    <div class="polaroids" aria-hidden="true">${[2,3,1].map(n=>`<figure class="polaroid"><img src="img/historia-${n}.jpg" alt="" loading="lazy"></figure>`).join("")}</div>
     <section class="section" aria-labelledby="h-it">
       <div class="eyebrow">${T("Itinerario","旅程")}</div>
       <h2 id="h-it">${T("Un día frente al mar","海辺での一日")}</h2>
