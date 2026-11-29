@@ -10,5 +10,8 @@ window.BODA_CONFIG = {
   siteUrl: "https://stephpoleo.github.io/boda-gs/",
 
   // Video que se reproduce al revelar la fecha
-  videoSrc: "video/revelacion.mp4"
+  videoSrc: "video/revelacion.mp4",
+
+  // Canción de fondo (empieza al abrir el sobre). Si el archivo no existe, no hay música.
+  musicSrc: "audio/cancion.mp3"
 };

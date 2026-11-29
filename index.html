@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Invitación Stephanie &amp; Gerardo</title>
-<meta name="description" content="Tienes un pase de abordar. Ábrelo para ver los detalles de nuestra boda en Punta Cana.">
+<meta name="description" content="Tienes un pase de abordar. Ábrelo para ver los detalles de nuestra boda en República Dominicana.">
 <meta property="og:title" content="Stephanie &amp; Gerardo se casan">
-<meta property="og:description" content="Tienes un pase de abordar. Ábrelo para ver los detalles de nuestra boda en Punta Cana.">
+<meta property="og:description" content="Tienes un pase de abordar. Ábrelo para ver los detalles de nuestra boda en República Dominicana.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://stephpoleo.github.io/boda-gs/og.png">
 <meta property="og:image:width" content="1200">
@@ -111,6 +111,8 @@ h1,h2,h3{font-family:var(--display);font-weight:400;text-wrap:balance;margin:0}
 .barcode span{background:var(--ink);display:block}
 
 /* Reproductor */
+.music-btn{position:fixed;right:16px;bottom:16px;z-index:40;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--paper);color:var(--gold);font-size:22px;line-height:1;box-shadow:0 4px 14px rgba(28,38,56,.18);cursor:pointer}
+.music-btn[aria-pressed="false"]{color:var(--ink-soft);opacity:.6;text-decoration:line-through}
 .player{position:fixed;inset:0;z-index:50;background:rgba(14,19,29,.88);display:grid;place-items:center;padding:16px}
 .player[hidden]{display:none}
 .player-box{width:min(100%,380px)}
@@ -207,6 +209,12 @@ footer .names{font-family:var(--display);font-style:italic;font-size:26px}
 .tile.ok b{color:var(--ok)}.tile.no b{color:var(--no)}.tile.wait b{color:var(--wait)}
 .card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:18px}
 .card h2{font-size:24px;margin-bottom:12px}
+.add-card summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+.add-card summary::-webkit-details-marker{display:none}
+.add-card summary h2{margin:0}
+.add-card summary::after{content:"+";font-size:26px;line-height:1;color:var(--gold)}
+.add-card[open] summary{margin-bottom:12px}
+.add-card[open] summary::after{content:"−"}
 .gform{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;align-items:end}
 .gform .f-name,.gform .full-row{grid-column:1/-1}
 .lbl-row{display:block;font-size:14px;font-weight:500;margin-bottom:6px}
@@ -270,6 +278,8 @@ footer .names{font-family:var(--display);font-style:italic;font-size:26px}
   <div class="sections" id="sections"></div>
   <section class="admin" id="admin" hidden></section>
 </main>
+<audio id="music" loop preload="none"></audio>
+<button class="music-btn" id="musicBtn" data-action="music" aria-pressed="true" aria-label="Música" hidden>♪</button>
 
 <div class="player" id="player" hidden role="dialog" aria-label="Video de los novios">
   <div class="player-box">
@@ -288,6 +298,17 @@ const MONOGRAM = "S&amp;G";
 const WEDDING = {y:2027, m:10, d:11};      // 11 de octubre de 2027
 const TZ = "-04:00";                         // Punta Cana (sin horario de verano)
 const SITE = window.BODA_CONFIG || {};
+/* ---------- Destino: se elige en Evento (Punta Cana o Samaná) ---------- */
+const DESTS = {
+  puj:{es:"Punta Cana", ja:"プンタカナ", code:"PUJ",
+       arrive:[`Llega al Aeropuerto Internacional de Punta Cana, código <span class="mono">PUJ</span>.`,
+               `到着空港はプンタカナ国際空港（空港コード <span class="mono">PUJ</span>）です。`]},
+  azs:{es:"Samaná", ja:"サマナ", code:"AZS",
+       arrive:[`Llega al Aeropuerto Internacional de Samaná El Catey, código <span class="mono">AZS</span>. También puedes volar a Santo Domingo (<span class="mono">SDQ</span>) y llegar por carretera en unas 2 a 3 horas.`,
+               `到着空港はサマナ・エル・カテイ国際空港（空港コード <span class="mono">AZS</span>）です。サントドミンゴ（<span class="mono">SDQ</span>）に到着し、車で約2〜3時間かけて向かうこともできます。`]}
+};
+const dest = () => DESTS[state.cfg.destination] || DESTS.puj;
+const MUSIC_SRC = SITE.musicSrc ?? "audio/cancion.mp3";
 const BASE_URL = SITE.siteUrl || "";        // URL pública de la invitación (config.js)
 const VIDEO_SRC = SITE.videoSrc || "video/revelacion.mp4";
 const MONTHS = ["ENE","FEB","MAR","ABR","MAY","JUN","JUL","AGO","SEP","OCT","NOV","DIC"];
@@ -331,7 +352,7 @@ const state = {
   cfg:{}, guests:[], rsvps:{},
   view:"guest", code:null, guest:null, rsvp:null,
   opened:false, revealed:false, editing:false,
-  copyFor:null, confirmDelete:null, side:"", country:"", tent:"", page:0, tab:"inv", editGuest:null, nat:"", hasVisa:false, savedCfg:false, loadErr:false
+  copyFor:null, confirmDelete:null, addOpen:false, side:"", country:"", tent:"", page:0, tab:"inv", editGuest:null, nat:"", hasVisa:false, savedCfg:false, loadErr:false
 };
 let subsGuest = [], countdownTimer = null, playerTimer = null;
 
@@ -516,7 +537,7 @@ function renderStage(){
       </div>
       <div class="envelope" id="envelope">
         <div class="env-back"></div>
-        <div class="env-card"><div class="mini">${T("PASE DE ABORDAR","搭乗券")} · GS 1011</div><div class="mini-route">${esc((g.origin||"CASA").toUpperCase())} → PUJ</div></div>
+        <div class="env-card"><div class="mini">${T("PASE DE ABORDAR","搭乗券")} · GS 1011</div><div class="mini-route">${esc((g.origin||"CASA").toUpperCase())} → ${dest().code}</div></div>
         <div class="env-front"><div class="to"><small>${T("PARA","ご招待")}</small><strong style="font-size:max(16px,min(38px,${(180/Math.max(1,envName(g).length)).toFixed(2)}cqw));white-space:nowrap">${esc(envName(g))}</strong></div></div>
         <div class="env-flap"></div>
         <button class="seal" data-action="open" aria-label="${T("Abrir la invitación","招待状を開く")}">${MONOGRAM}</button>
@@ -536,7 +557,7 @@ function renderStage(){
         <div class="plane" aria-hidden="true"><i></i>
           <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M21 15.5v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V8.5l-8 5v2l8-2.5V18l-2 1.5V21l3.5-1 3.5 1v-1.5L13 18v-5z"/></svg>
         <i></i></div>
-        <div class="to-side"><div class="code">PUJ</div><div class="city">${T("Punta Cana","プンタカナ")}</div></div>
+        <div class="to-side"><div class="code">${dest().code}</div><div class="city">${T(dest().es, dest().ja)}</div></div>
       </div>
       <div class="fields">
         <div class="field wide"><span class="lbl">${T(comp?"Pasajeros":"Pasajero","搭乗者")}</span><div class="v"><span class="script-name">${esc(joinY(partyNames(g).all))}</span>${partyNames(g).extra?` <span class="plus">+ ${compText(partyNames(g).extra)}</span>`:""}</div></div>
@@ -569,11 +590,31 @@ function openEnvelope(){
   }, reduced() ? 0 : 1500);
 }
 
+/* ---------- Canción de fondo: empieza al abrir el sobre (los navegadores no dejan reproducir sin un toque) ---------- */
+let musicWanted = true, musicWasPlaying = false;
+function startMusic(){
+  const a = $("#music"); if(!MUSIC_SRC || !a || !a.paused) return;
+  if(!a.src) a.src = MUSIC_SRC;
+  a.volume = .6;
+  const btn = $("#musicBtn"), off = () => { btn.hidden = true; };
+  a.onerror = off;                       // sin archivo de canción: no se muestra el botón
+  btn.hidden = false;
+  a.play().catch(off);
+}
+function toggleMusic(){
+  const a = $("#music"), b = $("#musicBtn");
+  musicWanted = a.paused;
+  if(musicWanted) a.play().catch(()=>{}); else a.pause();
+  b.setAttribute("aria-pressed", String(musicWanted));
+  b.setAttribute("aria-label", musicWanted ? T("Pausar música","音楽を止める") : T("Reproducir música","音楽を再生"));
+}
+
 /* ---------- Video de revelación ---------- */
 function openPlayer(){
   const box = $("#player"), media = $("#playerMedia"), bar = $("#playerBar");
   box.hidden = false; bar.style.transition = "none"; bar.style.width = "0";
   $(".player-skip").textContent = T("Saltar video","動画をスキップ");
+  const a = $("#music"); musicWasPlaying = !a.paused; a.pause();
   const vid = state.localVideo || VIDEO_SRC;
   if(vid){
     media.innerHTML = `<video id="vid" playsinline preload="auto" src="${esc(vid)}"></video>`;
@@ -600,6 +641,7 @@ function finishReveal(){
   clearTimeout(playerTimer);
   const v = $("#vid"); if(v){ try{ v.pause(); }catch(e){} }
   $("#player").hidden = true; $("#playerMedia").innerHTML = "";
+  if(musicWasPlaying && musicWanted) $("#music").play().catch(()=>{});
   if(state.view !== "guest") return;
   const first = !state.revealed;
   state.revealed = true; saveMem(); renderStage(); renderCountdown();
@@ -627,10 +669,10 @@ function renderSections(){
     </section>
     <section class="section" aria-labelledby="h-de">
       <div class="eyebrow">${T("Destino","目的地")}</div>
-      <h2 id="h-de">${T("Punta Cana, República Dominicana","ドミニカ共和国 プンタカナ")}</h2>
-      <p>${T(`Llega al Aeropuerto Internacional de Punta Cana, código <span class="mono">PUJ</span>.`, `到着空港はプンタカナ国際空港（空港コード <span class="mono">PUJ</span>）です。`)}</p>
+      <h2 id="h-de">${T(`${dest().es}, República Dominicana`, `ドミニカ共和国 ${dest().ja}`)}</h2>
+      <p>${T(...dest().arrive)}</p>
       <p>${T("Reserva tu vuelo y hospedaje con anticipación.","航空券と宿泊先はお早めにご予約ください。")}</p>
-      <a class="link-btn" href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(c.venue ? c.venue + ", Punta Cana" : "Punta Cana, República Dominicana")}" target="_blank" rel="noopener">${T("Ver en el mapa","地図で見る")}</a>
+      <a class="link-btn" href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(c.venue ? c.venue + ", " + dest().es : dest().es + ", República Dominicana")}" target="_blank" rel="noopener">${T("Ver en el mapa","地図で見る")}</a>
     </section>
     <section class="section" aria-labelledby="h-ho">
       <div class="eyebrow">${T("Hospedaje","宿泊")}</div>
@@ -673,7 +715,7 @@ function renderSections(){
       <h2 id="h-rs">${T("¿Nos acompañas?","ご出席いただけますか？")}</h2>
       <div id="rsvp"></div>
     </section>
-    <footer><div class="names">${COUPLE}</div><div class="eyebrow" style="margin-top:6px">${T("11 · 10 · 2027 · Punta Cana","2027 · 10 · 11 · プンタカナ")}</div></footer>`;
+    <footer><div class="names">${COUPLE}</div><div class="eyebrow" style="margin-top:6px">${T(`11 · 10 · 2027 · ${dest().es}`, `2027 · 10 · 11 · ${dest().ja}`)}</div></footer>`;
   renderCountdown();
   renderTravel();
   renderRsvp();
@@ -759,15 +801,15 @@ function partyText(g){
 }
 function confirmText(g, r){
   const comp = seatsOf(g) - 1;
-  if(!comp) return T("Te esperamos en Punta Cana.","プンタカナでお待ちしています。");
+  if(!comp) return T(`Te esperamos en ${dest().es}.`, `${dest().ja}でお待ちしています。`);
   const list = Array.isArray(r.companions) ? r.companions : null;
-  if(!list) return T(`Los esperamos a los ${r.count || seatsOf(g)} en Punta Cana.`, `${r.count || seatsOf(g)}名様のお越しをプンタカナでお待ちしています。`);
+  if(!list) return T(`Los esperamos a los ${r.count || seatsOf(g)} en ${dest().es}.`, `${r.count || seatsOf(g)}名様のお越しを${dest().ja}でお待ちしています。`);
   const going = list.filter(c=>c.attending);
-  if(!going.length) return T("Te esperamos en Punta Cana. Tus acompañantes no asistirán.","プンタカナでお待ちしています。同伴者の方はご欠席と承りました。");
+  if(!going.length) return T(`Te esperamos en ${dest().es}. Tus acompañantes no asistirán.`, `${dest().ja}でお待ちしています。同伴者の方はご欠席と承りました。`);
   const names = going.map(c=>c.name).filter(Boolean);
   const miss = list.length - going.length;
-  if(isJa()) return `プンタカナで${r.count}名様のお越しをお待ちしています${names.length ? "（ご本人、" + esc(names.join("、")) + "）" : ""}。` + (miss ? `同伴者${miss}名はご欠席と承りました。` : "");
-  return `Los esperamos en Punta Cana: ${r.count} ${plural(r.count,"persona","personas")}${names.length ? " (tú, " + esc(names.join(", ")) + ")" : ""}.` + (going.length < list.length ? ` ${list.length-going.length} ${plural(list.length-going.length,"acompañante no asistirá","acompañantes no asistirán")}.` : "");
+  if(isJa()) return `${dest().ja}で${r.count}名様のお越しをお待ちしています${names.length ? "（ご本人、" + esc(names.join("、")) + "）" : ""}。` + (miss ? `同伴者${miss}名はご欠席と承りました。` : "");
+  return `Los esperamos en ${dest().es}: ${r.count} ${plural(r.count,"persona","personas")}${names.length ? " (tú, " + esc(names.join(", ")) + ")" : ""}.` + (going.length < list.length ? ` ${list.length-going.length} ${plural(list.length-going.length,"acompañante no asistirá","acompañantes no asistirán")}.` : "");
 }
 function renderRsvp(){
   const el = $("#rsvp"); if(!el || state.view !== "guest") return;
@@ -882,12 +924,12 @@ function renderAdmin(){
   const sideBtn = (k,t) => `<button type="button" data-action="side" data-side="${k}" aria-pressed="${state.side===k}">${t}<b>${people(k ? inCountry.filter(g=>g.side===k) : inCountry)}</b></button>`;
   const rows = !shown.length ? `<div class="empty">${gs.length ? "No hay invitados con estos filtros." : "Todavía no hay invitados. Agrega el primero arriba."}</div>` : pageGuests.map(g=>{
     const st = statusOf(g.id), r = state.rsvps[g.id], link = guestLink(g.id);
-    const wa = link ? `https://wa.me/${(g.phone||"").replace(/\D/g,"")}?text=${encodeURIComponent(g.origin === "JP" ? `${g.name}様\nStephanie と Gerardo の結婚式（ドミニカ共和国・プンタカナ）にご招待いたします。こちらから搭乗券をご覧ください：${link}` : `¡Hola ${g.name}! Stephanie y Gerardo te invitan a su boda en Punta Cana. Abre tu pase de abordar aquí: ${link}`)}` : "";
+    const wa = link ? `https://wa.me/${(g.phone||"").replace(/\D/g,"")}?text=${encodeURIComponent(g.origin === "JP" ? `${g.name}様\nStephanie と Gerardo の結婚式（ドミニカ共和国・${dest().ja}）にご招待いたします。こちらから搭乗券をご覧ください：${link}` : `¡Hola ${g.name}! Stephanie y Gerardo te invitan a su boda en ${dest().es}. Abre tu pase de abordar aquí: ${link}`)}` : "";
     const comp = seatsOf(g) - 1;
     if(state.editGuest === g.id) return `<div class="guest"><form class="gform edit-form" id="editForm" data-id="${g.id}" novalidate>${guestFields("e", g)}
       <div class="full-row"><button class="primary" type="submit">Guardar cambios</button> <button type="button" class="ghost" data-action="cancel-edit">Cancelar</button> <span class="err" id="e-err"></span></div></form></div>`;
     return `<div class="guest">
-      <div><div class="nm">${esc(g.name)}${g.tentative?` <span class="status tent">Tentativo</span>`:""}${comp?` <span class="plus">+ ${compText(comp)}</span>`:""}</div><div class="meta">${SIDES[g.side] ? `De ${SIDES[g.side]} · ` : ""}${comp ? (g.companionNames ? "Con " + esc(g.companionNames) : "Acompañantes sin nombre") : "Sin acompañantes"} · ${esc(originText(g.origin))} → PUJ${g.phone?` · ${esc(g.phone)}`:""}</div></div>
+      <div><div class="nm">${esc(g.name)}${g.tentative?` <span class="status tent">Tentativo</span>`:""}${comp?` <span class="plus">+ ${compText(comp)}</span>`:""}</div><div class="meta">${SIDES[g.side] ? `De ${SIDES[g.side]} · ` : ""}${comp ? (g.companionNames ? "Con " + esc(g.companionNames) : "Acompañantes sin nombre") : "Sin acompañantes"} · ${esc(originText(g.origin))} → ${dest().code}${g.phone?` · ${esc(g.phone)}`:""}</div></div>
       <div><span class="status ${st.cls}">${st.txt}</span></div>
       ${r ? `<details><summary>Ver respuesta</summary>${Array.isArray(r.companions) && r.companions.length ? `<div>Acompañantes: ${r.companions.map((c,i)=>`${esc(c.name||"Acompañante "+(i+1))} ${c.attending?"(asiste)":"(no asiste)"}`).join(", ")}</div>` : (r.names?`<div>Acompañantes: ${esc(r.names)}</div>`:"")}${r.attending && r.lodging?`<div>Hospedaje: ${esc(LODGING[r.lodging]||r.lodging)}</div>`:""}${r.diet?`<div>Alimentación: ${esc(r.diet)}</div>`:""}${r.message?`<div>Mensaje: “${esc(r.message)}”</div>`:""}${!(r.companions&&r.companions.length)&&!r.names&&!r.diet&&!r.message?"<div>Sin comentarios.</div>":""}</details>` : ""}
       <div class="actions">
@@ -918,14 +960,14 @@ function renderAdmin(){
       <div class="tile tent"><b>${tentSeats}</b><small>Personas tentativas</small></div>
       <div class="tile"><b>${seats + tentSeats}</b><small>Esenciales + tentativos</small></div>
     </div>
-    <div class="card">
-      <h2>Agregar invitado</h2>
+    <details class="card add-card" id="addCard" ${state.addOpen?"open":""}>
+      <summary><h2>Agregar invitado</h2></summary>
       <form class="gform" id="addForm" novalidate>${guestFields("g")}
         <div class="full-row"><button class="primary" type="submit">Agregar invitado</button></div>
       </form>
       <p class="muted" style="margin:10px 0 0">Ustedes deciden si la invitación incluye acompañantes y cuántos; el invitado solo confirma si asiste. El país de origen sale en el pase de abordar; si lo dejas vacío dice CASA.</p>
       <p class="err" id="g-err"></p>
-    </div>
+    </details>
     <div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px"><h2 style="margin:0">Invitados</h2><button class="ghost" data-action="csv" ${gs.length?"":"disabled"}>Descargar CSV</button></div>
       <div class="seg" role="group" aria-label="Filtrar invitados" style="margin-bottom:10px">${sideBtn("","Todos")}${sideBtn("novia","Stephanie")}${sideBtn("novio","Gerardo")}</div><div class="cfg-grid" style="margin-bottom:10px">${countrySel}<div class="f"><label for="f-tent">Lista</label><select id="f-tent"><option value="">Esenciales y tentativos</option><option value="no" ${state.tent==="no"?"selected":""}>Solo esenciales</option><option value="si" ${state.tent==="si"?"selected":""}>Solo tentativos (${gs.filter(g=>g.tentative).reduce((s,g)=>s+seatsOf(g),0)})</option></select></div></div>
       <p class="muted" style="margin:0 0 12px">${(() => { const ess = seatsSum(shown.filter(g=>!g.tentative)), ten = seatsSum(shown.filter(g=>g.tentative));
@@ -937,6 +979,7 @@ function renderAdmin(){
       <form id="cfgForm" class="cfg-grid" novalidate>
         <div class="f"><label for="c-ct">Hora de la ceremonia</label><input id="c-ct" type="time" value="${esc(c.ceremonyTime||"")}"></div>
         <div class="f"><label for="c-rt">Hora de la recepción</label><input id="c-rt" type="time" value="${esc(c.receptionTime||"")}"></div>
+        <div class="f full"><label for="c-dest">Destino</label><select id="c-dest">${Object.entries(DESTS).map(([k,d])=>`<option value="${k}" ${dest()===d?"selected":""}>${d.es} (${d.code})</option>`).join("")}</select></div>
         <div class="f full"><label for="c-venue">Lugar</label><input id="c-venue" value="${esc(c.venue||"")}" placeholder="Ej. nombre del hotel o club de playa"></div>
         <div class="f full"><label for="c-dress">Código de vestimenta</label><input id="c-dress" value="${esc(c.dressCode||"")}" placeholder="Ej. Formal de playa, tonos claros"></div>
         <div class="f full"><label for="c-gift">Datos para depósito</label><textarea id="c-gift" placeholder="Banco, titular y número para transferencias">${esc(c.gift||"")}</textarea></div>
@@ -956,6 +999,10 @@ function renderAdmin(){
         <div class="f full"><label for="c-ja-hrate">Detalles de la tarifa del hotel (japonés)</label><textarea id="c-ja-hrate" lang="ja">${esc(c.ja_hotelRate||"")}</textarea></div>
         <div class="full"><button class="primary" type="submit">Guardar ajustes</button>${state.savedCfg?`<span class="saved-note">Guardado</span>`:""} <span class="err" id="c-err"></span></div>
       </form>
+    </div>
+    <div class="card">
+      <h2>Canción de fondo</h2>
+      <p class="muted">Empieza cuando el invitado abre el sobre y se puede pausar con el botón ♪. Súbela al repositorio en <span class="mono">audio/cancion.mp3</span>. Si no existe, la invitación no lleva música.</p>
     </div>
     <div class="card">
       <h2>Video de revelación</h2>
@@ -1017,6 +1064,7 @@ async function saveEdit(id){
 async function saveCfg(){
   const next = {
     ...state.cfg,
+    destination:$("#c-dest").value,
     ceremonyTime:$("#c-ct").value, receptionTime:$("#c-rt").value,
     venue:$("#c-venue").value.trim().slice(0,160), dressCode:$("#c-dress").value.trim().slice(0,200),
     gift:$("#c-gift").value.trim().slice(0,600), rsvpDeadline:$("#c-dl").value,
@@ -1089,7 +1137,8 @@ async function doLogout(){
 document.addEventListener("click", async e=>{
   const t = e.target.closest("[data-action]"); if(!t) return;
   const a = t.dataset.action;
-  if(a==="open") openEnvelope();
+  if(a==="open"){ if(musicWanted) startMusic(); openEnvelope(); }
+  else if(a==="music") toggleMusic();
   else if(a==="reveal") openPlayer();
   else if(a==="skip-video") finishReveal();
   else if(a==="toggle-gift"){ const b=$("#giftBox"); b.hidden=!b.hidden; t.setAttribute("aria-expanded", String(!b.hidden)); t.textContent = b.hidden ? T("Ver datos para depósito","振込先を見る") : T("Ocultar datos","閉じる"); }
@@ -1118,6 +1167,8 @@ document.addEventListener("click", async e=>{
     else { state.confirmDelete = id; renderAdmin(); }
   }
 });
+// "Agregar invitado" se queda abierto o cerrado aunque el panel se vuelva a dibujar.
+document.addEventListener("toggle", e=>{ if(e.target.id==="addCard") state.addOpen = e.target.open; }, true);
 document.addEventListener("change", e=>{
   if(e.target.name==="att") syncYesOnly();
   if(e.target.id && e.target.id.startsWith("c-att-")){ const row = e.target.closest(".person"); if(row) row.classList.toggle("off", !e.target.checked); }

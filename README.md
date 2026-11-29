@@ -42,6 +42,14 @@ Sin `config.js` lleno, la página funciona en **modo vista previa**: todo se ve,
   ffmpeg -i original.mov -vf "scale=720:-2" -c:v libx264 -crf 26 -preset slow -c:a aac -b:a 128k -movflags +faststart video/revelacion.mp4
   ```
 
+## 3b. La canción
+
+- Súbela a `audio/cancion.mp3`. Empieza cuando el invitado abre el sobre, se pausa durante el video y se puede silenciar con el botón ♪.
+- Mejor de menos de 5 MB. Para comprimirla:
+  ```bash
+  ffmpeg -i original.m4a -b:a 128k audio/cancion.mp3
+  ```
+
 ## 4. Usarla
 
 - **Panel de los novios:** `https://<tu-usuario>.github.io/<repo>/#admin`. Entras con tu correo y contraseña. Ahí agregas invitados con sus acompañantes, llenas los ajustes (horas, lugar, hotel, vestimenta, depósito, fecha límite) y ves las confirmaciones.
