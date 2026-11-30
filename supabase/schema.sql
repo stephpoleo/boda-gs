@@ -107,6 +107,8 @@ drop policy if exists "novios administran presupuesto" on public.vendors;
 create policy "novios administran presupuesto" on public.vendors
   for all to authenticated using (public.is_admin()) with check (public.is_admin());
 
+grant select, insert, update, delete on public.seating_tables, public.vendors to authenticated;
+
 drop policy if exists "todos leen ajustes" on public.config;
 create policy "todos leen ajustes" on public.config
   for select to anon, authenticated using (true);

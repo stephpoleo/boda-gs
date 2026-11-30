@@ -432,7 +432,7 @@ const state = {
   cfg:{}, guests:[], rsvps:{},
   view:"guest", code:null, guest:null, rsvp:null,
   opened:false, revealed:false, editing:false,
-  copyFor:null, confirmDelete:null, addOpen:false, vendors:[], tables:[], editVendor:null, editTable:null, confirmDelV:null, confirmDelT:null, addVOpen:false, side:"", country:"", tent:"", page:0, tab:"inv", editGuest:null, nat:"", hasVisa:false, savedCfg:false, loadErr:false
+  copyFor:null, confirmDelete:null, addOpen:false, vendors:[], tables:[], editVendor:null, editTable:null, confirmDelV:null, confirmDelT:null, addVOpen:false, addTOpen:false, side:"", country:"", tent:"", page:0, tab:"inv", editGuest:null, nat:"", hasVisa:false, savedCfg:false, loadErr:false
 };
 let subsGuest = [], countdownTimer = null, playerTimer = null;
 
@@ -1161,15 +1161,15 @@ function seatingHtml(){
       <div class="tile ok"><b>${seated}</b><small>Personas sentadas</small></div>
       <div class="tile wait"><b>${sum(unassigned)}</b><small>Personas sin mesa</small></div>
     </div>
-    <div class="card">
-      <h2>Agregar mesa</h2>
+    <details class="card add-card" id="addTCard" ${state.addTOpen?"open":""}>
+      <summary><h2>Agregar mesa</h2></summary>
       <form class="gform" id="tAddForm" novalidate>
         <div class="f"><label for="t-name">Nombre</label><input id="t-name" value="Mesa ${tables.length+1}" maxlength="40"></div>
         <div class="f"><label for="t-seats">Lugares</label><input id="t-seats" type="number" min="1" max="40" value="10"></div>
         <div class="full-row"><button class="primary" type="submit">Agregar mesa</button> <span class="err" id="t-err"></span></div>
       </form>
       <p class="muted" style="margin:10px 0 0">Cada invitación se sienta junta. Ocupa los lugares de quienes confirmaron, o de todos los invitados si aún no responde; quienes no asistirán no aparecen. Los tentativos llevan borde punteado.</p>
-    </div>
+    </details>
     ${tables.length ? `<div class="tables-grid">${tables.map(card).join("")}</div>` : ""}
     <div class="card" style="margin-top:18px"><h2>Sin mesa</h2>${unassigned.length ? unassigned.map(g=>`<span class="chip ${g.tentative?"tent":""}">${esc(g.name)} · ${seatsNeeded(g)}</span>`).join("") : `<p class="muted" style="margin:0">Todas las invitaciones tienen mesa.</p>`}</div>`;
 }
@@ -1252,7 +1252,7 @@ async function addTable(){
   const err = $("#t-err"); err.textContent = "";
   const name = $("#t-name").value.trim().slice(0,40), seats = Math.min(40, Math.max(1, Number($("#t-seats").value)||10));
   if(!name){ err.textContent = "Ponle nombre a la mesa."; return; }
-  try{ await state.store.saveTable({name, seats}); renderAdmin(); }
+  try{ await state.store.saveTable({name, seats}); state.addTOpen = true; renderAdmin(); }
   catch(e){ err.textContent = "No se pudo guardar. ¿Ya corriste el SQL de las mesas?"; }
 }
 async function saveTableEdit(id){
@@ -1429,7 +1429,7 @@ document.addEventListener("click", async e=>{
   }
 });
 // "Agregar invitado" se queda abierto o cerrado aunque el panel se vuelva a dibujar.
-document.addEventListener("toggle", e=>{ if(e.target.id==="addCard") state.addOpen = e.target.open; if(e.target.id==="addVCard") state.addVOpen = e.target.open; }, true);
+document.addEventListener("toggle", e=>{ if(e.target.id==="addCard") state.addOpen = e.target.open; if(e.target.id==="addVCard") state.addVOpen = e.target.open; if(e.target.id==="addTCard") state.addTOpen = e.target.open; }, true);
 document.addEventListener("change", e=>{
   if(e.target.name==="att") syncYesOnly();
   if(e.target.id && e.target.id.startsWith("c-att-")){ const row = e.target.closest(".person"); if(row) row.classList.toggle("off", !e.target.checked); }
