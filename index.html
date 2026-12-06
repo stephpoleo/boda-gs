@@ -288,16 +288,75 @@ footer .names{font-family:var(--display);font-style:italic;font-size:26px}
 .vendor .notes{font-size:13px;color:var(--ink-soft);white-space:pre-line;margin-top:4px}
 .pill-select{border:1px solid var(--line);border-radius:999px;background:#fff;padding:6px 10px;font-size:13px}
 .vendor.elegido .pill-select{border-color:var(--ok);color:var(--ok)}
-/* Mesas */
-.tables-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
-.table-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px}
-.round{position:relative;width:min(160px,70%);aspect-ratio:1;margin:8px auto 14px}
-.round .top{position:absolute;inset:18%;border-radius:50%;background:var(--page);border:1px solid var(--gold-light);display:grid;place-content:center;text-align:center}
-.round .top b{font-family:var(--display);font-weight:400;font-size:19px;line-height:1.1}
-.round .top small{font-family:var(--mono);font-size:12px;color:var(--ink-soft)}
-.round.over .top{border-color:var(--no)}.round.over .top small{color:var(--no)}
-.round .seat{position:absolute;width:12px;height:12px;margin:-6px;border-radius:50%;border:1px solid var(--gold);background:#fff}
-.round .seat.on{background:var(--gold)}
+/* Mesas: croquis */
+.plan-bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center;margin-bottom:10px}
+.plan-add{display:flex;flex-wrap:wrap;gap:6px}
+.plan-add .ghost{padding:6px 12px;font-size:13px}
+.plan-zoom{display:flex;align-items:center;gap:6px}
+.plan-zoom .ghost{width:34px;height:34px;padding:0;font-size:18px}
+.plan-zoom .mono{font-size:12px;min-width:42px;text-align:center}
+.plan-wrap{overflow:auto;max-height:72vh;border:1px solid var(--line);border-radius:12px;background:#FBF9F4;-webkit-overflow-scrolling:touch}
+#plan{display:block;min-width:100%;touch-action:none;user-select:none;-webkit-user-select:none}
+#plan .room{fill:#fff;stroke:var(--ink);stroke-width:0.06}
+#plan .grid line{stroke:rgba(28,38,56,.07);stroke-width:0.02}
+#plan .scale line{stroke:var(--ink);stroke-width:0.05}
+#plan .scale text{font-family:var(--mono);font-size:0.3px;fill:var(--ink-soft)}
+#plan [data-drag]{cursor:grab}
+#plan .item .top{fill:var(--paper);stroke:var(--gold);stroke-width:0.04}
+#plan .item.sel .top{stroke:var(--ink);stroke-width:0.08}
+#plan .item.over .top{stroke:var(--no);stroke-width:0.08}
+#plan .item.target .top{stroke-dasharray:0.15 0.1}
+#plan .item.drop-hover .top{fill:#F1E3C3;stroke:var(--ink);stroke-width:0.1}
+#plan .item.lifted{opacity:.75}
+#plan .seat{fill:#fff;stroke:var(--gold-light);stroke-width:0.03}
+#plan g.seat circle{fill:var(--sea);stroke:#fff;stroke-width:0.03}
+#plan g.seat.side-novio circle{fill:var(--ink)}
+#plan g.seat.side-novia circle{fill:var(--gold)}
+#plan g.seat.tent circle{stroke:var(--wait);stroke-dasharray:0.06 0.04;stroke-width:0.05}
+#plan g.seat.picked circle{stroke:var(--no);stroke-width:0.08}
+#plan g.seat text{font-family:var(--mono);font-size:0.2px;fill:#fff;text-anchor:middle;font-weight:500;pointer-events:none}
+#plan .tlbl{font-family:var(--display);font-size:0.3px;text-anchor:middle;fill:var(--ink);pointer-events:none}
+#plan .tcnt{font-family:var(--mono);font-size:0.2px;text-anchor:middle;fill:var(--ink-soft);pointer-events:none}
+#plan .item.over .tcnt{fill:var(--no)}
+#plan .decor rect{fill:#EEF3F1;stroke:var(--sea);stroke-width:0.04}
+#plan .decor.k-pista rect{fill:#F4EEDF;stroke:var(--gold)}
+#plan .decor.sel rect{stroke:var(--ink);stroke-width:0.08}
+#plan .dlbl{font-family:var(--mono);font-size:0.26px;text-anchor:middle;fill:var(--ink-soft);letter-spacing:.04px;pointer-events:none}
+.pick-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;background:#F3E6C9;color:#5B4520;border-radius:10px;padding:8px 12px;margin-bottom:10px;font-size:14px}
+.pick-bar span{flex:1 1 200px}
+.pick-bar .ghost{padding:4px 12px;font-size:13px;background:#fff}
+.drop-zone.drop-hover,.drop-zone.target{outline:2px dashed var(--gold);outline-offset:2px}
+.drop-zone.drop-hover{background:#FBF4E4}
+.fam{display:flex;flex-wrap:wrap;gap:4px;align-items:center;padding:6px 0;border-top:1px solid var(--line)}
+.fam:first-of-type{border-top:0}
+.fam-h,.pchip{display:inline-flex;align-items:center;border-radius:999px;padding:5px 11px;font-size:13px;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.fam-h{background:var(--ink);color:var(--paper);font-weight:500}
+.fam-h::after{content:"⠿";margin-left:6px;opacity:.6}
+.pchip{background:#fff;border:1px solid var(--line)}
+.pchip.side-novia::before,.pchip.side-novio::before{content:"";width:8px;height:8px;border-radius:50%;margin-right:6px;flex:none}
+.pchip.side-novia::before{background:var(--gold)}
+.pchip.side-novio::before{background:var(--ink)}
+.plan-legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-size:13px;color:var(--ink-soft)}
+.plan-legend span{display:inline-flex;align-items:center;gap:6px}
+.plan-legend .dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+.plan-legend .dot.novia{background:var(--gold)}.plan-legend .dot.novio{background:var(--ink)}
+.plan-legend .dot.tent{border:1.5px dashed var(--wait)}.plan-legend .dot.over{border:2px solid var(--no)}
+.pchip.tent{border-style:dashed}
+.fam-h.picked,.pchip.picked{outline:3px solid var(--no);outline-offset:1px}
+.fam-h.lifted,.pchip.lifted{opacity:.4}
+.drag-ghost{position:fixed;z-index:80;pointer-events:none;transform:translate(-50%,-140%);background:var(--ink);color:var(--paper);border-radius:999px;padding:6px 14px;font-size:14px;box-shadow:0 10px 24px rgba(0,0,0,.25);white-space:nowrap}
+body.plan-dragging{cursor:grabbing;user-select:none;-webkit-user-select:none}
+.plan-insp .actions{display:flex;flex-wrap:wrap;gap:8px}
+.plan-insp .drop-zone{margin-top:14px;padding:10px;border-radius:10px;background:var(--page)}
+.plan-layout{display:grid;gap:0 16px}
+@media (min-width:900px){
+  .plan-layout{grid-template-columns:minmax(0,1fr) 300px;align-items:start}
+  .plan-side{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;overscroll-behavior:contain}
+  .plan-side .gform{grid-template-columns:1fr 1fr}
+}
+.tlists{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.tl{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px}
+.tl.over{border-color:var(--no)}
 .chip{display:inline-flex;gap:4px;align-items:center;border:1px solid var(--line);border-radius:999px;padding:3px 4px 3px 10px;font-size:13px;margin:3px 2px;background:var(--paper)}
 .chip.tent{border-style:dashed}
 .chip button{border:0;background:none;color:var(--ink-soft);padding:0 6px;font-size:15px;line-height:1}
@@ -432,7 +491,7 @@ const state = {
   cfg:{}, guests:[], rsvps:{},
   view:"guest", code:null, guest:null, rsvp:null,
   opened:false, revealed:false, editing:false,
-  copyFor:null, confirmDelete:null, addOpen:false, vendors:[], tables:[], editVendor:null, editTable:null, confirmDelV:null, confirmDelT:null, addVOpen:false, addTOpen:false, side:"", country:"", tent:"", page:0, tab:"inv", editGuest:null, nat:"", hasVisa:false, savedCfg:false, loadErr:false
+  copyFor:null, confirmDelete:null, addOpen:false, vendors:[], tables:[], overrides:{}, overridesMissing:false, selItem:null, pick:null, planZoom:(typeof innerWidth!=="undefined" && innerWidth<700) ? 2 : 1, editVendor:null, editTable:null, confirmDelV:null, confirmDelT:null, addVOpen:false, addTOpen:false, side:"", country:"", tent:"", page:0, tab:"inv", editGuest:null, nat:"", hasVisa:false, savedCfg:false, loadErr:false
 };
 let subsGuest = [], countdownTimer = null, playerTimer = null;
 
@@ -457,9 +516,11 @@ const reduced = () => window.matchMedia && matchMedia("(prefers-reduced-motion: 
 
 /* ---------- Almacenamiento: base de datos del artifact o modo vista previa ---------- */
 function makeSupabaseStore(sb){
-  const L = {cfg:new Set(), guests:new Set(), rsvps:new Set(), vendors:new Set(), tables:new Set(), inv:new Map()};
+  const L = {cfg:new Set(), guests:new Set(), rsvps:new Set(), vendors:new Set(), tables:new Set(), overrides:new Set(), inv:new Map()};
   const toVendor = r => ({id:r.id, category:r.category, name:r.name, price:Number(r.price)||0, perPerson:!!r.per_person, status:r.status||"opcion", contact:r.contact||"", notes:r.notes||"", createdAt:Date.parse(r.created_at)||0});
-  const toTable = r => ({id:r.id, name:r.name, seats:r.seats, createdAt:Date.parse(r.created_at)||0});
+  const num = v => v === null || v === undefined || v === "" ? null : Number(v);
+  const toTable = r => ({id:r.id, name:r.name, seats:r.seats, kind:r.kind||"mesa", shape:r.shape||"redonda", x:num(r.x), y:num(r.y), rot:Number(r.rot)||0, w:num(r.w), h:num(r.h), createdAt:Date.parse(r.created_at)||0});
+  async function loadOverrides(){ const {data, error} = await sb.from("seat_overrides").select("person_id,guest_id,table_id"); if(error) throw error; const o = {}; (data||[]).forEach(r=>o[r.person_id]=r.table_id||null); L.overrides.forEach(f=>f(o)); }
   async function loadVendors(){ const {data, error} = await sb.from("vendors").select("*"); if(error) throw error; const v = (data||[]).map(toVendor); L.vendors.forEach(f=>f(v)); }
   async function loadTables(){ const {data, error} = await sb.from("seating_tables").select("*"); if(error) throw error; const t = (data||[]).map(toTable); L.tables.forEach(f=>f(t)); }
   const toGuest = r => ({id:r.id, name:r.name, companions:r.companions, companionNames:r.companion_names||"", origin:r.origin||"CASA", side:r.side||"", tentative:!!r.tentative, travelHelp:Number(r.travel_help)||0, tableId:r.table_id||null, phone:r.phone||"", createdAt:Date.parse(r.created_at)||0});
@@ -519,9 +580,18 @@ function makeSupabaseStore(sb){
       const {error} = await sb.from("vendors").upsert(row); if(error) throw error; await loadVendors();
     },
     deleteVendor:async id=>{ const {error} = await sb.from("vendors").delete().eq("id", id); if(error) throw error; await loadVendors(); },
-    saveTable:async t=>{ const row = {name:t.name, seats:t.seats}; if(t.id) row.id = t.id; const {error} = await sb.from("seating_tables").upsert(row); if(error) throw error; await loadTables(); },
-    deleteTable:async id=>{ const {error} = await sb.from("seating_tables").delete().eq("id", id); if(error) throw error; await Promise.all([loadTables(), loadGuests()]); },
-    refresh:()=>Promise.all([loadGuests(), loadRsvps(), loadCfg(), loadVendors(), loadTables()])
+    saveTable:async t=>{
+      const row = {name:t.name, seats:t.seats};
+      if(t.id) row.id = t.id;
+      if(t.kind !== undefined){ Object.assign(row, {kind:t.kind||"mesa", shape:t.shape||"redonda", x:t.x, y:t.y, rot:t.rot||0, w:t.w ?? null, h:t.h ?? null}); }
+      const {error} = await sb.from("seating_tables").upsert(row); if(error) throw error; await loadTables();
+    },
+    deleteTable:async id=>{ const {error} = await sb.from("seating_tables").delete().eq("id", id); if(error) throw error; await Promise.all([loadTables(), loadGuests(), loadOverrides().catch(()=>{})]); },
+    subOverrides:(cb,er)=>add(L.overrides, cb, loadOverrides, er),
+    setOverride:async (pid, gid, tableId)=>{ const {error} = await sb.from("seat_overrides").upsert({person_id:pid, guest_id:gid, table_id:tableId||null, updated_at:new Date().toISOString()}); if(error) throw error; await loadOverrides(); },
+    clearOverride:async pid=>{ const {error} = await sb.from("seat_overrides").delete().eq("person_id", pid); if(error) throw error; await loadOverrides(); },
+    clearGuestOverrides:async gid=>{ const {error} = await sb.from("seat_overrides").delete().eq("guest_id", gid); if(error) throw error; await loadOverrides(); },
+    refresh:()=>Promise.all([loadGuests(), loadRsvps(), loadCfg(), loadVendors(), loadTables(), loadOverrides().catch(()=>{})])
   };
 }
 function makeDemoStore(){
@@ -539,7 +609,13 @@ function makeDemoStore(){
       v2:{category:"Banquete", name:"Sabor Dominicano (ejemplo)", price:70, perPerson:true, status:"opcion", contact:"", notes:"", createdAt:now-2},
       v3:{category:"Fotografía", name:"Foto Playa (ejemplo)", price:2400, perPerson:false, status:"opcion", contact:"", notes:"8 horas", createdAt:now-1}
     },
-    tables:{ m1:{name:"Mesa 1", seats:10, createdAt:now-2}, m2:{name:"Mesa 2", seats:8, createdAt:now-1} },
+    tables:{
+      m1:{name:"Mesa 1", seats:10, kind:"mesa", shape:"redonda", x:5, y:6, rot:0, createdAt:now-4},
+      m2:{name:"Mesa 2", seats:8, kind:"mesa", shape:"redonda", x:9, y:6, rot:0, createdAt:now-3},
+      mn:{name:"Novios", seats:2, kind:"mesa", shape:"novios", x:10, y:2, rot:0, createdAt:now-2},
+      pi:{name:"Pista de baile", seats:0, kind:"pista", shape:"rect", x:14, y:9, rot:0, w:5, h:5, createdAt:now-1}
+    },
+    overrides:{},
     rsvps:{ ejm2al:{attending:true, count:2, names:"Luis Pérez", diet:"", message:"¡Ahí estaremos!", updatedAt:now} }
   };
   const subs = new Set();
@@ -560,7 +636,11 @@ function makeDemoStore(){
     saveVendor:async v=>{const id=v.id||genCode(); d.vendors[id]={createdAt:Date.now(), ...v, id}; emit();},
     deleteVendor:async id=>{delete d.vendors[id]; emit();},
     saveTable:async t=>{const id=t.id||genCode(); d.tables[id]={createdAt:Date.now(), ...t, id}; emit();},
-    deleteTable:async id=>{delete d.tables[id]; Object.values(d.guests).forEach(g=>{ if(g.tableId===id) g.tableId=null; }); emit();}
+    deleteTable:async id=>{delete d.tables[id]; Object.values(d.guests).forEach(g=>{ if(g.tableId===id) g.tableId=null; }); Object.keys(d.overrides).forEach(k=>{ if(d.overrides[k]===id) d.overrides[k]=null; }); emit();},
+    subOverrides:cb=>on(()=>cb({...d.overrides})),
+    setOverride:async (pid, gid, tableId)=>{ d.overrides[pid] = tableId||null; emit(); },
+    clearOverride:async pid=>{ delete d.overrides[pid]; emit(); },
+    clearGuestOverrides:async gid=>{ Object.keys(d.overrides).forEach(k=>{ if(k.split(":")[0]===gid) delete d.overrides[k]; }); emit(); }
   };
 }
 
@@ -1130,48 +1210,391 @@ function renderAdmin(){
     </div>
     </section>`;
 }
-/* ---------- Mesas (acomodo por invitación) ---------- */
+/* ---------- Mesas: croquis y acomodo persona por persona ---------- */
 const tableName = g => (state.tables.find(t=>t.id===g.tableId)||{}).name || "";
 // Lugares que ocupa una invitación: los que confirmaron, o los invitados si aún no responden; 0 si no asistirá.
 const seatsNeeded = g => { const r = state.rsvps[g.id]; return r && r.attending===false ? 0 : (r && r.attending && r.count!=null ? Number(r.count) : seatsOf(g)); };
+const PLAN_KINDS = {
+  redonda:{label:"Mesa redonda", table:true, shape:"redonda", seats:10},
+  rect:{label:"Mesa rectangular", table:true, shape:"rect", seats:10},
+  novios:{label:"Mesa de novios", table:true, shape:"novios", seats:2},
+  pista:{label:"Pista de baile", w:6, h:6},
+  barra:{label:"Barra", w:4, h:1},
+  dj:{label:"DJ / música", w:2.5, h:1.5},
+  pastel:{label:"Pastel", w:1.2, h:1.2},
+  entrada:{label:"Entrada", w:2.4, h:0.5}
+};
+const isTable = t => !t.kind || t.kind === "mesa";
+const roomSize = () => { const r = state.cfg.room || {}; return {w: Math.min(80, Math.max(6, Number(r.w)||20)), h: Math.min(80, Math.max(6, Number(r.h)||14))}; };
+const round2 = v => Math.round(v*100)/100;
+const snap = v => Math.round(v*4)/4;   // cuadrícula de 25 cm
+function newId(){
+  try{ if(crypto && crypto.randomUUID) return crypto.randomUUID(); }catch(e){}
+  return "10000000-1000-4000-8000-100000000000".replace(/[018]/g, c => (+c ^ Math.random()*16 >> +c/4).toString(16));
+}
+function tableGeom(t){
+  const n = Math.max(0, Number(t.seats)||0);
+  if(t.shape === "rect" || t.shape === "novios"){
+    const one = t.shape === "novios";
+    const per = one ? n : Math.ceil(n/2);
+    const L = Math.max(1.2, per*0.65), W = one ? 0.8 : 0.9, off = W/2 + 0.32;
+    const seats = [];
+    for(let i=0;i<n;i++){
+      if(one) seats.push({x:(i-(per-1)/2)*0.65, y:off});
+      else if(i < per) seats.push({x:(i-(per-1)/2)*0.65, y:-off});
+      else { const k = i-per, m = n-per; seats.push({x:(k-(m-1)/2)*0.65, y:off}); }
+    }
+    return {rect:true, w:L, h:W, seats};
+  }
+  const r = 0.45 + n*0.045, R = r + 0.32;
+  return {rect:false, r, w:2*r, h:2*r, seats:Array.from({length:n}, (_,i)=>{ const a = 2*Math.PI*i/Math.max(1,n) - Math.PI/2; return {x:R*Math.cos(a), y:R*Math.sin(a)}; })};
+}
+function itemSize(t){
+  if(isTable(t)){ const G = tableGeom(t); return {w:G.w + 0.9, h:G.h + 0.9}; }
+  const k = PLAN_KINDS[t.kind] || {w:2, h:1};
+  return {w: Number(t.w)||k.w, h: Number(t.h)||k.h};
+}
+// Mesas sin posición: se acomodan en filas hasta que las muevas.
+function planPositions(){
+  const room = roomSize(), pos = {};
+  let cx = 2, cy = 2;
+  [...state.tables].sort((a,b)=>(a.createdAt||0)-(b.createdAt||0)).forEach(t=>{
+    if(t.x != null && t.y != null){ pos[t.id] = {x:t.x, y:t.y}; return; }
+    const sz = itemSize(t);
+    if(cx + sz.w/2 > room.w){ cx = 2; cy += 3.4; }
+    pos[t.id] = {x:Math.min(room.w-0.5, cx), y:Math.min(room.h-0.5, cy)};
+    cx += Math.max(3.2, sz.w + 0.6);
+  });
+  return pos;
+}
+function initials(name){
+  const w = String(name||"").replace(/\(.*?\)/g,"").split(/\s+/).filter(x=>x && !/^(de|del|la|las|los|y|e)$/i.test(x));
+  return ((w[0]||"?")[0] + (w[1] ? w[1][0] : "")).toUpperCase();
+}
+function seatingPeople(){
+  const out = [];
+  const valid = id => id && state.tables.some(t=>t.id===id && isTable(t));
+  state.guests.forEach(g=>{
+    const r = state.rsvps[g.id];
+    if(r && r.attending === false) return;
+    const comp = seatsOf(g) - 1, preset = compNames(g);
+    out.push({pid:g.id+":0", g, name:g.name, main:true});
+    for(let i=0;i<comp;i++){
+      const rc = r && Array.isArray(r.companions) ? r.companions[i] : null;
+      if(r && r.attending && rc && rc.attending === false) continue;
+      out.push({pid:`${g.id}:${i+1}`, g, name:(rc && rc.name) || preset[i] || `Acompañante de ${g.name}`, main:false});
+    }
+  });
+  out.forEach(p=>{
+    const o = state.overrides[p.pid];
+    const tid = o !== undefined ? o : p.g.tableId;
+    p.tableId = valid(tid) ? tid : null;
+  });
+  return out;
+}
+function personChip(p, opts={}){
+  const picked = state.pick && state.pick.kind==="person" && state.pick.id===p.pid;
+  return `<span class="pchip ${p.g.tentative?"tent":""} ${picked?"picked":""} side-${esc(p.g.side||"x")}" data-drag="person" data-id="${esc(p.pid)}" title="${esc(p.name)}">${esc(p.name)}</span>`;
+}
+function familyBlock(g, members){
+  const picked = state.pick && state.pick.kind==="group" && state.pick.id===g.id;
+  return `<div class="fam">
+    <span class="fam-h ${picked?"picked":""}" data-drag="group" data-id="${esc(g.id)}" title="Mover a toda la invitación">${esc(g.name)} · ${members.length}</span>
+    ${members.length > 1 || !members[0].main ? members.map(p=>personChip(p)).join("") : ""}
+  </div>`;
+}
+function groupByGuest(list){
+  const m = new Map();
+  list.forEach(p=>{ if(!m.has(p.g.id)) m.set(p.g.id, {g:p.g, members:[]}); m.get(p.g.id).members.push(p); });
+  return [...m.values()].sort((a,b)=>a.g.name.localeCompare(b.g.name,"es"));
+}
+function planSvg(ppl){
+  const room = roomSize(), pos = planPositions();
+  const byTable = {};
+  ppl.forEach(p=>{ if(p.tableId) (byTable[p.tableId] = byTable[p.tableId] || []).push(p); });
+  let grid = "";
+  for(let x=1;x<room.w;x++) grid += `<line x1="${x}" y1="0" x2="${x}" y2="${room.h}"/>`;
+  for(let y=1;y<room.h;y++) grid += `<line x1="0" y1="${y}" x2="${room.w}" y2="${y}"/>`;
+  const items = [...state.tables].sort((a,b)=>(isTable(a)?1:0)-(isTable(b)?1:0)).map(t=>{
+    const p = pos[t.id], sel = state.selItem===t.id, rot = Number(t.rot)||0;
+    if(!isTable(t)){
+      const sz = itemSize(t);
+      return `<g class="item decor k-${esc(t.kind)} ${sel?"sel":""}" data-drag="table" data-id="${t.id}" transform="translate(${p.x} ${p.y})">
+        <g transform="rotate(${rot})"><rect x="${-sz.w/2}" y="${-sz.h/2}" width="${sz.w}" height="${sz.h}" rx="0.12"/></g>
+        <text class="dlbl" y="0.1">${esc(t.name)}</text></g>`;
+    }
+    const G = tableGeom(t), here = byTable[t.id] || [], over = here.length > t.seats;
+    const shape = G.rect ? `<rect class="top" x="${-G.w/2}" y="${-G.h/2}" width="${G.w}" height="${G.h}" rx="0.08"/>` : `<circle class="top" r="${G.r}"/>`;
+    const seats = G.seats.map((s,i)=>{
+      const q = here[i];
+      if(!q) return `<circle class="seat" cx="${round2(s.x)}" cy="${round2(s.y)}" r="0.2"/>`;
+      const picked = state.pick && state.pick.kind==="person" && state.pick.id===q.pid;
+      return `<g class="seat on side-${esc(q.g.side||"x")} ${q.g.tentative?"tent":""} ${picked?"picked":""}" data-drag="person" data-id="${esc(q.pid)}" transform="translate(${round2(s.x)} ${round2(s.y)})"><title>${esc(q.name)}</title><circle r="0.24"/><text transform="rotate(${-rot})" y="0.075">${esc(initials(q.name))}</text></g>`;
+    }).join("");
+    const lbl = -0.04, lrot = G.rect && rot % 180 === 90 ? rot : 0;
+    return `<g class="item table ${sel?"sel":""} ${over?"over":""} ${state.pick?"target":""}" data-drag="table" data-id="${t.id}" data-drop="t:${t.id}" transform="translate(${p.x} ${p.y})">
+      <g transform="rotate(${rot})">${shape}${seats}</g>
+      <g transform="rotate(${lrot})"><text class="tlbl" y="${lbl}">${esc(t.name)}</text>
+      <text class="tcnt" y="${lbl+0.3}">${here.length}/${t.seats}${over?` · +${here.length - t.seats}`:""}</text></g>
+    </g>`;
+  }).join("");
+  const z = state.planZoom;
+  return `<svg id="plan" viewBox="-0.6 -0.6 ${room.w+1.2} ${room.h+1.6}" style="width:${z*100}%" role="img" aria-label="Croquis del salón de ${room.w} por ${room.h} metros">
+    <rect class="room" x="0" y="0" width="${room.w}" height="${room.h}"/>
+    <g class="grid">${grid}</g>
+    ${items}
+    <g class="scale" transform="translate(0 ${room.h+0.55})"><line x1="0" y1="0" x2="1" y2="0"/><text x="1.15" y="0.1">1 m</text></g>
+  </svg>`;
+}
 function seatingHtml(){
-  const tables = [...state.tables].sort((a,b)=>(a.createdAt||0)-(b.createdAt||0));
-  const active = state.guests.filter(g=>seatsNeeded(g)>0);
-  const unassigned = active.filter(g=>!tables.some(t=>t.id===g.tableId)).sort((a,b)=>a.name.localeCompare(b.name,"es"));
-  const sum = list => list.reduce((s,g)=>s+seatsNeeded(g),0);
-  const capacity = tables.reduce((s,t)=>s+t.seats,0), seated = sum(active) - sum(unassigned);
-  const card = t => {
-    const here = active.filter(g=>g.tableId===t.id), used = sum(here);
-    if(state.editTable === t.id) return `<div class="table-card"><form id="tEditForm" class="gform" data-id="${t.id}" novalidate>
-        <div class="f f-name"><label for="te-name">Nombre</label><input id="te-name" value="${esc(t.name)}" maxlength="40"></div>
-        <div class="f"><label for="te-seats">Lugares</label><input id="te-seats" type="number" min="1" max="40" value="${t.seats}"></div>
-        <div class="full-row"><button class="primary" type="submit">Guardar</button> <button type="button" class="ghost" data-action="cancel-table">Cancelar</button></div></form></div>`;
-    const dots = Array.from({length:t.seats}, (_,i)=>{ const a = 2*Math.PI*i/t.seats - Math.PI/2; return `<span class="seat ${i<used?"on":""}" style="left:${(50+47*Math.cos(a)).toFixed(1)}%;top:${(50+47*Math.sin(a)).toFixed(1)}%"></span>`; }).join("");
-    return `<div class="table-card">
-      <div class="round ${used>t.seats?"over":""}">${dots}<div class="top"><b>${esc(t.name)}</b><small>${used}/${t.seats}</small></div></div>
-      <div>${here.map(g=>`<span class="chip ${g.tentative?"tent":""}">${esc(g.name)}${seatsNeeded(g)>1?` (${seatsNeeded(g)})`:""}<button type="button" data-action="unseat" data-id="${g.id}" aria-label="Quitar a ${esc(g.name)} de la mesa">×</button></span>`).join("") || `<p class="muted" style="margin:0">Mesa vacía.</p>`}</div>
-      ${unassigned.length ? `<div class="f" style="margin-top:10px"><select data-seat-table="${t.id}" aria-label="Sentar una invitación en ${esc(t.name)}"><option value="">Sentar invitación…</option>${unassigned.map(g=>`<option value="${g.id}">${esc(g.name)} · ${seatsNeeded(g)} ${plural(seatsNeeded(g),"persona","personas")}${g.tentative?" · tentativo":""}</option>`).join("")}</select></div>` : ""}
-      <div class="actions" style="margin-top:10px"><button class="ghost" data-action="edit-table" data-id="${t.id}">Editar</button><button class="ghost danger" data-action="delete-table" data-id="${t.id}">${state.confirmDelT===t.id?"¿Eliminar? Toca otra vez":"Eliminar"}</button></div>
+  const ppl = seatingPeople();
+  const tablesOnly = state.tables.filter(isTable);
+  const capacity = tablesOnly.reduce((s,t)=>s+(Number(t.seats)||0),0);
+  const seated = ppl.filter(p=>p.tableId), free = ppl.filter(p=>!p.tableId);
+  const room = roomSize();
+  const sel = state.tables.find(t=>t.id===state.selItem);
+  const pickName = state.pick ? (state.pick.kind==="group" ? (state.guests.find(g=>g.id===state.pick.id)||{}).name : (ppl.find(p=>p.pid===state.pick.id)||{}).name) : "";
+  let inspector = "";
+  if(sel){
+    const here = ppl.filter(p=>p.tableId===sel.id);
+    inspector = `<div class="card plan-insp">
+      <form id="planEdit" class="gform" data-id="${sel.id}" novalidate>
+        <div class="f f-name"><label for="pe-name">Nombre</label><input id="pe-name" value="${esc(sel.name)}" maxlength="40"></div>
+        ${isTable(sel) ? `
+          <div class="f"><label for="pe-seats">Lugares</label><input id="pe-seats" type="number" min="1" max="40" value="${sel.seats}"></div>
+          <div class="f"><label for="pe-shape">Forma</label><select id="pe-shape">${[["redonda","Redonda"],["rect","Rectangular"],["novios","Novios (un solo lado)"]].map(([k,l])=>`<option value="${k}" ${sel.shape===k?"selected":""}>${l}</option>`).join("")}</select></div>`
+        : `
+          <div class="f"><label for="pe-w">Ancho (m)</label><input id="pe-w" type="number" min="0.5" max="40" step="0.25" value="${itemSize(sel).w}"></div>
+          <div class="f"><label for="pe-h">Largo (m)</label><input id="pe-h" type="number" min="0.5" max="40" step="0.25" value="${itemSize(sel).h}"></div>`}
+        <div class="full-row actions"><button class="primary" type="submit">Guardar</button><button type="button" class="ghost" data-action="plan-rotate">Girar 90°</button><button type="button" class="ghost danger" data-action="delete-table" data-id="${sel.id}">${state.confirmDelT===sel.id?"¿Eliminar? Toca otra vez":"Eliminar"}</button><button type="button" class="ghost" data-action="plan-close">Cerrar</button></div>
+      </form>
+      ${isTable(sel) ? `<div class="drop-zone" data-drop="t:${sel.id}"><p class="muted" style="margin:0 0 6px">${here.length} de ${sel.seats} ${plural(sel.seats,"lugar","lugares")}${here.length>sel.seats?` · <b class="err">sobran ${here.length-sel.seats}</b>`:""}. Arrastra a alguien fuera para moverlo.</p>${groupByGuest(here).map(x=>familyBlock(x.g, x.members)).join("") || `<p class="muted" style="margin:0">Mesa vacía. Arrastra personas aquí.</p>`}</div>` : ""}
     </div>`;
-  };
+  }
+  const lists = tablesOnly.slice().sort((a,b)=>a.name.localeCompare(b.name,"es",{numeric:true})).map(t=>{
+    const here = ppl.filter(p=>p.tableId===t.id);
+    return `<div class="tl ${here.length>t.seats?"over":""}"><b>${esc(t.name)}</b> <span class="muted">${here.length}/${t.seats}</span><div>${here.map(p=>esc(p.name)).join(" · ") || `<span class="muted">Vacía</span>`}</div></div>`;
+  }).join("");
   return `
     <div class="tiles">
-      <div class="tile"><b>${tables.length}</b><small>Mesas</small></div>
+      <div class="tile"><b>${tablesOnly.length}</b><small>Mesas</small></div>
       <div class="tile"><b>${capacity}</b><small>Lugares</small></div>
-      <div class="tile ok"><b>${seated}</b><small>Personas sentadas</small></div>
-      <div class="tile wait"><b>${sum(unassigned)}</b><small>Personas sin mesa</small></div>
+      <div class="tile ok"><b>${seated.length}</b><small>Personas sentadas</small></div>
+      <div class="tile wait"><b>${free.length}</b><small>Personas sin mesa</small></div>
     </div>
-    <details class="card add-card" id="addTCard" ${state.addTOpen?"open":""}>
-      <summary><h2>Agregar mesa</h2></summary>
-      <form class="gform" id="tAddForm" novalidate>
-        <div class="f"><label for="t-name">Nombre</label><input id="t-name" value="Mesa ${tables.length+1}" maxlength="40"></div>
-        <div class="f"><label for="t-seats">Lugares</label><input id="t-seats" type="number" min="1" max="40" value="10"></div>
-        <div class="full-row"><button class="primary" type="submit">Agregar mesa</button> <span class="err" id="t-err"></span></div>
+    ${state.overridesMissing && state.sb ? `<div class="banner" style="margin:0 0 14px">Para mover personas sueltas y guardar el croquis, corre <span class="mono">supabase/croquis.sql</span> en Supabase.</div>` : ""}
+    <div class="plan-layout"><div class="plan-main">
+    <div class="card">
+      <div class="plan-bar">
+        <div class="plan-add">${Object.entries(PLAN_KINDS).map(([k,v])=>`<button type="button" class="ghost" data-action="plan-add" data-kind="${k}">+ ${v.label}</button>`).join("")}</div>
+        <div class="plan-zoom" role="group" aria-label="Zoom del croquis"><button type="button" class="ghost" data-action="plan-zoom" data-dir="-1" aria-label="Alejar">−</button><span class="mono">${Math.round(state.planZoom*100)}%</span><button type="button" class="ghost" data-action="plan-zoom" data-dir="1" aria-label="Acercar">+</button></div>
+      </div>
+      ${state.pick ? `<div class="pick-bar"><span>Toca una mesa para sentar a <b>${esc(pickName||"")}</b>${state.pick.kind==="group"?" y su invitación":""}, o “Sin mesa” para quitarle la mesa.</span><button type="button" class="ghost" data-action="plan-unpick">Cancelar</button></div>` : ""}
+      <div class="plan-wrap" id="planWrap">${planSvg(ppl)}</div>
+      <div class="plan-legend"><span><i class="dot novia"></i>De Stephanie</span><span><i class="dot novio"></i>De Gerardo</span><span><i class="dot tent"></i>Tentativo</span><span><i class="dot over"></i>Mesa con más gente que lugares</span></div>
+      <p class="muted" style="margin:10px 0 0">Arrastra mesas y personas. Las iniciales en cada silla son las personas sentadas; arrastra una a otra mesa para cambiarla. En el celular también puedes tocar a una persona y luego la mesa.</p>
+    </div>
+    </div><aside class="plan-side">
+    ${inspector}
+    <div class="card drop-zone ${state.pick?"target":""}" data-drop="none">
+      <h2>Sin mesa <span class="muted" style="font-size:16px">· ${free.length}</span></h2>
+      ${free.length ? `<p class="muted" style="margin:0 0 8px">Arrastra el nombre de la invitación para mover a todos juntos, o a una persona sola.</p>${groupByGuest(free).map(x=>familyBlock(x.g, x.members)).join("")}` : `<p class="muted" style="margin:0">Todas las personas tienen mesa.</p>`}
+    </div>
+    </aside></div>
+    <details class="card">
+      <summary><h2>Tamaño del salón y lista por mesa</h2></summary>
+      <form id="roomForm" class="gform" novalidate style="margin-bottom:14px">
+        <div class="f"><label for="rm-w">Ancho (m)</label><input id="rm-w" type="number" min="6" max="80" step="0.5" value="${room.w}"></div>
+        <div class="f"><label for="rm-h">Largo (m)</label><input id="rm-h" type="number" min="6" max="80" step="0.5" value="${room.h}"></div>
+        <div class="full-row"><button class="primary" type="submit">Guardar tamaño</button> <button type="button" class="ghost" data-action="plan-csv" ${tablesOnly.length?"":"disabled"}>Descargar lista por mesa (CSV)</button></div>
       </form>
-      <p class="muted" style="margin:10px 0 0">Cada invitación se sienta junta. Ocupa los lugares de quienes confirmaron, o de todos los invitados si aún no responde; quienes no asistirán no aparecen. Los tentativos llevan borde punteado.</p>
-    </details>
-    ${tables.length ? `<div class="tables-grid">${tables.map(card).join("")}</div>` : ""}
-    <div class="card" style="margin-top:18px"><h2>Sin mesa</h2>${unassigned.length ? unassigned.map(g=>`<span class="chip ${g.tentative?"tent":""}">${esc(g.name)} · ${seatsNeeded(g)}</span>`).join("") : `<p class="muted" style="margin:0">Todas las invitaciones tienen mesa.</p>`}</div>`;
+      <div class="tlists">${lists || `<p class="muted" style="margin:0">Todavía no hay mesas.</p>`}</div>
+    </details>`;
+}
+
+/* Acciones del croquis */
+async function planSave(t){
+  state.tables = state.tables.map(x=>x.id===t.id ? {...x, ...t} : x);
+  try{ await state.store.saveTable(t); }
+  catch(e){ planError("No se pudo guardar el croquis. ¿Ya corriste supabase/croquis.sql?"); }
+}
+function planError(msg){ state.planErr = msg; renderAdmin(); const b = $("#banner"); if(b){ b.textContent = msg; setTimeout(()=>{ if(b.textContent===msg) b.textContent=""; }, 6000); } }
+function fullTable(t){ const pos = planPositions()[t.id] || {x:2, y:2}; return {kind:"mesa", shape:"redonda", rot:0, w:null, h:null, ...t, x:t.x ?? pos.x, y:t.y ?? pos.y}; }
+function freeSpot(size){
+  const room = roomSize(), pos = planPositions();
+  const boxes = state.tables.map(t=>{ const p = pos[t.id], z = itemSize(t); return {x:p.x, y:p.y, w:z.w, h:z.h}; });
+  const fits = (x,y) => boxes.every(b => Math.abs(b.x-x) >= (b.w+size.w)/2 + 0.2 || Math.abs(b.y-y) >= (b.h+size.h)/2 + 0.2);
+  for(let y = size.h/2 + 0.5; y <= room.h - size.h/2; y += 0.5)
+    for(let x = size.w/2 + 0.5; x <= room.w - size.w/2; x += 0.5)
+      if(fits(x,y)) return {x:snap(x), y:snap(y)};
+  return {x:snap(room.w/2), y:snap(room.h/2)};
+}
+async function planAdd(kind){
+  const k = PLAN_KINDS[kind]; if(!k) return;
+  const room = roomSize();
+  const n = Math.max(0, ...state.tables.map(t=>{ const m = /^Mesa\s+(\d+)$/i.exec(t.name||""); return m ? Number(m[1]) : 0; }));
+  const t = k.table
+    ? {id:newId(), name: kind==="novios" ? "Novios" : `Mesa ${n+1}`, seats:k.seats, kind:"mesa", shape:k.shape, rot:0, w:null, h:null}
+    : {id:newId(), name:k.label, seats:0, kind, shape:"rect", rot:0, w:k.w, h:k.h};
+  Object.assign(t, freeSpot(itemSize(t)));
+  state.tables = [...state.tables, {...t, createdAt:Date.now()}];
+  state.selItem = t.id; renderAdmin();
+  try{ await state.store.saveTable(t); }catch(e){ planError("No se pudo agregar. ¿Ya corriste supabase/croquis.sql?"); }
+}
+async function planEditSave(id){
+  const t = state.tables.find(x=>x.id===id); if(!t) return;
+  const name = ($("#pe-name").value.trim() || t.name).slice(0,40);
+  const next = {...fullTable(t), name};
+  if(isTable(t)){ next.seats = Math.min(40, Math.max(1, Number($("#pe-seats").value)||t.seats)); next.shape = $("#pe-shape").value; }
+  else { next.w = Math.min(40, Math.max(0.5, Number($("#pe-w").value)||itemSize(t).w)); next.h = Math.min(40, Math.max(0.5, Number($("#pe-h").value)||itemSize(t).h)); }
+  if(document.activeElement) document.activeElement.blur();
+  await planSave(next); renderAdmin();
+}
+async function assignPerson(pid, tableId){
+  const gid = pid.split(":")[0], g = state.guests.find(x=>x.id===gid); if(!g) return;
+  tableId = tableId || null;
+  const base = g.tableId && state.tables.some(t=>t.id===g.tableId) ? g.tableId : null;
+  const prev = state.overrides;
+  const next = {...prev};
+  if(tableId === base) delete next[pid]; else next[pid] = tableId;
+  state.overrides = next; renderAdmin();
+  try{ if(tableId === base){ if(pid in prev) await state.store.clearOverride(pid); } else await state.store.setOverride(pid, gid, tableId); }
+  catch(e){ state.overrides = prev; planError("No se pudo mover a la persona. ¿Ya corriste supabase/croquis.sql?"); }
+}
+async function assignGroup(gid, tableId){
+  const g = state.guests.find(x=>x.id===gid); if(!g) return;
+  const prevO = state.overrides, prevG = state.guests;
+  const next = {...prevO}; Object.keys(next).forEach(k=>{ if(k.split(":")[0]===gid) delete next[k]; });
+  state.overrides = next; state.guests = state.guests.map(x=>x.id===gid ? {...x, tableId:tableId||null} : x); renderAdmin();
+  try{
+    if(Object.keys(prevO).some(k=>k.split(":")[0]===gid)) await state.store.clearGuestOverrides(gid);
+    await state.store.saveGuest({...g, tableId:tableId||null});
+  }catch(e){ state.overrides = prevO; state.guests = prevG; planError("No se pudo mover la invitación."); }
+}
+function dropTo(kind, id, target){
+  if(!target) return;
+  const tableId = target === "none" ? null : target.slice(2);
+  if(kind === "group") assignGroup(id, tableId); else assignPerson(id, tableId);
+}
+function downloadSeatingCsv(){
+  const ppl = seatingPeople();
+  const rows = [["Mesa","Persona","Invitación","De parte de","Estado"]];
+  const tables = state.tables.filter(isTable).sort((a,b)=>a.name.localeCompare(b.name,"es",{numeric:true}));
+  const st = g => { const r = state.rsvps[g.id]; return !r ? "Pendiente" : r.attending ? "Confirmado" : "No asistirá"; };
+  [...tables.map(t=>({t, list:ppl.filter(p=>p.tableId===t.id)})), {t:{name:"Sin mesa"}, list:ppl.filter(p=>!p.tableId)}]
+    .forEach(({t,list})=>list.forEach(p=>rows.push([t.name, p.name, p.g.name, SIDES[p.g.side]||"", st(p.g)])));
+  const cell = v => { const x = String(v ?? ""); return /[",\n;]/.test(x) ? '"' + x.replace(/"/g,'""') + '"' : x; };
+  const url = URL.createObjectURL(new Blob(["﻿" + rows.map(r=>r.map(cell).join(",")).join("\r\n")], {type:"text/csv;charset=utf-8"}));
+  const a = document.createElement("a"); a.href = url; a.download = `mesas-boda-${new Date().toISOString().slice(0,10)}.csv`;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url), 2000);
+}
+
+/* Arrastrar con mouse o dedo (pointer events) */
+let planDrag = null;
+function svgPoint(e){ const svg = $("#plan"); if(!svg) return {x:0, y:0}; const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; return pt.matrixTransform(svg.getScreenCTM().inverse()); }
+function dropTargetAt(e){ const el = document.elementFromPoint(e.clientX, e.clientY); const d = el && el.closest && el.closest("[data-drop]"); return d ? d : null; }
+function dragLabel(kind, id){
+  if(kind === "group") return (state.guests.find(g=>g.id===id)||{}).name || "";
+  const p = seatingPeople().find(x=>x.pid===id); return p ? p.name : "";
+}
+document.addEventListener("pointerdown", e=>{
+  if(state.view !== "admin" || (e.pointerType === "mouse" && e.button !== 0)) return;
+  const el = e.target.closest && e.target.closest("[data-drag]");
+  const wrap = e.target.closest && e.target.closest("#planWrap");
+  if(!el){
+    // Con una persona "levantada", tocar la zona Sin mesa le quita la mesa.
+    const zone = state.pick && !e.target.closest("[data-action],input,select,textarea,button") && e.target.closest("[data-drop]");
+    if(zone && !zone.closest("#plan")){ planDrag = {kind:"droptap", zone, x0:e.clientX, y0:e.clientY, moved:false}; return; }
+    if(wrap && e.target.closest("#plan")) planDrag = {kind:"pan", wrap, x0:e.clientX, y0:e.clientY, sl:wrap.scrollLeft, st:wrap.scrollTop, moved:false};
+    return;
+  }
+  planDrag = {el, kind:el.dataset.drag, id:el.dataset.id, x0:e.clientX, y0:e.clientY, moved:false};
+  if(planDrag.kind === "table"){
+    const t = state.tables.find(x=>x.id===planDrag.id); if(!t){ planDrag = null; return; }
+    const pos = planPositions()[t.id], p = svgPoint(e);
+    planDrag.off = {x:p.x-pos.x, y:p.y-pos.y}; planDrag.pos = {...pos};
+  }
+});
+document.addEventListener("pointermove", e=>{
+  const d = planDrag; if(!d) return;
+  if(!d.moved){
+    if(Math.hypot(e.clientX-d.x0, e.clientY-d.y0) < 6) return;
+    d.moved = true;
+    document.body.classList.add("plan-dragging");
+    if(d.kind === "person" || d.kind === "group"){
+      d.ghost = document.createElement("div"); d.ghost.className = "drag-ghost"; d.ghost.textContent = dragLabel(d.kind, d.id);
+      document.body.appendChild(d.ghost);
+      d.el.classList.add("lifted");
+    }
+    if(d.kind === "table") d.el.classList.add("lifted");
+  }
+  e.preventDefault();
+  if(d.kind === "droptap") return;
+  if(d.kind === "pan"){ d.wrap.scrollLeft = d.sl - (e.clientX-d.x0); d.wrap.scrollTop = d.st - (e.clientY-d.y0); return; }
+  if(d.kind === "table"){
+    const room = roomSize(), p = svgPoint(e);
+    d.pos = {x:Math.min(room.w, Math.max(0, snap(p.x-d.off.x))), y:Math.min(room.h, Math.max(0, snap(p.y-d.off.y)))};
+    d.el.setAttribute("transform", `translate(${d.pos.x} ${d.pos.y})`);
+    return;
+  }
+  d.ghost.style.left = e.clientX + "px"; d.ghost.style.top = e.clientY + "px";
+  d.lastE = {clientX:e.clientX, clientY:e.clientY};
+  const edge = e.clientY < 70 ? -1 : e.clientY > innerHeight - 70 ? 1 : 0;
+  if(edge && !d.scrolling){
+    d.scrolling = true;
+    const step = () => {
+      if(planDrag !== d || !d.lastE){ d.scrolling = false; return; }
+      const dir = d.lastE.clientY < 70 ? -1 : d.lastE.clientY > innerHeight - 70 ? 1 : 0;
+      if(!dir){ d.scrolling = false; return; }
+      const side = document.querySelector(".plan-side"), inSide = side && d.lastE.clientX > side.getBoundingClientRect().left && getComputedStyle(side).position === "sticky";
+      if(!inSide) window.scrollBy(0, dir*14);
+      requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+  const tgt = dropTargetAt(e);
+  if(d.hover !== tgt){ if(d.hover) d.hover.classList.remove("drop-hover"); if(tgt) tgt.classList.add("drop-hover"); d.hover = tgt; }
+}, {passive:false});
+function endPlanDrag(e, cancel){
+  const d = planDrag; planDrag = null; if(!d) return;
+  document.body.classList.remove("plan-dragging");
+  if(d.ghost) d.ghost.remove();
+  if(d.hover) d.hover.classList.remove("drop-hover");
+  if(d.el) d.el.classList.remove("lifted");
+  if(cancel) return;
+  if(d.kind === "droptap"){ if(!d.moved && state.pick){ const pk = state.pick; state.pick = null; dropTo(pk.kind, pk.id, d.zone.dataset.drop); } return; }
+  if(d.kind === "pan"){ if(!d.moved && (state.selItem || state.pick)){ state.selItem = null; state.pick = null; renderAdmin(); } return; }
+  if(!d.moved){
+    // Toque sin arrastrar: seleccionar mesa o "levantar" a una persona.
+    if(d.kind === "table"){
+      const t = state.tables.find(x=>x.id===d.id);
+      if(state.pick && t && isTable(t)){ const pk = state.pick; state.pick = null; dropTo(pk.kind, pk.id, "t:"+t.id); return; }
+      state.selItem = state.selItem === d.id ? null : d.id; state.confirmDelT = null; renderAdmin(); return;
+    }
+    const same = state.pick && state.pick.kind === d.kind && state.pick.id === d.id;
+    state.pick = same ? null : {kind:d.kind, id:d.id}; renderAdmin();
+    if(state.pick && innerWidth < 900 && !d.el.closest("#plan")){ const w = $("#planWrap"); if(w) w.scrollIntoView({block:"center", behavior: reduced() ? "auto" : "smooth"}); }
+    return;
+  }
+  if(d.kind === "table"){
+    const t = state.tables.find(x=>x.id===d.id); if(!t) return;
+    planSave({...fullTable(t), x:d.pos.x, y:d.pos.y}).then(renderAdmin);
+    return;
+  }
+  const tgt = dropTargetAt(e);
+  state.pick = null;
+  if(tgt) dropTo(d.kind, d.id, tgt.dataset.drop); else renderAdmin();
+}
+document.addEventListener("pointerup", e=>endPlanDrag(e, false));
+document.addEventListener("pointercancel", e=>endPlanDrag(e, true));
+
+
+{ const baseRender = renderAdmin;
+  renderAdmin = function(){
+    const w = $("#planWrap"), sc = w ? [w.scrollLeft, w.scrollTop] : null;
+    baseRender();
+    const w2 = $("#planWrap"); if(w2 && sc){ w2.scrollLeft = sc[0]; w2.scrollTop = sc[1]; }
+  };
 }
 
 /* ---------- Presupuesto (US$) ---------- */
@@ -1411,8 +1834,14 @@ document.addEventListener("click", async e=>{
   else if(a==="delete-vendor"){ const id = t.dataset.id; if(state.confirmDelV===id){ state.confirmDelV = null; try{ await state.store.deleteVendor(id); }catch(_){} renderAdmin(); } else { state.confirmDelV = id; renderAdmin(); } }
   else if(a==="edit-table"){ state.editTable = t.dataset.id; renderAdmin(); }
   else if(a==="cancel-table"){ state.editTable = null; renderAdmin(); }
-  else if(a==="delete-table"){ const id = t.dataset.id; if(state.confirmDelT===id){ state.confirmDelT = null; try{ await state.store.deleteTable(id); }catch(_){} renderAdmin(); } else { state.confirmDelT = id; renderAdmin(); } }
+  else if(a==="delete-table"){ const id = t.dataset.id; if(state.confirmDelT===id){ state.confirmDelT = null; try{ await state.store.deleteTable(id); }catch(_){} if(state.selItem===id) state.selItem = null; renderAdmin(); } else { state.confirmDelT = id; renderAdmin(); } }
   else if(a==="unseat") seatGuest(t.dataset.id, null);
+  else if(a==="plan-add") planAdd(t.dataset.kind);
+  else if(a==="plan-close"){ state.selItem = null; state.confirmDelT = null; renderAdmin(); }
+  else if(a==="plan-unpick"){ state.pick = null; renderAdmin(); }
+  else if(a==="plan-zoom"){ const z = [0.6,0.8,1,1.5,2,3,4]; const i = Math.max(0, z.indexOf(state.planZoom)); state.planZoom = z[Math.min(z.length-1, Math.max(0, i + Number(t.dataset.dir)))]; renderAdmin(); }
+  else if(a==="plan-rotate"){ const x = state.tables.find(q=>q.id===state.selItem); if(x){ planSave({...fullTable(x), rot:((Number(x.rot)||0)+90)%360}).then(renderAdmin); } }
+  else if(a==="plan-csv") downloadSeatingCsv();
   else if(a==="side"){ state.side = t.dataset.side; state.page = 0; renderAdmin(); }
   else if(a==="page"){ state.page = Math.max(0, Number(t.dataset.page)||0); renderAdmin(); $("#f-country").closest(".card").scrollIntoView({block:"start"}); }
   // Sin volver a dibujar el panel, para no perder lo que se esté escribiendo en la otra sección.
@@ -1452,6 +1881,8 @@ document.addEventListener("submit", e=>{
   else if(e.target.id==="vAddForm") addVendor();
   else if(e.target.id==="vEditForm") saveVendorEdit(e.target.dataset.id);
   else if(e.target.id==="tAddForm") addTable();
+  else if(e.target.id==="planEdit") planEditSave(e.target.dataset.id);
+  else if(e.target.id==="roomForm"){ const w = Math.min(80, Math.max(6, Number($("#rm-w").value)||20)), h = Math.min(80, Math.max(6, Number($("#rm-h").value)||14)); if(document.activeElement) document.activeElement.blur(); state.store.saveCfg({...state.cfg, room:{w, h}}).then(()=>{ state.cfg = {...state.cfg, room:{w, h}}; renderAdmin(); }).catch(()=>planError("No se pudo guardar el tamaño.")); }
   else if(e.target.id==="tEditForm") saveTableEdit(e.target.dataset.id);
 });
 window.addEventListener("hashchange", route);
@@ -1462,11 +1893,12 @@ let adminStarted = false;
 function startAdminData(){
   if(adminStarted) return; adminStarted = true;
   const s = state.store;
-  const busy = () => { const a = document.activeElement; return a && a.closest && a.closest("#addForm,#editForm,#cfgForm,#vAddForm,#vEditForm,#tAddForm,#tEditForm"); };
+  const busy = () => { const a = document.activeElement; return (planDrag && planDrag.moved) || (a && a.closest && a.closest("#addForm,#editForm,#cfgForm,#vAddForm,#vEditForm,#tAddForm,#tEditForm,#planEdit,#roomForm")); };
   s.subGuests(g=>{ state.guests=g; if(state.view==="admin" && !busy()) renderAdmin(); }, ()=>{});
   s.subRsvps(r=>{ state.rsvps=r; if(state.view==="admin" && !busy()) renderAdmin(); }, ()=>{});
   s.subVendors(v=>{ state.vendors=v; if(state.view==="admin" && !busy()) renderAdmin(); }, ()=>{});
   s.subTables(t=>{ state.tables=t; if(state.view==="admin" && !busy()) renderAdmin(); }, ()=>{});
+  s.subOverrides(o=>{ state.overrides=o; state.overridesMissing=false; if(state.view==="admin" && !busy()) renderAdmin(); }, ()=>{ state.overridesMissing=true; if(state.view==="admin" && !busy()) renderAdmin(); });
 }
 function startData(){
   const s = state.store;

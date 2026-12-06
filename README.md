@@ -26,6 +26,8 @@ Sin `config.js` lleno, la página funciona en **modo vista previa**: todo se ve,
 5. En **Authentication → Sign In / Providers**, desactiva **Allow new users to sign up**. Así nadie más puede crear cuentas. Aunque alguien lo lograra, solo los correos de `admins` entran al panel.
 6. En **Project Settings → API Keys**, copia la **Project URL** y la llave **anon public** (o **publishable**). Pégalas en `config.js`.
 
+> **Actualizaciones:** si tu proyecto ya existía, corre solo los archivos nuevos en el SQL Editor: `supabase/presupuesto-y-mesas.sql` y después `supabase/croquis.sql`. Los dos se pueden correr más de una vez sin problema.
+
 > Supabase pausa los proyectos gratis después de 7 días sin actividad. Si eso pasa, entra al dashboard y dale *Restore*. Cuando ya estén mandando invitaciones, el uso diario lo mantiene activo.
 
 ## 2. GitHub Pages
@@ -55,6 +57,7 @@ Sin `config.js` lleno, la página funciona en **modo vista previa**: todo se ve,
 - **Panel de los novios:** `https://<tu-usuario>.github.io/<repo>/#admin`. Entras con tu correo y contraseña. Ahí agregas invitados con sus acompañantes, llenas los ajustes (horas, lugar, hotel, vestimenta, depósito, fecha límite) y ves las confirmaciones.
 - **Link de cada invitado:** `…/#inv-<código>`. Se copia o se manda por WhatsApp desde el panel.
 - Las confirmaciones no llegan en vivo. Usa **Actualizar** en el panel para ver las nuevas.
+- **Mesas:** un croquis del salón. Agregas mesas redondas, rectangulares, la de novios, pista, barra, DJ, pastel y entrada, y las acomodas arrastrándolas (cuadrícula de 25 cm). Tocar una mesa la abre para cambiar nombre, lugares, forma, girarla o borrarla. Las personas se arrastran desde **Sin mesa** a una mesa, de una mesa a otra o de regreso. Al arrastrar el nombre de la invitación se mueve a todos juntos. En el celular también puedes tocar a una persona y luego la mesa. El tamaño del salón y la **lista por mesa (CSV)** están al final de esa pestaña.
 - **Descargar CSV** baja la lista completa con estado, quién asiste, hospedaje, alimentación, mensajes y links. Se abre directo en Excel o Google Sheets.
 
 ## 5. Para que nada se apague
