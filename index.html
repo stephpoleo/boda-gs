@@ -273,6 +273,26 @@ footer .names{font-family:var(--display);font-style:italic;font-size:26px}
 @media (max-width:440px){.seg.tabs{grid-template-columns:repeat(2,1fr);border-radius:18px}}
 /* Presupuesto */
 .bars{display:grid;gap:12px}
+.hform{grid-template-columns:1fr}
+.hset{border:1px solid var(--line);border-radius:12px;padding:12px 14px 14px;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;align-items:end;background:#fff}
+.hset legend{font-family:var(--display);font-size:19px;padding:0 6px}
+.hset .f-name,.hset .full-row,.hset .rooms{grid-column:1/-1}
+.rooms{display:grid;gap:10px}
+.room-row{display:grid;grid-template-columns:2fr 1fr 1fr 2fr auto;gap:8px;align-items:end;padding:10px;border-radius:10px;background:var(--page)}
+.room-row .f label{font-size:12px}
+.room-row .danger{width:36px;height:40px;padding:0;font-size:18px}
+@media (max-width:640px){.room-row{grid-template-columns:1fr 1fr}.room-row .f:first-child,.room-row .f:nth-child(4){grid-column:1/-1}}
+.cmp-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:#fff}
+.cmp{border-collapse:collapse;width:100%;min-width:560px;font-size:14px}
+.cmp th,.cmp td{text-align:left;vertical-align:top;padding:9px 12px;border-top:1px solid var(--line)}
+.cmp thead th{border-top:0;font-family:var(--display);font-weight:400;font-size:19px;background:var(--page)}
+.cmp tbody th{font-weight:500;color:var(--ink-soft);width:28%;min-width:150px}
+.cmp td{font-variant-numeric:tabular-nums;min-width:170px}
+.cmp tr.sect th{background:var(--page);font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:500}
+.cmp td.best{background:#E4F0E8;color:var(--ok);font-weight:500}
+.cmp .pre{white-space:pre-line}
+.cmp .rlist{margin:0;padding-left:16px}
+.cmp .rlist li+li{margin-top:4px}
 .bar-row{display:grid;grid-template-columns:1fr auto;gap:4px 10px;font-size:14px}
 .bar-row .pct{color:var(--ink-soft);font-family:var(--mono);font-size:12px}
 .bar-row .bar{grid-column:1/-1;height:8px;border-radius:4px;background:var(--line);overflow:hidden}
@@ -491,7 +511,7 @@ const state = {
   cfg:{}, guests:[], rsvps:{},
   view:"guest", code:null, guest:null, rsvp:null,
   opened:false, revealed:false, editing:false,
-  copyFor:null, confirmDelete:null, addOpen:false, vendors:[], tables:[], overrides:{}, overridesMissing:false, selItem:null, pick:null, planZoom:(typeof innerWidth!=="undefined" && innerWidth<700) ? 2 : 1, editVendor:null, editTable:null, confirmDelV:null, confirmDelT:null, addVOpen:false, addTOpen:false, side:"", country:"", tent:"", page:0, tab:"inv", editGuest:null, nat:"", hasVisa:false, savedCfg:false, loadErr:false
+  copyFor:null, confirmDelete:null, addOpen:false, vendors:[], hotels:[], hotelsMissing:false, editHotel:null, addHOpen:false, confirmDelH:null, tables:[], overrides:{}, overridesMissing:false, selItem:null, pick:null, planZoom:(typeof innerWidth!=="undefined" && innerWidth<700) ? 2 : 1, editVendor:null, editTable:null, confirmDelV:null, confirmDelT:null, addVOpen:false, addTOpen:false, side:"", country:"", tent:"", page:0, tab:"inv", editGuest:null, nat:"", hasVisa:false, savedCfg:false, loadErr:false
 };
 let subsGuest = [], countdownTimer = null, playerTimer = null;
 
@@ -516,10 +536,11 @@ const reduced = () => window.matchMedia && matchMedia("(prefers-reduced-motion: 
 
 /* ---------- Almacenamiento: base de datos del artifact o modo vista previa ---------- */
 function makeSupabaseStore(sb){
-  const L = {cfg:new Set(), guests:new Set(), rsvps:new Set(), vendors:new Set(), tables:new Set(), overrides:new Set(), inv:new Map()};
+  const L = {cfg:new Set(), guests:new Set(), rsvps:new Set(), vendors:new Set(), tables:new Set(), overrides:new Set(), hotels:new Set(), inv:new Map()};
   const toVendor = r => ({id:r.id, category:r.category, name:r.name, price:Number(r.price)||0, perPerson:!!r.per_person, status:r.status||"opcion", contact:r.contact||"", notes:r.notes||"", createdAt:Date.parse(r.created_at)||0});
   const num = v => v === null || v === undefined || v === "" ? null : Number(v);
   const toTable = r => ({id:r.id, name:r.name, seats:r.seats, kind:r.kind||"mesa", shape:r.shape||"redonda", x:num(r.x), y:num(r.y), rot:Number(r.rot)||0, w:num(r.w), h:num(r.h), createdAt:Date.parse(r.created_at)||0});
+  async function loadHotels(){ const {data, error} = await sb.from("hotels").select("*"); if(error) throw error; const h = (data||[]).map(r=>({id:r.id, name:r.name, status:r.status||"opcion", data:r.data||{}, createdAt:Date.parse(r.created_at)||0})); L.hotels.forEach(f=>f(h)); }
   async function loadOverrides(){ const {data, error} = await sb.from("seat_overrides").select("person_id,guest_id,table_id"); if(error) throw error; const o = {}; (data||[]).forEach(r=>o[r.person_id]=r.table_id||null); L.overrides.forEach(f=>f(o)); }
   async function loadVendors(){ const {data, error} = await sb.from("vendors").select("*"); if(error) throw error; const v = (data||[]).map(toVendor); L.vendors.forEach(f=>f(v)); }
   async function loadTables(){ const {data, error} = await sb.from("seating_tables").select("*"); if(error) throw error; const t = (data||[]).map(toTable); L.tables.forEach(f=>f(t)); }
@@ -580,6 +601,9 @@ function makeSupabaseStore(sb){
       const {error} = await sb.from("vendors").upsert(row); if(error) throw error; await loadVendors();
     },
     deleteVendor:async id=>{ const {error} = await sb.from("vendors").delete().eq("id", id); if(error) throw error; await loadVendors(); },
+    subHotels:(cb,er)=>add(L.hotels, cb, loadHotels, er),
+    saveHotel:async h=>{ const row = {name:h.name, status:h.status, data:h.data||{}}; if(h.id) row.id = h.id; const {error} = await sb.from("hotels").upsert(row); if(error) throw error; await loadHotels(); },
+    deleteHotel:async id=>{ const {error} = await sb.from("hotels").delete().eq("id", id); if(error) throw error; await loadHotels(); },
     saveTable:async t=>{
       const row = {name:t.name, seats:t.seats};
       if(t.id) row.id = t.id;
@@ -591,7 +615,7 @@ function makeSupabaseStore(sb){
     setOverride:async (pid, gid, tableId)=>{ const {error} = await sb.from("seat_overrides").upsert({person_id:pid, guest_id:gid, table_id:tableId||null, updated_at:new Date().toISOString()}); if(error) throw error; await loadOverrides(); },
     clearOverride:async pid=>{ const {error} = await sb.from("seat_overrides").delete().eq("person_id", pid); if(error) throw error; await loadOverrides(); },
     clearGuestOverrides:async gid=>{ const {error} = await sb.from("seat_overrides").delete().eq("guest_id", gid); if(error) throw error; await loadOverrides(); },
-    refresh:()=>Promise.all([loadGuests(), loadRsvps(), loadCfg(), loadVendors(), loadTables(), loadOverrides().catch(()=>{})])
+    refresh:()=>Promise.all([loadGuests(), loadRsvps(), loadCfg(), loadVendors(), loadTables(), loadOverrides().catch(()=>{}), loadHotels().catch(()=>{})])
   };
 }
 function makeDemoStore(){
@@ -616,6 +640,10 @@ function makeDemoStore(){
       pi:{name:"Pista de baile", seats:0, kind:"pista", shape:"rect", x:14, y:9, rot:0, w:5, h:5, createdAt:now-1}
     },
     overrides:{},
+    hotels:{
+      ha:{name:"Hotel A (ejemplo)", status:"opcion", createdAt:now-2, data:{pkgName:"Paquete Playa", pkgPrice:6500, pkgGuests:50, extraGuest:95, includes:"Ceremonia en gazebo, cena de 3 tiempos, barra libre 4 h, pastel, coordinadora", rooms:[{type:"Deluxe", price:310, occ:2, notes:"Todo incluido"},{type:"Junior suite vista al mar", price:420, occ:2, notes:""}], minNights:3, minRooms:15, dayPass:110, vendorFee:500, otherFees:0, musicUntil:"23:00", airportMin:25, rating:4}},
+      hb:{name:"Hotel B (ejemplo)", status:"opcion", createdAt:now-1, data:{pkgName:"Boda Caribe", pkgPrice:4900, pkgGuests:40, extraGuest:120, includes:"Ceremonia en la playa, cóctel 1 h, cena buffet, DJ 3 h", rooms:[{type:"Superior", price:260, occ:2, notes:"Todo incluido"}], minNights:4, minRooms:40, dayPass:95, vendorFee:350, otherFees:300, musicUntil:"00:00", airportMin:15, rating:3}}
+    },
     rsvps:{ ejm2al:{attending:true, count:2, names:"Luis Pérez", diet:"", message:"¡Ahí estaremos!", updatedAt:now} }
   };
   const subs = new Set();
@@ -635,6 +663,9 @@ function makeDemoStore(){
     subTables:cb=>on(()=>cb(Object.entries(d.tables).map(([id,t])=>({...t,id})))),
     saveVendor:async v=>{const id=v.id||genCode(); d.vendors[id]={createdAt:Date.now(), ...v, id}; emit();},
     deleteVendor:async id=>{delete d.vendors[id]; emit();},
+    subHotels:cb=>on(()=>cb(Object.entries(d.hotels).map(([id,h])=>({...h,id})))),
+    saveHotel:async h=>{const id=h.id||genCode(); d.hotels[id]={createdAt:(d.hotels[id]||{}).createdAt||Date.now(), ...h, id}; emit();},
+    deleteHotel:async id=>{delete d.hotels[id]; emit();},
     saveTable:async t=>{const id=t.id||genCode(); d.tables[id]={createdAt:Date.now(), ...t, id}; emit();},
     deleteTable:async id=>{delete d.tables[id]; Object.values(d.guests).forEach(g=>{ if(g.tableId===id) g.tableId=null; }); Object.keys(d.overrides).forEach(k=>{ if(d.overrides[k]===id) d.overrides[k]=null; }); emit();},
     subOverrides:cb=>on(()=>cb({...d.overrides})),
@@ -1617,16 +1648,219 @@ function readVendorFields(p){
     contact: $(`#${p}-contact`).value.trim().slice(0,200), notes: $(`#${p}-notes`).value.trim().slice(0,1000)
   };
 }
+/* ---------- Hoteles (comparador dentro del presupuesto, US$) ---------- */
+const HOTEL_NIGHTS_DEFAULT = 3;
+const hnum = v => { const n = Number(v); return v === "" || v === null || v === undefined || isNaN(n) ? null : n; };
+function hotelPeople(){
+  const gs = state.guests;
+  return {e: gs.filter(g=>!g.tentative).reduce((s,g)=>s+seatsOf(g),0), a: gs.reduce((s,g)=>s+seatsOf(g),0)};
+}
+// Costo del evento para ustedes: paquete + invitados extra + cargos fijos.
+function hotelEventCost(h, n){
+  const d = h.data || {};
+  if(hnum(d.pkgPrice) === null && hnum(d.otherFees) === null && hnum(d.extraGuest) === null) return null;
+  const extra = Math.max(0, n - (hnum(d.pkgGuests) || 0)) * (hnum(d.extraGuest) || 0);
+  return (hnum(d.pkgPrice) || 0) + extra + (hnum(d.otherFees) || 0);
+}
+function hotelCheapestRoom(h){
+  const rooms = (h.data && h.data.rooms || []).filter(r=>hnum(r.price) !== null && r.price > 0);
+  if(!rooms.length) return null;
+  return rooms.map(r=>({...r, pp: r.price / Math.max(1, hnum(r.occ) || 2)})).sort((a,b)=>a.pp-b.pp)[0];
+}
+function hotelStay(h){
+  const c = hotelCheapestRoom(h); if(!c) return null;
+  const nights = hnum(h.data.minNights) || HOTEL_NIGHTS_DEFAULT;
+  return {room:c, nights, perPerson: c.pp * nights};
+}
+function hotelFields(p, h){
+  const d = (h && h.data) || {};
+  const rooms = (d.rooms && d.rooms.length ? d.rooms : [{}]);
+  const f = (id, label, val, attrs="") => `<div class="f"><label for="${p}-${id}">${label}</label><input id="${p}-${id}" value="${esc(val ?? "")}" ${attrs}></div>`;
+  const n = (id, label, val, extra="") => f(id, label, val, `type="number" min="0" step="0.01" inputmode="decimal" ${extra}`);
+  const t = (id, label, val, ph="") => `<div class="f f-name"><label for="${p}-${id}">${label}</label><textarea id="${p}-${id}" maxlength="1500" placeholder="${esc(ph)}">${esc(val ?? "")}</textarea></div>`;
+  return `
+    <fieldset class="hset"><legend>Hotel</legend>
+      <div class="f f-name"><label for="${p}-name">Nombre del hotel</label><input id="${p}-name" value="${esc(h?.name||"")}" maxlength="120" placeholder="Ej. Hotel en Punta Cana"></div>
+      <div class="f"><label for="${p}-st">Estado</label><select id="${p}-st">${Object.entries(VSTATUS).map(([k,x])=>`<option value="${k}" ${(h?.status||"opcion")===k?"selected":""}>${x}</option>`).join("")}</select></div>
+      ${f("contact","Coordinador(a) de bodas", d.contact, 'maxlength="200" placeholder="Nombre, correo o WhatsApp"')}
+      ${f("quote","Fecha de la cotización", d.quoteDate, 'type="date"')}
+      ${f("valid","Cotización válida hasta", d.validUntil, 'type="date"')}
+      ${n("rating","Mi impresión (1 a 5)", d.rating, 'max="5" step="1"')}
+    </fieldset>
+    <fieldset class="hset"><legend>Paquete de boda</legend>
+      ${f("pkg","Nombre del paquete", d.pkgName, 'maxlength="120"')}
+      ${n("pkgPrice","Precio del paquete (US$)", d.pkgPrice)}
+      ${n("pkgGuests","Invitados incluidos", d.pkgGuests, 'step="1"')}
+      ${n("extraGuest","Por invitado adicional (US$)", d.extraGuest)}
+      ${t("includes","Qué incluye", d.includes, "Ceremonia, montaje, cena, barra libre, pastel, coordinadora, DJ, horas de evento…")}
+    </fieldset>
+    <fieldset class="hset"><legend>Tarifas preferenciales por habitación</legend>
+      <div class="rooms" id="${p}-rooms">${rooms.map((r,i)=>roomRow(p, r)).join("")}</div>
+      <div class="full-row"><button type="button" class="ghost" data-action="add-room" data-p="${p}">+ Otro tipo de habitación</button></div>
+      ${n("minNights","Noches mínimas", d.minNights, 'step="1"')}
+      ${n("minRooms","Habitaciones mínimas del grupo", d.minRooms, 'step="1"')}
+      ${f("block","Fecha límite del bloqueo", d.blockDeadline, 'type="date"')}
+      ${f("comp","Cortesías", d.comps, 'maxlength="200" placeholder="Ej. 1 habitación gratis por cada 20"')}
+      ${t("kids","Niños", d.kids, "Edad hasta la que no pagan, tarifa de niño…")}
+    </fieldset>
+    <fieldset class="hset"><legend>Cargos extra</legend>
+      ${n("dayPass","Pase de día por invitado no hospedado (US$)", d.dayPass)}
+      ${n("vendorFee","Cargo por proveedor externo (US$)", d.vendorFee)}
+      ${n("otherFees","Otros cargos fijos (US$)", d.otherFees)}
+      ${t("feesNotes","Detalle de cargos", d.feesNotes, "Impuestos y servicio incluidos o no, cargo por montaje, permisos…")}
+    </fieldset>
+    <fieldset class="hset"><legend>Lugar y logística</legend>
+      ${t("venues","Lugares para ceremonia y recepción", d.venues, "Playa, gazebo, terraza; capacidad; plan B por lluvia")}
+      ${f("music","Música hasta", d.musicUntil, 'type="time"')}
+      ${n("airport","Minutos al aeropuerto PUJ", d.airportMin, 'step="1"')}
+      ${f("transfers","Traslados", d.transfers, 'maxlength="200" placeholder="Incluidos, con costo, no ofrece…"')}
+    </fieldset>
+    <fieldset class="hset"><legend>Condiciones</legend>
+      ${t("deposit","Depósitos y pagos", d.deposit, "Cuánto y cuándo")}
+      ${t("cancel","Cancelación y cambios de fecha", d.cancellation)}
+      ${t("perks","Beneficios para los novios", d.perks, "Upgrade, noches gratis, cena de aniversario…")}
+    </fieldset>
+    <fieldset class="hset"><legend>Para decidir</legend>
+      ${t("pros","A favor", d.pros)}
+      ${t("cons","En contra", d.cons)}
+      ${t("notes","Notas", d.notes)}
+    </fieldset>`;
+}
+function roomRow(p, r={}){
+  return `<div class="room-row">
+    <div class="f"><label>Tipo de habitación</label><input data-r="type" value="${esc(r.type||"")}" maxlength="80" placeholder="Ej. Deluxe vista al mar"></div>
+    <div class="f"><label>US$ por noche</label><input data-r="price" type="number" min="0" step="0.01" inputmode="decimal" value="${r.price ?? ""}"></div>
+    <div class="f"><label>Personas en esa tarifa</label><input data-r="occ" type="number" min="1" max="8" step="1" value="${r.occ ?? 2}"></div>
+    <div class="f"><label>Incluye / notas</label><input data-r="notes" value="${esc(r.notes||"")}" maxlength="200" placeholder="Todo incluido, impuestos…"></div>
+    <button type="button" class="ghost danger" data-action="del-room" aria-label="Quitar este tipo de habitación">×</button>
+  </div>`;
+}
+function readHotelFields(p){
+  const v = id => { const el = $(`#${p}-${id}`); return el ? el.value.trim() : ""; };
+  const nv = id => { const x = v(id); return x === "" ? null : Math.max(0, Math.round(Number(x)*100)/100); };
+  const rooms = [...document.querySelectorAll(`#${p}-rooms .room-row`)].map(row=>{
+    const g = k => row.querySelector(`[data-r="${k}"]`).value.trim();
+    return {type:g("type").slice(0,80), price:g("price")===""?null:Math.max(0,Number(g("price"))), occ:Math.min(8,Math.max(1,Number(g("occ"))||2)), notes:g("notes").slice(0,200)};
+  }).filter(r=>r.type || r.price !== null);
+  return {
+    name: v("name").slice(0,120), status: v("st") || "opcion",
+    data: {
+      contact:v("contact").slice(0,200), quoteDate:v("quote"), validUntil:v("valid"), rating: nv("rating") === null ? null : Math.min(5, Math.round(nv("rating"))),
+      pkgName:v("pkg").slice(0,120), pkgPrice:nv("pkgPrice"), pkgGuests:nv("pkgGuests"), extraGuest:nv("extraGuest"), includes:v("includes").slice(0,1500),
+      rooms, minNights:nv("minNights"), minRooms:nv("minRooms"), blockDeadline:v("block"), comps:v("comp").slice(0,200), kids:v("kids").slice(0,1500),
+      dayPass:nv("dayPass"), vendorFee:nv("vendorFee"), otherFees:nv("otherFees"), feesNotes:v("feesNotes").slice(0,1500),
+      venues:v("venues").slice(0,1500), musicUntil:v("music"), airportMin:nv("airport"), transfers:v("transfers").slice(0,200),
+      deposit:v("deposit").slice(0,1500), cancellation:v("cancel").slice(0,1500), perks:v("perks").slice(0,1500),
+      pros:v("pros").slice(0,1500), cons:v("cons").slice(0,1500), notes:v("notes").slice(0,1500)
+    }
+  };
+}
+function hotelsHtml(){
+  const hs = [...state.hotels].sort((a,b)=>({elegido:0,opcion:1,descartado:2}[a.status]-{elegido:0,opcion:1,descartado:2}[b.status]) || (a.createdAt||0)-(b.createdAt||0));
+  const cmp = hs.filter(h=>h.status !== "descartado");
+  const ppl = hotelPeople();
+  const dash = `<span class="muted">—</span>`;
+  const txt = s => s ? `<div class="pre">${esc(s)}</div>` : dash;
+  const date = s => s ? esc(fmtDate(s)) : dash;
+  const best = (vals, low=true) => { const ok = vals.filter(x=>x!==null); if(ok.length < 2) return -1; const m = low ? Math.min(...ok) : Math.max(...ok); return vals.filter(x=>x===m).length === 1 ? vals.indexOf(m) : -1; };
+  const rowNum = (label, vals, fmt, low=true) => { const b = best(vals, low); return `<tr><th scope="row">${label}</th>${vals.map((x,i)=>`<td class="${i===b?"best":""}">${x===null?dash:fmt(x)}</td>`).join("")}</tr>`; };
+  const rowTxt = (label, f) => `<tr><th scope="row">${label}</th>${cmp.map(h=>`<td>${f(h)}</td>`).join("")}</tr>`;
+  const sect = label => `<tr class="sect"><th colspan="${cmp.length+1}">${label}</th></tr>`;
+  const roomsList = h => { const rs = h.data.rooms || []; return rs.length ? `<ul class="rlist">${rs.map(r=>`<li><b>${esc(r.type||"Habitación")}</b> · ${r.price!=null?money(r.price):"—"}/noche · ${r.occ||2} pers.${r.price!=null?` <span class="muted">(${money(r.price/(r.occ||2))} c/u)</span>`:""}${r.notes?`<br><span class="muted">${esc(r.notes)}</span>`:""}</li>`).join("")}</ul>` : dash; };
+  const roomsNeeded = Math.ceil(ppl.e / 2);
+  const table = cmp.length ? `<div class="cmp-wrap"><table class="cmp">
+    <thead><tr><th></th>${cmp.map(h=>`<th scope="col">${esc(h.name)}${h.status==="elegido"?` <span class="status ok">Elegido</span>`:""}</th>`).join("")}</tr></thead>
+    <tbody>
+      ${sect("Para ustedes")}
+      ${rowNum(`Costo del evento · ${ppl.e} esenciales`, cmp.map(h=>hotelEventCost(h, ppl.e)), money)}
+      ${ppl.a !== ppl.e ? rowNum(`Costo del evento · ${ppl.a} con tentativos`, cmp.map(h=>hotelEventCost(h, ppl.a)), money) : ""}
+      ${rowTxt("Paquete", h=>h.data.pkgName ? esc(h.data.pkgName) : dash)}
+      ${rowNum("Precio del paquete", cmp.map(h=>hnum(h.data.pkgPrice)), money)}
+      ${rowNum("Invitados incluidos", cmp.map(h=>hnum(h.data.pkgGuests)), x=>String(x), false)}
+      ${rowNum("Por invitado adicional", cmp.map(h=>hnum(h.data.extraGuest)), money)}
+      ${rowTxt("Qué incluye", h=>txt(h.data.includes))}
+      ${rowTxt("Beneficios para los novios", h=>txt(h.data.perks))}
+      ${sect("Para los invitados")}
+      ${rowNum("Habitación más barata, por persona y noche", cmp.map(h=>{ const c = hotelCheapestRoom(h); return c ? c.pp : null; }), money)}
+      ${rowNum("Estancia mínima por persona", cmp.map(h=>{ const s = hotelStay(h); return s ? s.perPerson : null; }), money)}
+      ${rowTxt("Tarifas por habitación", roomsList)}
+      ${rowNum("Noches mínimas", cmp.map(h=>hnum(h.data.minNights)), x=>String(x))}
+      ${rowTxt(`Habitaciones mínimas <span class="muted">(ustedes llenarían ~${roomsNeeded})</span>`, h=>{ const m = hnum(h.data.minRooms); return m===null ? dash : `${m} ${m>roomsNeeded?`<span class="status no">Arriesgado</span>`:`<span class="status ok">Alcanzan</span>`}`; })}
+      ${rowTxt("Fecha límite del bloqueo", h=>date(h.data.blockDeadline))}
+      ${rowTxt("Cortesías", h=>h.data.comps ? esc(h.data.comps) : dash)}
+      ${rowTxt("Niños", h=>txt(h.data.kids))}
+      ${sect("Cargos extra")}
+      ${rowNum("Pase de día (invitado no hospedado)", cmp.map(h=>hnum(h.data.dayPass)), money)}
+      ${rowNum("Por proveedor externo", cmp.map(h=>hnum(h.data.vendorFee)), money)}
+      ${rowNum("Otros cargos fijos", cmp.map(h=>hnum(h.data.otherFees)), money)}
+      ${rowTxt("Detalle", h=>txt(h.data.feesNotes))}
+      ${sect("Lugar y logística")}
+      ${rowTxt("Ceremonia y recepción", h=>txt(h.data.venues))}
+      ${rowTxt("Música hasta", h=>h.data.musicUntil ? esc(fmtTime(h.data.musicUntil)) : dash)}
+      ${rowNum("Minutos al aeropuerto PUJ", cmp.map(h=>hnum(h.data.airportMin)), x=>`${x} min`)}
+      ${rowTxt("Traslados", h=>h.data.transfers ? esc(h.data.transfers) : dash)}
+      ${sect("Condiciones")}
+      ${rowTxt("Depósitos y pagos", h=>txt(h.data.deposit))}
+      ${rowTxt("Cancelación", h=>txt(h.data.cancellation))}
+      ${rowTxt("Cotización", h=>`${date(h.data.quoteDate)}${h.data.validUntil?`<br><span class="muted">Válida hasta ${esc(fmtDate(h.data.validUntil))}</span>`:""}`)}
+      ${rowTxt("Coordinador(a)", h=>h.data.contact ? esc(h.data.contact) : dash)}
+      ${sect("Para decidir")}
+      ${rowNum("Mi impresión", cmp.map(h=>hnum(h.data.rating)), x=>"★".repeat(x)+"☆".repeat(5-x), false)}
+      ${rowTxt("A favor", h=>txt(h.data.pros))}
+      ${rowTxt("En contra", h=>txt(h.data.cons))}
+      ${rowTxt("Notas", h=>txt(h.data.notes))}
+    </tbody></table></div>
+    <p class="muted" style="margin:10px 0 0">Verde = mejor valor de la fila. El costo del evento suma paquete, invitados adicionales y otros cargos fijos; no incluye pases de día ni proveedores externos. La estancia usa la habitación más barata por persona y las noches mínimas (${HOTEL_NIGHTS_DEFAULT} si no las ponen).</p>`
+    : `<div class="empty">Agrega al menos un hotel para compararlo.</div>`;
+  const card = h => state.editHotel === h.id
+    ? `<form class="gform hform" id="hEditForm" data-id="${h.id}" novalidate>${hotelFields("he", h)}
+        <div class="full-row"><button class="primary" type="submit">Guardar cambios</button> <button type="button" class="ghost" data-action="cancel-hotel">Cancelar</button> <span class="err" id="he-err"></span></div></form>`
+    : `<div class="vendor ${h.status}">
+        <div><div class="nm">${esc(h.name)}</div><div class="meta">${[h.data.pkgName, hotelEventCost(h, ppl.e)!==null?`Evento ${money(hotelEventCost(h, ppl.e))}`:"", (()=>{ const c = hotelCheapestRoom(h); return c ? `desde ${money(c.pp)} por persona/noche` : ""; })()].filter(Boolean).map(esc).join(" · ") || "Sin datos todavía"}</div></div>
+        <div><select class="pill-select" data-hstatus="${h.id}" aria-label="Estado de ${esc(h.name)}">${Object.entries(VSTATUS).map(([k,x])=>`<option value="${k}" ${h.status===k?"selected":""}>${x}</option>`).join("")}</select></div>
+        <div class="actions"><button class="ghost" data-action="edit-hotel" data-id="${h.id}">Editar</button><button class="ghost danger" data-action="delete-hotel" data-id="${h.id}">${state.confirmDelH===h.id?"¿Eliminar? Toca otra vez":"Eliminar"}</button></div>
+      </div>`;
+  return `
+    <div class="card">
+      <h2>Hoteles</h2>
+      ${state.hotelsMissing && state.sb ? `<div class="banner" style="margin:0 0 12px">Para guardar hoteles, corre <span class="mono">supabase/hoteles.sql</span> en Supabase.</div>` : ""}
+      ${table}
+      ${hs.length ? `<div style="margin-top:16px">${hs.map(card).join("")}</div>` : ""}
+    </div>
+    <details class="card add-card" id="addHCard" ${state.addHOpen?"open":""}>
+      <summary><h2>Agregar hotel</h2></summary>
+      <form class="gform hform" id="hAddForm" novalidate>${hotelFields("ha")}
+        <div class="full-row"><button class="primary" type="submit">Agregar hotel</button> <span class="err" id="ha-err"></span></div>
+      </form>
+    </details>`;
+}
+async function addHotel(){
+  const err = $("#ha-err"); err.textContent = "";
+  const h = readHotelFields("ha");
+  if(!h.name){ err.textContent = "Ponle nombre al hotel."; $("#ha-name").focus(); return; }
+  try{ await state.store.saveHotel(h); state.addHOpen = false; if(document.activeElement) document.activeElement.blur(); renderAdmin(); }
+  catch(e){ err.textContent = "No se pudo guardar. ¿Ya corriste supabase/hoteles.sql?"; }
+}
+async function saveHotelEdit(id){
+  const err = $("#he-err"); err.textContent = "";
+  const h = readHotelFields("he");
+  if(!h.name){ err.textContent = "Ponle nombre al hotel."; return; }
+  try{ await state.store.saveHotel({...h, id}); state.editHotel = null; if(document.activeElement) document.activeElement.blur(); renderAdmin(); }
+  catch(e){ err.textContent = "No se pudieron guardar los cambios."; }
+}
+
 function budgetHtml(){
   const gs = state.guests;
   const nE = gs.filter(g=>!g.tentative).reduce((s,g)=>s+seatsOf(g),0), nA = gs.reduce((s,g)=>s+seatsOf(g),0);
   const cost = (v,n) => v.perPerson ? v.price*n : v.price;
   const chosen = state.vendors.filter(v=>v.status==="elegido");
   const travelE = gs.filter(g=>!g.tentative).reduce((s,g)=>s+(g.travelHelp||0),0), travelA = gs.reduce((s,g)=>s+(g.travelHelp||0),0);
-  const totalE = chosen.reduce((s,v)=>s+cost(v,nE),0) + travelE, totalA = chosen.reduce((s,v)=>s+cost(v,nA),0) + travelA;
+  const hotelChosen = state.hotels.filter(h=>h.status==="elegido");
+  const hotelE = hotelChosen.reduce((s,h)=>s+(hotelEventCost(h,nE)||0),0), hotelA = hotelChosen.reduce((s,h)=>s+(hotelEventCost(h,nA)||0),0);
+  const totalE = chosen.reduce((s,v)=>s+cost(v,nE),0) + travelE + hotelE, totalA = chosen.reduce((s,v)=>s+cost(v,nA),0) + travelA + hotelA;
   const cats = [...new Set(state.vendors.map(v=>v.category))].sort((a,b)=>a.localeCompare(b,"es"));
   const pending = cats.filter(c=>!chosen.some(v=>v.category===c));
-  const parts = cats.map(c=>[c, chosen.filter(v=>v.category===c).reduce((s,v)=>s+cost(v,nE),0)]).concat([["Ayuda con pasajes", travelE]]).filter(([,n])=>n>0).sort((a,b)=>b[1]-a[1]);
+  const parts = cats.map(c=>[c, chosen.filter(v=>v.category===c).reduce((s,v)=>s+cost(v,nE),0)]).concat([["Hotel (paquete de boda)", hotelE], ["Ayuda con pasajes", travelE]]).filter(([,n])=>n>0).sort((a,b)=>b[1]-a[1]);
   const priceText = v => v.perPerson ? `${money(v.price)} por persona → ${money(cost(v,nE))} · ${money(cost(v,nA))} con tentativos` : `${money(v.price)} precio fijo`;
   const row = v => state.editVendor === v.id
     ? `<div class="guest"><form class="gform edit-form" id="vEditForm" data-id="${v.id}" novalidate>${vendorFields("ve", v)}
@@ -1643,6 +1877,7 @@ function budgetHtml(){
       <div class="tile"><b>${money(travelE)}</b><small>Ayuda con pasajes${travelA!==travelE?` · ${money(travelA)} con tentativos`:""}</small></div>
       <div class="tile wait"><b>${pending.length}</b><small>${plural(pending.length,"Categoría sin elegir","Categorías sin elegir")}</small></div>
     </div>
+    ${hotelsHtml()}
     ${parts.length ? `<div class="card"><h2>Reparto</h2><div class="bars">${parts.map(([c,n])=>`<div class="bar-row"><span>${esc(c)}</span><span>${money(n)} <span class="pct">${Math.round(100*n/totalE)}%</span></span><div class="bar"><i style="width:${(100*n/totalE).toFixed(1)}%"></i></div></div>`).join("")}</div><p class="muted" style="margin:12px 0 0">Con las opciones elegidas y los invitados esenciales.</p></div>` : ""}
     <details class="card add-card" id="addVCard" ${state.addVOpen?"open":""}>
       <summary><h2>Agregar opción</h2></summary>
@@ -1829,6 +2064,11 @@ document.addEventListener("click", async e=>{
   else if(a==="edit-rsvp"){ state.editing=true; renderRsvp(); }
   else if(a==="edit-guest"){ state.editGuest = t.dataset.id; renderAdmin(); const i=$("#e-name"); if(i) i.focus(); }
   else if(a==="cancel-edit"){ state.editGuest = null; renderAdmin(); }
+  else if(a==="edit-hotel"){ state.editHotel = t.dataset.id; renderAdmin(); const f = $("#hEditForm"); if(f) f.scrollIntoView({block:"start"}); }
+  else if(a==="cancel-hotel"){ state.editHotel = null; renderAdmin(); }
+  else if(a==="delete-hotel"){ const id = t.dataset.id; if(state.confirmDelH===id){ state.confirmDelH = null; try{ await state.store.deleteHotel(id); }catch(_){} renderAdmin(); } else { state.confirmDelH = id; renderAdmin(); } }
+  else if(a==="add-room"){ const box = $(`#${t.dataset.p}-rooms`); if(box){ box.insertAdjacentHTML("beforeend", roomRow(t.dataset.p)); const i = box.lastElementChild.querySelector("input"); if(i) i.focus(); } }
+  else if(a==="del-room"){ const row = t.closest(".room-row"), box = row && row.parentElement; if(row){ if(box.children.length > 1) row.remove(); else row.querySelectorAll("input").forEach(i=>{ i.value = i.dataset.r==="occ" ? "2" : ""; }); } }
   else if(a==="edit-vendor"){ state.editVendor = t.dataset.id; renderAdmin(); }
   else if(a==="cancel-vendor"){ state.editVendor = null; renderAdmin(); }
   else if(a==="delete-vendor"){ const id = t.dataset.id; if(state.confirmDelV===id){ state.confirmDelV = null; try{ await state.store.deleteVendor(id); }catch(_){} renderAdmin(); } else { state.confirmDelV = id; renderAdmin(); } }
@@ -1858,7 +2098,7 @@ document.addEventListener("click", async e=>{
   }
 });
 // "Agregar invitado" se queda abierto o cerrado aunque el panel se vuelva a dibujar.
-document.addEventListener("toggle", e=>{ if(e.target.id==="addCard") state.addOpen = e.target.open; if(e.target.id==="addVCard") state.addVOpen = e.target.open; if(e.target.id==="addTCard") state.addTOpen = e.target.open; }, true);
+document.addEventListener("toggle", e=>{ if(e.target.id==="addCard") state.addOpen = e.target.open; if(e.target.id==="addVCard") state.addVOpen = e.target.open; if(e.target.id==="addTCard") state.addTOpen = e.target.open; if(e.target.id==="addHCard") state.addHOpen = e.target.open; }, true);
 document.addEventListener("change", e=>{
   if(e.target.name==="att") syncYesOnly();
   if(e.target.id && e.target.id.startsWith("c-att-")){ const row = e.target.closest(".person"); if(row) row.classList.toggle("off", !e.target.checked); }
@@ -1867,6 +2107,7 @@ document.addEventListener("change", e=>{
   if(e.target.name && e.target.name.endsWith("-hc")){ const p = e.target.name.slice(0,-3), on = e.target.value==="yes" && e.target.checked; ["nwrap","cnwrap"].forEach(k=>{ const w=$(`#${p}-${k}`); if(w) w.hidden = !on; }); }
   if(e.target.id==="videoFile") uploadVideo(e.target.files[0]);
   if(e.target.dataset && e.target.dataset.seatTable && e.target.value) seatGuest(e.target.value, e.target.dataset.seatTable);
+  if(e.target.dataset && e.target.dataset.hstatus){ const h = state.hotels.find(x=>x.id===e.target.dataset.hstatus); if(h) state.store.saveHotel({...h, status:e.target.value}).then(renderAdmin).catch(()=>{}); }
   if(e.target.dataset && e.target.dataset.vstatus){ const v = state.vendors.find(x=>x.id===e.target.dataset.vstatus); if(v) state.store.saveVendor({...v, status:e.target.value}).then(renderAdmin).catch(()=>{}); }
   if(e.target.id==="f-tent"){ state.tent = e.target.value; state.page = 0; renderAdmin(); }
   if(e.target.id==="f-country"){ state.country = e.target.value; state.page = 0; renderAdmin(); }
@@ -1880,6 +2121,8 @@ document.addEventListener("submit", e=>{
   else if(e.target.id==="cfgForm") saveCfg();
   else if(e.target.id==="vAddForm") addVendor();
   else if(e.target.id==="vEditForm") saveVendorEdit(e.target.dataset.id);
+  else if(e.target.id==="hAddForm") addHotel();
+  else if(e.target.id==="hEditForm") saveHotelEdit(e.target.dataset.id);
   else if(e.target.id==="tAddForm") addTable();
   else if(e.target.id==="planEdit") planEditSave(e.target.dataset.id);
   else if(e.target.id==="roomForm"){ const w = Math.min(80, Math.max(6, Number($("#rm-w").value)||20)), h = Math.min(80, Math.max(6, Number($("#rm-h").value)||14)); if(document.activeElement) document.activeElement.blur(); state.store.saveCfg({...state.cfg, room:{w, h}}).then(()=>{ state.cfg = {...state.cfg, room:{w, h}}; renderAdmin(); }).catch(()=>planError("No se pudo guardar el tamaño.")); }
@@ -1893,11 +2136,12 @@ let adminStarted = false;
 function startAdminData(){
   if(adminStarted) return; adminStarted = true;
   const s = state.store;
-  const busy = () => { const a = document.activeElement; return (planDrag && planDrag.moved) || (a && a.closest && a.closest("#addForm,#editForm,#cfgForm,#vAddForm,#vEditForm,#tAddForm,#tEditForm,#planEdit,#roomForm")); };
+  const busy = () => { const a = document.activeElement; return (planDrag && planDrag.moved) || (a && a.closest && a.closest("#addForm,#editForm,#cfgForm,#vAddForm,#vEditForm,#tAddForm,#tEditForm,#planEdit,#roomForm,#hAddForm,#hEditForm")); };
   s.subGuests(g=>{ state.guests=g; if(state.view==="admin" && !busy()) renderAdmin(); }, ()=>{});
   s.subRsvps(r=>{ state.rsvps=r; if(state.view==="admin" && !busy()) renderAdmin(); }, ()=>{});
   s.subVendors(v=>{ state.vendors=v; if(state.view==="admin" && !busy()) renderAdmin(); }, ()=>{});
   s.subTables(t=>{ state.tables=t; if(state.view==="admin" && !busy()) renderAdmin(); }, ()=>{});
+  s.subHotels(h=>{ state.hotels=h; state.hotelsMissing=false; if(state.view==="admin" && !busy()) renderAdmin(); }, ()=>{ state.hotelsMissing=true; if(state.view==="admin" && !busy()) renderAdmin(); });
   s.subOverrides(o=>{ state.overrides=o; state.overridesMissing=false; if(state.view==="admin" && !busy()) renderAdmin(); }, ()=>{ state.overridesMissing=true; if(state.view==="admin" && !busy()) renderAdmin(); });
 }
 function startData(){
