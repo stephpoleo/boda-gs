@@ -47,7 +47,48 @@ No competir como "otra app de bodas". La oportunidad está en **bodas de destino
 - **Wedding planners de destino (B2B):** manejan varias bodas a la vez y hoy coordinan bloqueos a mano, muchas veces sin ver la comisión del hotel. Cobro posible: suscripción mensual.
 - **Ingresos adicionales posibles:** comisión por reservaciones de hotel de invitados, leads a proveedores verificados del destino, seguro de viaje.
 
-## 5. Sobre una "LLM de bodas"
+## 5. Modelo de precios (freemium)
+
+### Por qué no competir en precio
+- Lo básico ya es gratis en los grandes: Zola, The Knot, Joy y Minted no cobran por sitio, lista de invitados, confirmaciones ni mesa de regalos. Ganan con invitaciones de papel, regalos y anuncios de proveedores.
+- Lo que sí cobran son extras: Joy (dominio propio, mensajes de texto, diseños premium; premium desde ~US$39.99), Minted (pago único de US$15 a US$98), Greenvelope (pago único por número de invitados: US$19 hasta 20 invitados, US$99 para 100).
+- En México conviven plantillas baratas (desde ~US$20) y webs hechas a la medida (~US$60, con entrega de 5 a 7 días hábiles).
+
+**Conclusión:** competir en **usabilidad** y en **experiencia**, y usar el freemium para cobrar por ella. La usabilidad sola es fácil de copiar; se defiende mejor junto con el enfoque en bodas de destino.
+
+### Propuesta de usabilidad
+Aspecto de invitación hecha a la medida (sobre, pase de abordar, video) que la pareja arma sola en unos 15 minutos. Pensada para celular, en español y para mandarse por WhatsApp. Los novios definen los acompañantes y cada persona confirma.
+
+### Niveles (hipótesis a validar)
+
+| | Gratis | Boda (pago único) | Destino (pago único) |
+|---|---|---|---|
+| Precio de prueba | MX$0 | ~MX$499 | ~MX$1,499 |
+| Invitación | Diseño sencillo | Sobre y pase de abordar animados, video, música | Igual que Boda |
+| Invitados | Hasta un límite de invitaciones (p. ej. 30) | Ilimitados | Ilimitados |
+| Links personales y confirmación | Sí | Sí | Sí |
+| Marca "Hecha con …" | Sí | Se puede quitar | Se puede quitar |
+| Croquis de mesas, CSV, dominio propio | No | Sí | Sí |
+| Comparador de hoteles, requisitos por pasaporte, hospedaje | No | No | Sí |
+| Asistente de IA para invitados | No | No | Sí (tiene costo por uso) |
+
+### Reglas de diseño
+- **Pago único por boda, no mensualidad:** las parejas compran una sola vez.
+- **No cobrar lo que es gratis en otros lados** (confirmar asistencia, links por invitado).
+- **Cobrar cuando la pareja ya invirtió en la herramienta:** al subir el video, al pasar el límite de invitados o al abrir el croquis de mesas.
+- **La marca en el plan gratis es el canal de adquisición:** cada boda pone el producto frente a ~100 invitados, y algunos se casarán pronto. Medir cuántas parejas nuevas llegan desde una invitación.
+- **Lo que tiene costo variable (IA, almacenamiento de video) va en pago.**
+
+### Cómo encaja con los hoteles
+No es "freemium o B2B": el freemium trae parejas y prueba de uso; con esa evidencia se llega a hoteles y planners, que es donde está el ingreso más grande (sección 4). Un hotel podría comprar el paquete Destino al mayoreo para todas sus bodas.
+
+### Qué medir
+- Activación: % de parejas que mandan al menos 10 invitaciones.
+- Conversión a pago y en qué momento ocurre (video, límite de invitados, mesas).
+- Parejas nuevas que llegan desde la marca de una invitación.
+- Costo de IA y almacenamiento por boda contra el precio del paquete.
+
+## 6. Sobre una "LLM de bodas"
 
 - **No entrenar un modelo propio.** Lo valioso son los datos, no el modelo; usar modelos existentes con datos propios.
 - **No competir en "recomiéndame proveedores" en general:** The Knot ya lo hace dentro de ChatGPT con datos que no tenemos.
@@ -59,7 +100,7 @@ Donde la IA sí nos distingue:
 2. **Asistente para los invitados por WhatsApp.** Responde vuelos, requisitos de entrada, hotel, vestimenta y horarios con los datos de esa boda; les quita esas preguntas a los novios.
 3. **Proveedores solo de un directorio verificado por destino**, incluyendo cuáles permite cada hotel, para no inventar nombres.
 
-## 6. Riesgos
+## 7. Riesgos
 
 - Incumbentes gratis y con mucha marca; si The Knot o Joy agregan español y destinos del Caribe, el hueco se cierra.
 - Ciclo de venta a hoteles largo; las decisiones suelen ser de la cadena, no del hotel.
@@ -67,7 +108,7 @@ Donde la IA sí nos distingue:
 - Requisitos de viaje y precios cambian: hace falta mantenerlos actualizados y con fecha de revisión.
 - Datos personales de invitados (pasaporte, nacionalidad): diseñar desde el inicio con privacidad y consentimiento.
 
-## 7. Qué hace falta para volverlo producto
+## 8. Qué hace falta para volverlo producto
 
 1. Multi-pareja: cada boda con su espacio y sus datos separados en la base.
 2. Asistente inicial: tipo de boda (destino o local), nombres, fecha, lugar, idioma.
@@ -75,7 +116,7 @@ Donde la IA sí nos distingue:
 4. Textos, música, video y diseño personalizables sin tocar código.
 5. Vista para el hotel o planner con todas sus bodas.
 
-## 8. Siguiente paso
+## 9. Siguiente paso
 
 Antes de construir lo anterior, **validar** con:
 - 3 a 5 coordinadores de bodas de hotel en Punta Cana y Riviera Maya.
@@ -102,4 +143,10 @@ Guion de entrevistas: [`guion-entrevistas.md`](guion-entrevistas.md).
 - Joy, bloqueos de habitaciones (solo residentes de EE. UU.) — https://withjoy.com/hotel-room-blocks/?l=en-AU
 - Eventpipe, comisiones de bloqueos para planners — https://www.eventpipe.com/blog/how-to-book-a-hotel-block-for-a-wedding-guide
 - Mi Webdding (App Store México) — https://apps.apple.com/mx/app/mi-webdding/id1518833417
+- Colorlib, comparativa de precios de sitios de boda (Zola, Joy) — https://colorlib.com/wp/wedding-website-builders/
+- Wedded Wonderland, cómo ganan Zola, The Knot, Joy y Minted — https://weddedwonderland.com/free-wedding-website-builders-compared
+- Joy, extras de pago — https://withjoy.com/pricing/?l=en-SG
+- Greenvelope vs Joy, precios por número de invitados — https://www.greenvelope.com/resources/greenvelope-vs-joy
+- Junebug Weddings, precios de Minted — https://junebugweddings.com/wedding-blog/eight-best-wedding-websites-every-couple-should-know/
+- Ejemplo de web de boda a la medida (~US$60) — https://payhip.com/b/UPKm4/post-intake
 - Ejemplo de precios de invitaciones digitales — https://hotmart.com/es/marketplace/productos/hagsxd-invitacion-digital-3y2mf/H91995791I

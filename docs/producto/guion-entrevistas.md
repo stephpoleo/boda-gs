@@ -35,6 +35,8 @@ Objetivo: entender **qué problema duele más** y **quién pagaría por resolver
 11. ¿El hotel ya paga por alguna herramienta para bodas o eventos? ¿Cuál y cuánto?
 12. Si una herramienta ayudara a llenar más el bloqueo y a tener la lista confirmada a tiempo, ¿quién decidiría contratarla: tú, el gerente del hotel o la cadena?
 13. ¿Les da comisión a agencias o planners por las habitaciones de los invitados? ¿De cuánto?
+14. Si la herramienta viniera incluida en el paquete de boda del hotel, con su marca, ¿cómo preferirían pagarla: por boda, una cuota mensual o como comisión sobre las habitaciones reservadas?
+15. ¿Cuánto les cuesta hoy, en horas de su equipo, cada boda? ¿Cuánto valdría recuperar la mitad de ese tiempo?
 
 **Al final (opcional):** mostrar el comparador de hoteles, el pase de abordar y el panel de invitados. Preguntar qué usarían mañana y qué no les sirve.
 
@@ -74,6 +76,16 @@ Objetivo: entender **qué problema duele más** y **quién pagaría por resolver
 11. ¿Pagaron por invitaciones, sitio web o alguna herramienta? ¿Cuánto?
 12. Si una sola herramienta hubiera resuelto lo más pesado de la pregunta 7 u 8, ¿cuánto habrían pagado? ¿O preferirían que la diera el hotel?
 
+**Precio** (preguntar en este orden y anotar cifras en pesos; enseñar antes una invitación de ejemplo con sobre, pase de abordar y video)
+
+13. ¿A qué precio esta invitación con su panel de invitados te parecería **tan barata** que dudarías de la calidad?
+14. ¿A qué precio te parecería **una ganga**?
+15. ¿A qué precio empezaría a parecerte **cara**, aunque todavía la considerarías?
+16. ¿A qué precio sería **demasiado cara** para considerarla?
+17. ¿Prefieres pagar una sola vez por toda la boda o pagar solo por las funciones que uses (video, mesas, hoteles)?
+18. Si la versión gratis llevara al pie "Hecha con …", ¿te molestaría? ¿Pagarías por quitarla?
+19. ¿Qué parte de lo que viste pagarías aunque todo lo demás fuera gratis?
+
 **Al final (opcional):** mandarles una invitación de ejemplo por WhatsApp y observar qué hacen sin explicarles nada.
 
 ---
@@ -84,6 +96,7 @@ Señales a favor:
 - Al menos 3 de 5 coordinadores de hotel describen sin que se lo sugieras el problema de la lista de invitados o del bloqueo de habitaciones, y mencionan que hoy les cuesta tiempo o dinero.
 - Algún hotel o planner pregunta cuándo puede usarlo o cuánto cuesta.
 - Las parejas recuerdan cargos sorpresa o problemas de invitados con requisitos de viaje.
+- El rango entre "ganga" y "cara" de las parejas incluye los precios de prueba (~MX$499 y ~MX$1,499).
 
 Señales en contra:
 - Los hoteles ya tienen una herramienta que les funciona y no les preocupa el bloqueo.
@@ -102,6 +115,8 @@ Herramientas que usa hoy:
 2.
 3.
 ¿Paga hoy por algo? ¿Cuánto?:
+Precios (parejas): muy barata $___ / ganga $___ / cara $___ / demasiado cara $___
+¿Pago único o por función?:
 ¿Quién decide la compra?:
 Cita textual que valga la pena:
 ¿A quién más nos recomienda?:
